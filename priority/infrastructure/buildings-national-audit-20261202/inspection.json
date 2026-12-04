@@ -1,0 +1,294 @@
+{
+  "runtime_ready": false,
+  "automatic_merge": false,
+  "inventory_completeness_established": false,
+  "hazard_exposure_computed": false,
+  "source_features": 3957905,
+  "source_crs": "EPSG:4326",
+  "source_fields": [
+    "area_in_meters",
+    "confidence"
+  ],
+  "source_geometry_type_ids": {
+    "6": 3957905
+  },
+  "source_empty_geometry": 0,
+  "source_invalid_nonempty_geometry": 0,
+  "invalid_or_empty_ids": [],
+  "source_ids_unique": true,
+  "source_confidence_range": [
+    0.65,
+    0.982
+  ],
+  "source_confidence_out_of_domain": 0,
+  "source_confidence_on_0001_grid": 3957905,
+  "source_native_area_nonpositive_or_missing": 0,
+  "source_exact_normalized_geometry_groups": [],
+  "source_exact_duplicate_excess_records": 0,
+  "pinned_haiti_positive_area_records": 3908076,
+  "national_union_positive_area_records": 3957065,
+  "national_only_records": 49466,
+  "pinned_only_records": 477,
+  "pinned_haiti_confidence_passing_display_cutoff": 2248953,
+  "pinned_haiti_passing_tile_precision_threshold": 1042778,
+  "tile_assignment_missing": 0,
+  "tile_assignment_ambiguous": 0,
+  "tile_statistics": {
+    "8ed": {
+      "centroid_records": 370310,
+      "cutoff": 0.822,
+      "passing": 97969
+    },
+    "8eb": {
+      "centroid_records": 3537766,
+      "cutoff": 0.816,
+      "passing": 944809
+    }
+  },
+  "department_assignment": "Interior representative point of LSIB-clipped footprint; ambiguous/unmatched kept explicit",
+  "department_counts": {
+    "UNMATCHED": {
+      "records": 681,
+      "confidence_passing_display_cutoff": 345,
+      "passing_tile_precision_threshold": 155
+    },
+    "AMBIGUOUS": {
+      "records": 0,
+      "confidence_passing_display_cutoff": 0,
+      "passing_tile_precision_threshold": 0
+    },
+    "Artibonite": {
+      "records": 639853,
+      "confidence_passing_display_cutoff": 378909,
+      "passing_tile_precision_threshold": 176458
+    },
+    "Centre": {
+      "records": 314794,
+      "confidence_passing_display_cutoff": 181952,
+      "passing_tile_precision_threshold": 81695
+    },
+    "Grande-Anse": {
+      "records": 116553,
+      "confidence_passing_display_cutoff": 69053,
+      "passing_tile_precision_threshold": 32034
+    },
+    "Nippes": {
+      "records": 104185,
+      "confidence_passing_display_cutoff": 57136,
+      "passing_tile_precision_threshold": 25266
+    },
+    "Nord": {
+      "records": 344075,
+      "confidence_passing_display_cutoff": 207139,
+      "passing_tile_precision_threshold": 107929
+    },
+    "Nord-Est": {
+      "records": 139082,
+      "confidence_passing_display_cutoff": 91566,
+      "passing_tile_precision_threshold": 52937
+    },
+    "Nord-Ouest": {
+      "records": 203997,
+      "confidence_passing_display_cutoff": 124231,
+      "passing_tile_precision_threshold": 61546
+    },
+    "Ouest": {
+      "records": 1527575,
+      "confidence_passing_display_cutoff": 847539,
+      "passing_tile_precision_threshold": 375416
+    },
+    "Sud": {
+      "records": 289852,
+      "confidence_passing_display_cutoff": 165490,
+      "passing_tile_precision_threshold": 74645
+    },
+    "Sud-Est": {
+      "records": 227429,
+      "confidence_passing_display_cutoff": 125593,
+      "passing_tile_precision_threshold": 54697
+    }
+  },
+  "clipped_area_sum_km2": 207.95608356110142,
+  "positive_area_overlap_pairs": 701155,
+  "maximum_overlap_iou": 0.9170973130097524,
+  "overlap_examples": [
+    {
+      "ids": [
+        5,
+        12534
+      ],
+      "overlap_m2": 1.2926293915775275,
+      "iou": 0.009696310512781352
+    },
+    {
+      "ids": [
+        23,
+        4965
+      ],
+      "overlap_m2": 0.61280335191807,
+      "iou": 0.0028567495040220975
+    },
+    {
+      "ids": [
+        24,
+        13574
+      ],
+      "overlap_m2": 1.9523621405416784,
+      "iou": 0.05210115551440553
+    },
+    {
+      "ids": [
+        34,
+        4921
+      ],
+      "overlap_m2": 0.00015390280024958842,
+      "iou": 1.047975956669034e-06
+    },
+    {
+      "ids": [
+        35,
+        37
+      ],
+      "overlap_m2": 2.5855062604036513e-07,
+      "iou": 2.642655528674634e-09
+    },
+    {
+      "ids": [
+        36,
+        38
+      ],
+      "overlap_m2": 1.5257300853147258,
+      "iou": 0.009142963545033021
+    },
+    {
+      "ids": [
+        41,
+        1061
+      ],
+      "overlap_m2": 2.75787438113848,
+      "iou": 0.009891885553243536
+    },
+    {
+      "ids": [
+        41,
+        14223
+      ],
+      "overlap_m2": 0.6394205904018828,
+      "iou": 0.0024593790217728815
+    },
+    {
+      "ids": [
+        47,
+        1069
+      ],
+      "overlap_m2": 0.6025864248802464,
+      "iou": 0.006419036642358856
+    },
+    {
+      "ids": [
+        54,
+        14233
+      ],
+      "overlap_m2": 1.6939684306321274,
+      "iou": 0.017417643083079998
+    },
+    {
+      "ids": [
+        57,
+        1478
+      ],
+      "overlap_m2": 0.8913015317438313,
+      "iou": 0.010765575609724461
+    },
+    {
+      "ids": [
+        60,
+        1589
+      ],
+      "overlap_m2": 2.4793304904244713,
+      "iou": 0.09926696963179443
+    },
+    {
+      "ids": [
+        60,
+        1581
+      ],
+      "overlap_m2": 0.07789705910631045,
+      "iou": 0.0014197199864698885
+    },
+    {
+      "ids": [
+        62,
+        14241
+      ],
+      "overlap_m2": 8.107595312585808e-05,
+      "iou": 8.368144216532875e-07
+    },
+    {
+      "ids": [
+        62,
+        14242
+      ],
+      "overlap_m2": 0.00011397769619048148,
+      "iou": 7.624790599059744e-07
+    },
+    {
+      "ids": [
+        65,
+        6847
+      ],
+      "overlap_m2": 2.4811976328276466,
+      "iou": 0.2225804193691786
+    },
+    {
+      "ids": [
+        70,
+        72
+      ],
+      "overlap_m2": 2.5767552495144175,
+      "iou": 0.19456044726586225
+    },
+    {
+      "ids": [
+        71,
+        6787
+      ],
+      "overlap_m2": 2.02479964147141,
+      "iou": 0.1925324416844984
+    },
+    {
+      "ids": [
+        71,
+        14943
+      ],
+      "overlap_m2": 0.8811483640563801,
+      "iou": 0.029829848563846437
+    },
+    {
+      "ids": [
+        71,
+        14957
+      ],
+      "overlap_m2": 0.07543292690796763,
+      "iou": 0.00491588236153312
+    }
+  ],
+  "overlap_queue_sha256": "2857d2f1ac985ea92b9eafb75ce972eae41d0ac816b2186e55827a3e9da7f22e",
+  "jeremie_positive_area_records": 17006,
+  "jeremie_subset_sha256": "080cd3678872b70b445310a9bd1d70e93c10d42c74e5d259de78db30494b29bf",
+  "confidence_policy": "Diagnostics only; no adopted inclusion threshold",
+  "config_sha256": "e2c73b60fef53810ad1243485f4f6f49d2ca78129d2d8dca321d690949df0041",
+  "input_sha256": {
+    "archive": "c91b8714f235d993b600713e72088aebd3a70527fc551a8ffb862ffb1a82b9cb",
+    "boundary": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "departments": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812",
+    "thresholds": "29f78a9ccf307e8b4e437d0693b793f6720076107cc8fba745af9b3510b86419",
+    "jeremie_study_area": "4a476794385259f3900059092e7040626a0c24abf92498b8a09f4cec6085ae23"
+  },
+  "versions": {
+    "pyogrio": "0.11.1",
+    "shapely": "2.1.2",
+    "numpy": "2.4.6"
+  },
+  "limitations": "HDX UN-boundary country subset, not proof of complete global-asset coverage inside LSIB. Exact normalization and positive-area overlaps do not establish building identity. No geometry repaired or records merged."
+}

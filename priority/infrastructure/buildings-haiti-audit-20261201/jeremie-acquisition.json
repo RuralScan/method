@@ -1,0 +1,28 @@
+{
+  "asset": "GOOGLE/Research/open-buildings/v3/polygons",
+  "queried_utc": "2026-12-02T02:40:57.681035+00:00",
+  "filter": "Footprint intersects historical study area; no confidence filter",
+  "pages": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    127
+  ],
+  "features": 17127,
+  "sha256": "9d73f5983b64839b807dfed672e8886866bef7471f8a2da4304f19b3d4f5b580",
+  "study_area_sha256": "4a476794385259f3900059092e7040626a0c24abf92498b8a09f4cec6085ae23"
+}

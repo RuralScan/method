@@ -1,0 +1,15 @@
+{
+  "analysis_id": "87143457",
+  "source_url": "https://map.ipcinfo.org/public/?anl_id=ht-2026-10-05&nofocus=y&period=C&table=true",
+  "source_sha256": "4c5f48bb6c217bf68fccb10c81c193b9a213d7e6bedd5b4a8fa39db9060536fe",
+  "from_date": "2026-09-01T00:00:00.000Z",
+  "thru_date": "2027-02-28T00:00:00.000Z",
+  "boundary": "priority/research/haiti-diagnostic-inputs-20261126/boundary.json",
+  "previous_inspection": "priority/research/ipc-enssan-audit-20261127/inspection.json",
+  "inputs": {
+    "priority/research/haiti-diagnostic-inputs-20261126/boundary.json": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "priority/research/ipc-enssan-audit-20261127/inspection.json": "fb571ef98269137416b7993f3de4d51e6180377bfb015f31095fba6c454721f4",
+    "priority/research/food-insecurity-approval-20261127/classes.csv": "61dece483ab9a63d5264ab280379adf32cf3b14c7db869cea5152415b26dffc5",
+    "priority/research/food-insecurity-approval-20261127/decision.json": "ff672234c60a40f586651b51587735199483f68438f2976200acffccb57994bf"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gee_records": 17127,
+  "hdx_records": 17006,
+  "gee_without_positive_overlap": 105,
+  "gee_tied_best_candidates": 0,
+  "single_best_candidates": 17022,
+  "distinct_hdx_best_candidates": 17006,
+  "maximum_iou_distribution": {
+    "min": 3.860924832035368e-09,
+    "median": 0.9988414497183755,
+    "max": 0.9998801310274544
+  },
+  "confidence_difference_range": [
+    -0.05569999809265136,
+    0.1434999757766724
+  ],
+  "confidence_matches_rounded_4dp": 17006,
+  "display_cutoff_changes": 2,
+  "tile_cutoff_changes": 1,
+  "input_sha256": {
+    "gee": "9d73f5983b64839b807dfed672e8886866bef7471f8a2da4304f19b3d4f5b580",
+    "hdx": "080cd3678872b70b445310a9bd1d70e93c10d42c74e5d259de78db30494b29bf",
+    "thresholds": "29f78a9ccf307e8b4e437d0693b793f6720076107cc8fba745af9b3510b86419"
+  },
+  "config_sha256": "e2c73b60fef53810ad1243485f4f6f49d2ca78129d2d8dca321d690949df0041",
+  "candidate_queue_sha256": "58744a0c30c75655614f5f551e23c7bbd9e6475b6004976772cfc8b9062c7b54",
+  "accepted_identity_join": false,
+  "method": "Best positive-area intersection-over-union candidate per GEE footprint; no acceptance cutoff, snapping, geometry repair or automated source substitution. Results apply only to the Jeremie diagnostic area. Mutual unique best-overlap candidates are reported separately to avoid interpreting incidental neighbor overlaps as source-field changes.",
+  "mutual_unique_best_candidates": {
+    "count": 17006,
+    "minimum_iou": 0.9926803345247638,
+    "maximum_absolute_confidence_difference": 2.975463864185457e-08,
+    "confidence_matches_rounded_4dp": 17006,
+    "display_cutoff_changes": 0,
+    "tile_cutoff_changes": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "README.md": "b0de01edc5e9f89ee9e2b7937ab62d6b2a1a09cafccf9a7a2b03a6da33b4e930",
+  "aggregated_list.json": "4a3331154ed1cf3111aea3959e6cde86fa144594f5f2777463a3b2ce71881c01",
+  "class_template.csv": "17923411b9d1acbe6d342cbf50006426c82f42b5b855b4707198defa83b69968",
+  "config.json": "8759d24046cfe7495341541424f3cf0d30a5b7da6b87304c48e8827108f20f1f",
+  "download_record.json": "6038713f8a32fc1963896a1fa95ab579dafdbc683042f62e5d3184b6398de8cf",
+  "gee_inventory.json": "fd4549c8bb28707995ba3307fa554b5b1751d5383061079d2c6502e8b3fc690b",
+  "haiti_tiff_samples.csv": "0958a2a6d93755cb3013b21c127f41ae5217f481ab395d2cbdb0eb6419760070",
+  "haiti_tiff_summary.json": "6f39c4f9a942189916540653ba342f6d803f7ebadde8087b4d7b43e68ed17ad5",
+  "inspect_haiti.py": "2efd2cb80818f9cc31975c8e4ea552edc60d508fe1195ea691630e23a6a34d3b",
+  "inspect_haiti_tiff.py": "6e382c173525582c81b5c3fc17b0ba6653495a59b46425668315bd49a8bd63fe",
+  "inspect_metadata.py": "75bbd7dd3a8aeeb177b49c460915e281b75ea87652a754d63974d851e72358ef",
+  "inspect_tiff_metadata.py": "8b3402c0f073cf8eeb2d2abb9fed308fe7123a65d9464eca5ccfb9a2a9495169",
+  "native_metadata.json": "2615fcf6e0204785fc1dd4f0588b849d65684d1a9f3cf559a27ff7dd215bd38f",
+  "provenance.json": "a1694430863afd77797cefe27b1cf336bfb60e28a2c39b4883f834ac9ec5ae2f",
+  "tiff_metadata.json": "008a184e7f993030577101fffcf38ed5006bde17606cc8cdf692f05dd3f667e0"
+}

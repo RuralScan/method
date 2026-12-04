@@ -1,5 +1,7 @@
 # Classify problems and weight priorities
 
+**Global-reference decision, 4 December 2026:** [approved policy and methods wording](research/2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil cuts remain approved; woody numerical cuts and combined scoring remain proposed.
+
 [Machine-readable contract](../data-model/priority-contract.json). This is the current T2/T5 priority interface. The CSVs in `data-model/configuration/` and their frozen definition snapshot retain historical inputs; their old normalization, default-weight and climate-mode fields do not supply defaults to this route. Adopting the new contract does not calibrate those historical variables or change any evidence finding.
 
 The [current T2 registry](t2/README.md) preserves all eleven IDs with explicit candidate data and readiness blockers. Its historical CSV remains available for reproduction. T2 is a registry of climate-risk variables. There is no combined Climate Risk Index or Mode A/B calculation in this route. T5 identifies priorities and descriptors. Each selected variable refers to one classification rule and a shared `concern_id`. The same climate concern appearing in both registries must enter the stack once. M2b investment risk remains a separate screen.
@@ -19,6 +21,18 @@ Choose the poverty measure, poverty line, reference year and classification for 
 Where no suitable published classes exist, the default poverty calibration uses a global reference distribution within each World Bank income tier: low, lower-middle and upper-middle income. Regional or national adaptations require documented contextual justification. Record the grouping vintage, included areas, weighting and fixed cutoffs. Income groups identify the comparison set; they do not themselves establish poverty severity. Review these choices against the intended setting before application. Missing remains unknown, and no positive “none/very little” band is assumed. The [initial low- and middle-income calibration](research/2026-11-25-poverty-context-calibration.md) includes the separate tier results and pooled comparisons; its numerical cutoffs remain provisional, not accepted runtime rules.
 
 Missing data remains unknown. Missingness cannot mean no problem. The rule reference records a justification; validators check structure and provenance fields, not the truth of that justification or the authenticity of scientific approval. Illustrative rules are marked as such and cannot be passed off as calibrated country defaults.
+
+### Soil-carbon source and interpretation
+
+OpenLandMap-soildb is the approved global source for the soil-carbon component of the carbon-loss concern. It supplies carbon density suitable for stock estimation over a declared depth; HUMERIS measures concentration and would require additional soil-mass information and temporal assumptions. The choice follows the [recorded scientific comparison and source decision](research/2026-12-03-openlandmap-soil-source-decision.md), including peer-reviewed publications, Haiti diagnostics and retained alternatives. It reflects metric fit, not demonstrated superiority in local change accuracy.
+
+Record the exact edition, field, depth, period, conversion, native support, assessed footprint and uncertainty treatment for each application. Use compatible valid support across periods; missing or unreliable values remain unassessed. Endpoint prediction uncertainty does not directly establish change uncertainty. Suitable national data may refine the global source through a documented context-specific binding. Soil-carbon decline describes the stated soil pool, not total ecosystem loss or achievable mitigation.
+
+The approved classification approach uses fixed global terciles of positive modelled loss per component/product/period. The [calibration approved on 4 December](research/2026-12-03-soil-carbon-classification-calibration.md) supplies boundaries of 1.2/3.6 t C/ha for v20250204, 0–30 cm, 2000–2005 minus 2020–2022 block stocks, using 13,178 positive observations from 100,000 spherical-area-uniform global draws. Pete approved its settings and magnitude-only treatment with unverified temporal-change confidence; no None/very-little cutoff is justified. Source selection does not activate a runtime binding or approve the separate soil/woody combination. The [decision record's methods text](research/2026-12-03-openlandmap-soil-source-decision.md#methods-text) provides the fuller rationale and reporting limitations.
+
+### Woody-carbon classification proposal
+
+The [completed woody calibration](research/2026-12-04-woody-carbon-numerical-calibration.md) proposes **1.41/5.17 t C/ha** cutoffs for ESA v7 NetCDF, nominal 1 km, 2010–2020, using 8,350,448 positive-loss cells in a complete global area-weighted reference. Producer loss/potential-loss quality flags remain separate from magnitude; unreliable change and unconfirmed zero/background are unassessed. Source checksum, sensitivity, Haiti cross-format comparison, exact reference and methods are recorded. Numerical settings remain proposed. Soil approval does not activate woody runtime rules or the soil/woody combination.
 
 ## Correlation and weighting
 

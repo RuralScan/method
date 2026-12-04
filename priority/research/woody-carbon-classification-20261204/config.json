@@ -1,0 +1,45 @@
+{
+  "status": "proposed_method_not_numerically_calibrated",
+  "runtime_ready": false,
+  "product": "ESA CCI Biomass v7.0 published aggregated change",
+  "period_start": 2010,
+  "period_end": 2020,
+  "grid_degrees": 0.01,
+  "nominal_resolution_m": 1000,
+  "source_filename": "ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc",
+  "source_url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/netcdf/ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc?download=1",
+  "source_md5": "73912d0e8de93472caf0b6b8baa809c8",
+  "source_bytes": 186991408,
+  "carbon_fraction": 0.47,
+  "carbon_fraction_source": "IPCC 2006 Volume 4 Chapter 4 Table 4.3 default all aboveground forest biomass; approximate convention for woody biomass, not species-specific",
+  "loss_formula": "-diff * carbon_fraction",
+  "loss_unit": "t C/ha over 2010\u20132020; not annualized",
+  "eligible_quality_flags": [
+    1,
+    2
+  ],
+  "sensitivity_quality_flags": {
+    "strong_loss_only": [
+      1
+    ],
+    "all_positive_differences": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "quantile_probabilities": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "quantile_method": "inverse area-weighted empirical CDF; ties kept together; spherical cell areas from latitude bounds",
+  "classification_interpretation": "relative magnitude among positive losses passing producer loss/potential-loss flags; flags retained separately, not proof of measured decline",
+  "domain": "all valid mapped cells with positive loss and eligible quality flag; no forest-only or rural land-cover mask",
+  "none_very_little": "not_established",
+  "missing_or_unreliable": "not_assessed",
+  "soil_woody_combination": "not_approved",
+  "cutoffs_tC_ha": null
+}

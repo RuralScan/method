@@ -1,0 +1,184 @@
+{
+  "Statistics": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "mean",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": -32768,
+          "max": 32767
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      },
+      {
+        "id": "median",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": -32768,
+          "max": 32767
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      },
+      {
+        "id": "sd",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": -32768,
+          "max": 32767
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      },
+      {
+        "id": "kendall",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": -32768,
+          "max": 32767
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      }
+    ],
+    "version": 1765483632674193,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/Statistics/OC",
+    "properties": {
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 1460323345,
+      "system:index": "OC"
+    }
+  },
+  "Uncertainty": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "uncert_half",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": 0,
+          "max": 65535
+        },
+        "dimensions": [
+          40076,
+          15363
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          81.00108916905725
+        ]
+      }
+    ],
+    "version": 1765483690120688,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/Uncertainty/OC",
+    "properties": {
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 351471511,
+      "system:index": "OC"
+    }
+  }
+}

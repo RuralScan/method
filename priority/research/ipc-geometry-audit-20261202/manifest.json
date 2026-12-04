@@ -1,0 +1,8 @@
+{
+  "README.md": "48ad256ded0e3a582dd1e376d3310871f4e7914afc33c896efaf88031d3d99fe",
+  "analyze.py": "f49fd40b9d37a7ccffc1d29de2894abf9ec0f99dc1631554dbbee8762dd7ea1d",
+  "archive-receipt.json": "2312099639f8df87f0aae020d3b00c1f33080f8deb96d6ed043320becb98fb95",
+  "contract.json": "ea31c1b6db684bfcbcd6ad21f7f11aae8d9d3fd87bf07b6b8995de4fd6f8a89a",
+  "inspection.json": "89d82be803794d6a0c92718548e2d12f8343ef35842eed7123dccdfb1d476542",
+  "verify_audit.py": "7154711b58d45a251bf9008d9862034cf743e7f3035ea94665398ad8f899d696"
+}

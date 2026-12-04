@@ -1,0 +1,61 @@
+{
+  "source_family": "OpenLandMap-soildb",
+  "source_edition": "v20250204; GEE gsm-30m/v1",
+  "depth_cm": [
+    0,
+    30
+  ],
+  "start_period": "2000-2005",
+  "end_period": "2020-2022",
+  "density_raw_scale": 0.1,
+  "density_unit": "kg C/m3",
+  "stock_multiplier_from_density": 3,
+  "loss_formula": "0.3 * (start_raw - end_raw)",
+  "loss_unit": "t C/ha between stated block predictions; not annualized",
+  "worldcover_eligible_classes": [
+    10,
+    20,
+    30,
+    40,
+    60,
+    90,
+    95,
+    100
+  ],
+  "worldcover_excluded_classes": [
+    50,
+    70,
+    80
+  ],
+  "native_nodata": 32767,
+  "missing_sentinel": -9999,
+  "quantile_probabilities": [
+    "1/3",
+    "2/3"
+  ],
+  "quantile_algorithm": "linear interpolation at (n-1)*q; exact rational arithmetic; ties kept together",
+  "bootstrap_seed": 20261205,
+  "bootstrap_replicates": 400,
+  "uncertainty_treatment": "magnitude-only proposal; no significance screen inferred from marginal stock intervals; all classes retain temporal-change-confidence-unverified flag",
+  "status": "proposed_numeric_calibration",
+  "runtime_ready": false,
+  "start_asset": "projects/global-pasture-watch/assets/gsm-30m/v1/oc_iso_10694_1995_mg_cm3/2000_2005_b0_30cm",
+  "end_asset": "projects/global-pasture-watch/assets/gsm-30m/v1/oc_iso_10694_1995_mg_cm3/2020_2022_b0_30cm",
+  "landcover_asset": "ESA/WorldCover/v200",
+  "longitude_range": [
+    -180,
+    180
+  ],
+  "latitude_range": [
+    -56,
+    76
+  ],
+  "raw_to_stock_multiplier": 0.3,
+  "raw_valid_min": 0,
+  "raw_valid_max_exclusive": 32767,
+  "reference_draw_count_per_seed": 50000,
+  "reference_seeds": [
+    20261203,
+    20261204
+  ]
+}

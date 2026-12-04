@@ -1,0 +1,33 @@
+{
+  "seed": 20261204,
+  "count": 50000,
+  "longitude_range": [
+    -180,
+    180
+  ],
+  "latitude_range": [
+    -56,
+    76
+  ],
+  "design": "uniform longitude and uniform sine(latitude); independent uniform spherical surface-area points, conditioned subsequently on source validity and explicit land-cover domain",
+  "soil_assets": [
+    "projects/global-pasture-watch/assets/gsm-30m/v1/oc_iso_10694_1995_mg_cm3/2000_2005_b0_30cm",
+    "projects/global-pasture-watch/assets/gsm-30m/v1/oc_iso_10694_1995_mg_cm3/2020_2022_b0_30cm"
+  ],
+  "landcover": "ESA/WorldCover/v200",
+  "soil_query_projection": {
+    "type": "Projection",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00024999999999996845,
+      0,
+      -180.0005,
+      0,
+      -0.00024999999999996845,
+      76.0005
+    ]
+  },
+  "missing_sentinel": -9999,
+  "queried_utc": "2026-12-04T02:23:19.678553+00:00",
+  "earthengine_api_version": "1.7.29"
+}

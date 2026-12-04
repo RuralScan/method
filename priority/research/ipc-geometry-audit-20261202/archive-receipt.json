@@ -1,0 +1,20 @@
+{
+  "archive": "ipc-geometry-20261202/reviewed_sources.zip",
+  "members": {
+    "audit/README.md": "48ad256ded0e3a582dd1e376d3310871f4e7914afc33c896efaf88031d3d99fe",
+    "audit/analyze.py": "f49fd40b9d37a7ccffc1d29de2894abf9ec0f99dc1631554dbbee8762dd7ea1d",
+    "audit/contract.json": "ea31c1b6db684bfcbcd6ad21f7f11aae8d9d3fd87bf07b6b8995de4fd6f8a89a",
+    "audit/inspection.json": "89d82be803794d6a0c92718548e2d12f8343ef35842eed7123dccdfb1d476542",
+    "audit/verify_audit.py": "7154711b58d45a251bf9008d9862034cf743e7f3035ea94665398ad8f899d696",
+    "findings.md": "c6d847c3089450a3041816923ba5b02f4f39207c914b130655a64614da9901d6",
+    "ipc_haiti_202610.geojson": "4c5f48bb6c217bf68fccb10c81c193b9a213d7e6bedd5b4a8fa39db9060536fe",
+    "priority/research/food-insecurity-approval-20261127/classes.csv": "61dece483ab9a63d5264ab280379adf32cf3b14c7db869cea5152415b26dffc5",
+    "priority/research/food-insecurity-approval-20261127/decision.json": "ff672234c60a40f586651b51587735199483f68438f2976200acffccb57994bf",
+    "priority/research/haiti-diagnostic-inputs-20261126/boundary.json": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "priority/research/ipc-enssan-audit-20261127/inspection.json": "fb571ef98269137416b7993f3de4d51e6180377bfb015f31095fba6c454721f4"
+  },
+  "remote_team_access_verified": false,
+  "sha256": "366df03b1bb470830adb3f1138123b87b6a9e8d4f5bfe38d7b05a718e644d0f8",
+  "size_bytes": 217019,
+  "storage": "private sibling directory outside Git; no external upload"
+}

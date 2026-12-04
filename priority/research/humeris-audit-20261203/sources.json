@@ -1,0 +1,15 @@
+{
+  "supplement_download": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13229180/supplementaryFiles",
+  "supplement_member": "pnas.2534913123.sapp.pdf",
+  "supplement_sha256": "8d62e6b5da970f3af7e3015a7c45fcfdcaf21f744d4fd06c029886623cf5c110",
+  "verified_locators": {
+    "units": "Table S1, PDF p.2",
+    "training_storage_multiplier": "Table S2, PDF p.6; corroborated by author GEE example",
+    "OC_validation": "Table S8, PDF p.15"
+  },
+  "annual_raster_decode_source": "https://github.com/samapriya/awesome-gee-community-datasets/issues/452",
+  "licence_source": "https://data.mendeley.com/datasets/z8v8m579z4/3",
+  "licence": "CC BY 4.0",
+  "copyrighted_pdf_in_git": false,
+  "gee_matches_mendeley_v3_byte_for_byte": false
+}

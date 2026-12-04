@@ -73,3 +73,15 @@ BIND's specified precedence is admin_region > admin_country > hydrobasin > farmi
 ## School and health-facility coverage — 27 November 2026
 
 [Haiti coverage and duplicate review](2026-11-27-haiti-facility-coverage.md) records OSM school/health features across all ten departments, boundary sensitivity and point/polygon identity candidates. PAHO missing locations and department disagreements prevent wholesale national replacement. No records merged or exposure computed; power lines/buildings and national master-list needs remain active.
+
+## Power-line coverage and geometry — 29 November 2026
+
+[Complete pinned-snapshot inspection](2026-11-29-haiti-power-geometry.md) finds 185.491 mapped km in six departments, with four departments unassessed by the returned inventory. One short overlap pair and two conflicting-tag ways remain flagged; no automatic merge or network-completeness claim. Voltage/operator gaps and EDH/operator acquisition needs remain explicit. Buildings remain selected fallback pending broader coverage/confidence and duplicate checks; hazard exposure awaits Brayden.
+
+## Building coverage and confidence follow-up — 1 December 2026
+
+[Google Open Buildings and Jérémie inspection](2026-12-01-haiti-buildings.md) confirms detections in all ten departments and checks the complete 17,127-feature Google subset in the historical study area. One historical exact-geometry pair and partial overlaps remain review candidates; no automatic merge. Publisher tile confidence thresholds are documented as sensitivity views, not adopted cutoffs. Full national count requests timed out, including a 240-second attempt; nationwide totals, geometry duplicates and inventory completeness remain held. Current national footprints remain an acquisition need. Power-line flags, KBA approval and Brayden's hazard choices remain open.
+
+## Full country building inventory — 2 December 2026
+
+[HDX country acquisition and full geometry inspection](2026-12-02-haiti-building-national-coverage.md) now checks 3,957,905 source records, including 3,908,076 positive-area footprints within pinned LSIB Haiti. Department counts, boundary sensitivity, native fields, confidence views and nationwide overlap candidates are preserved. No exact normalized duplicates; 701,155 partial-overlap pairs remain unresolved. The earlier GEE aggregate timeout is a route limitation, not a missing-total claim for the now-inspected HDX inventory. National completeness, accepted identity reconciliation and confidence policy remain open; no runtime binding or exposure result is activated.

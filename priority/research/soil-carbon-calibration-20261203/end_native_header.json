@@ -1,0 +1,25 @@
+{
+  "url": "https://s3.opengeohub.org/global-soil/global_soil_props_v20250204_mosaics/oc_iso.10694.1995.mg.cm3_m_30m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204.tif",
+  "scales": [
+    0.1
+  ],
+  "offsets": [
+    0.0
+  ],
+  "nodata": 32767.0,
+  "dtypes": [
+    "uint16"
+  ],
+  "crs": "EPSG:4326",
+  "transform": [
+    0.00024999999999996845,
+    0.0,
+    -180.0005,
+    0.0,
+    -0.00024999999999996845,
+    76.0005,
+    0.0,
+    0.0,
+    1.0
+  ]
+}

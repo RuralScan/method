@@ -1,0 +1,24 @@
+{
+  "checked_date": "2026-12-04",
+  "catalogue": "https://catalogue.ceda.ac.uk/uuid/6429d1aafe1e43b9b414e4a5a7f8b903/",
+  "guide": "https://admin.climate.esa.int/media/documents/Product_User_Guide_PUG_V7.0.pdf",
+  "guide_sha256": "fb97e9e453cbab4aa6d993b97b3b459c939b7496b9d97976ace46ee5df50a241",
+  "locators": [
+    "printed p.40: quality-flag legend and uncertainty",
+    "printed p.47: spatial aggregation",
+    "printed pp.56\u201358: scope and usage limits"
+  ],
+  "producer_tool_url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/create_change_maps.py",
+  "producer_tool_sha256": "ab579be84610210bc5a8a9eb75c6f3e2529bca91ca5f27795dbcfc71bbe02401",
+  "producer_tool_locators": [
+    "lines 113\u2013145: difference, uncertainty, interval flags and growth cap",
+    "lines 147\u2013159: spatial median filtering of flag support"
+  ],
+  "full_source_download_verified": false,
+  "source_expected_md5": "73912d0e8de93472caf0b6b8baa809c8",
+  "access_findings": "Public anonymous HTTP range and HDF5 metadata reads successful. Full 187 MB transfer was slow and stopped incomplete; no global reference or cutoffs calculated. Incomplete bytes were not used as raster data.",
+  "scope": "Scientific classification-method proposal and bounded technical inspection, not formal SRC/EV ingestion or runtime binding.",
+  "geotiff_discrepancy": "File-level product_version=7.0 and v7 path, but DIFF band descriptions end fv6.0. GeoTIFF history v202510 differs from NetCDF v202511. No cross-format identity established.",
+  "netcdf_haiti_read": "Attempted bounded remote window; interrupted before returning data owing to slow remote reads. No observations saved from that attempt.",
+  "geotiff_haiti_read": "Completed bounded 1 km GeoTIFF reads for all 1440 pre-existing diagnostic locations; 1269 distinct grid cells; format-version label discrepancy retained. No NetCDF equivalence or national area-share claim."
+}

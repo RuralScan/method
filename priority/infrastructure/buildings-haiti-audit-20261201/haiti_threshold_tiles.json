@@ -1,0 +1,26 @@
+[
+  {
+    "s2_token": "8ed",
+    "geometry": "POLYGON ((-79.38034472384487 22.27057548800819, -79.38034472384487 16.26672649011948, -73.46516214265485 15.88626236166589, -73.46516214265485 21.77355606643973, -79.38034472384487 22.27057548800819))",
+    "confidence_threshold_80%_precision": "0.700",
+    "confidence_threshold_85%_precision": "0.760",
+    "confidence_threshold_90%_precision": "0.822",
+    "building_count_80%_precision": "3663985",
+    "building_count_85%_precision": "2480714",
+    "building_count_90%_precision": "1235224",
+    "building_count": "4561205",
+    "num_samples": "7716"
+  },
+  {
+    "s2_token": "8eb",
+    "geometry": "POLYGON ((-73.46516214265485 21.77355606643973, -73.46516214265485 15.88626236166589, -67.38013505195958 15.32501998539171, -67.38013505195958 21.03751102542181, -73.46516214265485 21.77355606643973))",
+    "confidence_threshold_80%_precision": "0.696",
+    "confidence_threshold_85%_precision": "0.751",
+    "confidence_threshold_90%_precision": "0.816",
+    "building_count_80%_precision": "6840280",
+    "building_count_85%_precision": "4921851",
+    "building_count_90%_precision": "2456199",
+    "building_count": "8233323",
+    "num_samples": "26290"
+  }
+]

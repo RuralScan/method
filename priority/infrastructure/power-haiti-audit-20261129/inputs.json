@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "power": "bf6a91f7de8426488ba0878c7446059c554bd46ec1a92a858b9a7692615c430f",
+    "boundary": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "departments": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812"
+  },
+  "department_count": 10,
+  "power_archive": "0_Methodology_&_Frameworks/priority_classification/haiti_national_infrastructure_2026_11_26/reviewed_sources.zip",
+  "power_archive_sha256": "4f2475317c7c8cadafb9e8e5d4b43d5e9cba53441b6ba431aed0786b932d6e30",
+  "power_member": "osm_haiti_power.json",
+  "departments_archive": "0_Methodology_&_Frameworks/priority_classification/facilities_haiti_2026_11_27/reviewed_sources.zip",
+  "departments_archive_sha256": "547d6b990a8e15a577d6f68bb9e492fbc1b70f8c1c4c3ee4db15b9adafffa729",
+  "departments_member": "departments.geojson",
+  "query_source": "https://overpass-api.de/api/interpreter",
+  "new_network_acquisition": false
+}

@@ -1,0 +1,45 @@
+{
+  "gdb": "hti_buildings.gdb",
+  "layers": [
+    [
+      "hti_buildings",
+      "MultiPolygon"
+    ]
+  ],
+  "info": {
+    "hti_buildings": {
+      "layer_name": "hti_buildings",
+      "crs": "EPSG:4326",
+      "encoding": "UTF-8",
+      "fields": [
+        "area_in_meters",
+        "confidence"
+      ],
+      "dtypes": [
+        "float64",
+        "float64"
+      ],
+      "fid_column": "OBJECTID",
+      "geometry_name": "geometry",
+      "geometry_type": "MultiPolygon",
+      "features": 3957905,
+      "total_bounds": [
+        -74.4734373837478,
+        18.0227568100306,
+        -71.622083447456,
+        20.0875428553238
+      ],
+      "driver": "OpenFileGDB",
+      "capabilities": {
+        "random_read": true,
+        "fast_set_next_by_index": true,
+        "fast_spatial_filter": true,
+        "fast_feature_count": true,
+        "fast_total_bounds": true
+      },
+      "layer_metadata": null,
+      "dataset_metadata": null
+    }
+  },
+  "pyogrio_version": "0.11.1"
+}

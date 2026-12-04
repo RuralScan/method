@@ -1,0 +1,15 @@
+{
+  "reference_sha256": {
+    "boundary.json": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "departments.geojson": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812",
+    "haiti_threshold_tiles.json": "29f78a9ccf307e8b4e437d0693b793f6720076107cc8fba745af9b3510b86419",
+    "jeremie_study_area.geojson": "4a476794385259f3900059092e7040626a0c24abf92498b8a09f4cec6085ae23",
+    "google_jeremie.geojson": "9d73f5983b64839b807dfed672e8886866bef7471f8a2da4304f19b3d4f5b580"
+  },
+  "source_archive_sha256": "c91b8714f235d993b600713e72088aebd3a70527fc551a8ffb862ffb1a82b9cb",
+  "hdx_catalogue_metadata_sha256": "f55825c36a5bf98ab59dd3ced72c8b3a1496b4b00c4ea71acdfeef23608f1174",
+  "google_previous_audit": "priority/infrastructure/buildings-haiti-audit-20261201",
+  "source_condition": "HDX country curation: ODbL; original Google reference subset: CC BY 4.0; national/project boundaries retain their own source conditions",
+  "publication_or_source_redistribution_performed": false,
+  "formal_dataset_intake": false
+}

@@ -1,0 +1,5 @@
+component,classification,lower_exclusive_tC_ha,upper_inclusive_tC_ha,status,interpretation
+soc_0_30cm,low,0,1.2,approved_interpretation_2026-12-04,Lower global positive-loss tercile; temporal-change confidence unverified
+soc_0_30cm,medium,1.2,3.6,approved_interpretation_2026-12-04,Middle global positive-loss tercile; temporal-change confidence unverified
+soc_0_30cm,high,3.6,,approved_interpretation_2026-12-04,Upper global positive-loss tercile; temporal-change confidence unverified
+soc_0_30cm,none_very_little,,,not_established,No supported cutoff

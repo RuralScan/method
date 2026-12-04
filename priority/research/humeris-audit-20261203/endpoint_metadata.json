@@ -1,0 +1,234 @@
+{
+  "1985": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "b1",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "float"
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      }
+    ],
+    "version": 1774959097912638,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/OC/1985",
+    "properties": {
+      "system:time_start": 486432000000,
+      "year": 1985,
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 412400097,
+      "system:index": "1985"
+    }
+  },
+  "2000": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "b1",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "float"
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      }
+    ],
+    "version": 1774957640660483,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/OC/2000",
+    "properties": {
+      "system:time_start": 959817600000,
+      "year": 2000,
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 413859284,
+      "system:index": "2000"
+    }
+  },
+  "2022": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "b1",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "float"
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      }
+    ],
+    "version": 1774959206524452,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/OC/2022",
+    "properties": {
+      "system:time_start": 1654041600000,
+      "year": 2022,
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 414791509,
+      "system:index": "2022"
+    }
+  },
+  "2023": {
+    "type": "Image",
+    "bands": [
+      {
+        "id": "b1",
+        "data_type": {
+          "type": "PixelType",
+          "precision": "float"
+        },
+        "dimensions": [
+          40076,
+          20038
+        ],
+        "crs": "EPSG:4326",
+        "crs_transform": [
+          0.008983152841195215,
+          0,
+          -180.00441663186973,
+          0,
+          -0.008983152841195215,
+          90.00220831593487
+        ]
+      }
+    ],
+    "version": 1774959771641347,
+    "id": "projects/gee-mdv/assets/HUMERIS/Map/OC/2023",
+    "properties": {
+      "system:time_start": 1685577600000,
+      "year": 2023,
+      "system:footprint": {
+        "type": "LinearRing",
+        "coordinates": [
+          [
+            -180,
+            -90
+          ],
+          [
+            180,
+            -90
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            -180,
+            90
+          ],
+          [
+            -180,
+            -90
+          ]
+        ]
+      },
+      "system:asset_size": 414697792,
+      "system:index": "2023"
+    }
+  }
+}

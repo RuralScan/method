@@ -1,0 +1,2053 @@
+{
+  "analysis_id": "87143457",
+  "areas": [
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4149,
+      "area_name": "Artibonite HT03",
+      "confidence_level": 2,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 95768,
+      "phase2_population": 119710,
+      "phase3_plus_population": 263362,
+      "phase3_population": 143652,
+      "phase4_population": 119710,
+      "phase5_population": 0,
+      "population": 478840,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        7
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4150,
+      "area_name": "Artibonite HT04",
+      "confidence_level": 1,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 76373,
+      "phase2_population": 95467,
+      "phase3_plus_population": 210027,
+      "phase3_population": 152747,
+      "phase4_population": 57280,
+      "phase5_population": 0,
+      "population": 381867,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        9
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4151,
+      "area_name": "Artibonite_HT01+HT05+HT08",
+      "confidence_level": 2,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 113090,
+      "phase2_population": 226179,
+      "phase3_plus_population": 414662,
+      "phase3_population": 263876,
+      "phase4_population": 150786,
+      "phase5_population": 0,
+      "population": 753930,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        1
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4152,
+      "area_name": "Bas plateau HT03",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 2,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 66702,
+      "phase2_population": 66702,
+      "phase3_plus_population": 133403,
+      "phase3_population": 106722,
+      "phase4_population": 26681,
+      "phase5_population": 0,
+      "population": 266806,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        4,
+        22
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4153,
+      "area_name": "Camp de deplacement",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 1,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 20475,
+      "phase2_population": 40950,
+      "phase3_plus_population": 143326,
+      "phase3_population": 71663,
+      "phase4_population": 71663,
+      "phase5_population": 0,
+      "population": 204750,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        23,
+        24
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4154,
+      "area_name": "Croix-Des-Bouquets et Tabarre P + TP",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 1,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 9897,
+      "phase2_population": 12371,
+      "phase3_plus_population": 27216,
+      "phase3_population": 17319,
+      "phase4_population": 9897,
+      "phase5_population": 0,
+      "population": 49483,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        25,
+        26
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4155,
+      "area_name": "Delmas, Pétion-Ville et Carrefour P + TP",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 180242,
+      "phase2_population": 216291,
+      "phase3_plus_population": 324436,
+      "phase3_population": 252339,
+      "phase4_population": 72097,
+      "phase5_population": 0,
+      "population": 720969,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        27
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4156,
+      "area_name": "Grande-Anse HT07.",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 21089,
+      "phase2_population": 52723,
+      "phase3_plus_population": 137080,
+      "phase3_population": 84357,
+      "phase4_population": 52723,
+      "phase5_population": 0,
+      "population": 210893,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        12
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4157,
+      "area_name": "Grande-Anse HT08 + Jérémie.",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 43187,
+      "phase2_population": 129560,
+      "phase3_plus_population": 259120,
+      "phase3_population": 194340,
+      "phase4_population": 64780,
+      "phase5_population": 0,
+      "population": 431867,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        11
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4158,
+      "area_name": "Haut plateau HT04",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 98126,
+      "phase2_population": 147189,
+      "phase3_plus_population": 245314,
+      "phase3_population": 171720,
+      "phase4_population": 73594,
+      "phase5_population": 0,
+      "population": 490629,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        2
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4159,
+      "area_name": "Nippes HT01",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "invalid_polygon",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 45533,
+      "phase2_population": 56916,
+      "phase3_plus_population": 125214,
+      "phase3_population": 91065,
+      "phase4_population": 34149,
+      "phase5_population": 0,
+      "population": 227663,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        18
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4160,
+      "area_name": "Nippes HT07 + HT08",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 43800,
+      "phase2_population": 65700,
+      "phase3_plus_population": 109500,
+      "phase3_population": 65700,
+      "phase4_population": 43800,
+      "phase5_population": 0,
+      "population": 218999,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        21
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4161,
+      "area_name": "Nord-est HT02 + HT03",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 84957,
+      "phase2_population": 148675,
+      "phase3_plus_population": 191154,
+      "phase3_population": 148675,
+      "phase4_population": 42479,
+      "phase5_population": 0,
+      "population": 424785,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        5
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4162,
+      "area_name": "Nord HT02",
+      "confidence_level": 2,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 134929,
+      "phase2_population": 236125,
+      "phase3_plus_population": 303589,
+      "phase3_population": 236125,
+      "phase4_population": 67464,
+      "phase5_population": 0,
+      "population": 674643,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        8
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4163,
+      "area_name": "Nord HT03",
+      "confidence_level": 2,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 42097,
+      "phase2_population": 98227,
+      "phase3_plus_population": 140324,
+      "phase3_population": 98227,
+      "phase4_population": 42097,
+      "phase5_population": 0,
+      "population": 280648,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        14
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4164,
+      "area_name": "Nord-ouest HT01",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 55260,
+      "phase2_population": 73680,
+      "phase3_plus_population": 239460,
+      "phase3_population": 165780,
+      "phase4_population": 73680,
+      "phase5_population": 0,
+      "population": 368400,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        6
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4165,
+      "area_name": "Nord-ouest HT02",
+      "confidence_level": 1,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 66746,
+      "phase2_population": 111243,
+      "phase3_plus_population": 266983,
+      "phase3_population": 200237,
+      "phase4_population": 66746,
+      "phase5_population": 0,
+      "population": 444972,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        20
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4166,
+      "area_name": "Ouest HT05",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 40685,
+      "phase2_population": 71199,
+      "phase3_plus_population": 91542,
+      "phase3_population": 71199,
+      "phase4_population": 20343,
+      "phase5_population": 0,
+      "population": 203425,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        19
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4167,
+      "area_name": "Ouest HT06",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 2,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 22261,
+      "phase2_population": 33391,
+      "phase3_plus_population": 55652,
+      "phase3_population": 44522,
+      "phase4_population": 11130,
+      "phase5_population": 0,
+      "population": 111304,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        15,
+        28
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4168,
+      "area_name": "Ouest HT07+HT03",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "invalid_polygon",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 139987,
+      "phase2_population": 174983,
+      "phase3_plus_population": 384963,
+      "phase3_population": 279973,
+      "phase4_population": 104990,
+      "phase5_population": 0,
+      "population": 699933,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        0
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4169,
+      "area_name": "Ouest_HT01- La gonave",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 1,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 20465,
+      "phase2_population": 30697,
+      "phase3_plus_population": 51162,
+      "phase3_population": 30697,
+      "phase4_population": 20465,
+      "phase5_population": 0,
+      "population": 102323,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        17,
+        29
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4170,
+      "area_name": "Port-au-Prince et Cité Soleil P + TP",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 183350,
+      "phase2_population": 229188,
+      "phase3_plus_population": 504213,
+      "phase3_population": 320863,
+      "phase4_population": 183350,
+      "phase5_population": 0,
+      "population": 916752,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        30
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4171,
+      "area_name": "Sud-Est HT01",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 126940,
+      "phase2_population": 126940,
+      "phase3_plus_population": 253880,
+      "phase3_population": 177716,
+      "phase4_population": 76164,
+      "phase5_population": 0,
+      "population": 507761,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        10
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4172,
+      "area_name": "Sud-Est HT07",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 90052,
+      "phase2_population": 90052,
+      "phase3_plus_population": 180104,
+      "phase3_population": 126073,
+      "phase4_population": 54031,
+      "phase5_population": 0,
+      "population": 360208,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        13
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4173,
+      "area_name": "Sud HT01 et HT07",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 93271,
+      "phase2_population": 186541,
+      "phase3_plus_population": 341993,
+      "phase3_population": 248722,
+      "phase4_population": 93271,
+      "phase5_population": 0,
+      "population": 621804,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        3
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "High",
+      "area_id": 4174,
+      "area_name": "Sud HT08",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "valid_polygon_pending_partition_review",
+      "hfa_value": 3,
+      "native_label": "Emergency",
+      "phase": 4,
+      "phase1_population": 29858,
+      "phase2_population": 89573,
+      "phase3_plus_population": 179146,
+      "phase3_population": 104502,
+      "phase4_population": 74644,
+      "phase5_population": 0,
+      "population": 298576,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        16
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4175,
+      "area_name": "Ville de Ouanaminthe",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 16104,
+      "phase2_population": 24156,
+      "phase3_plus_population": 40260,
+      "phase3_population": 28182,
+      "phase4_population": 12078,
+      "phase5_population": 0,
+      "population": 80520,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        31
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4176,
+      "area_name": "Ville des Cayes",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 29707,
+      "phase2_population": 29707,
+      "phase3_plus_population": 59414,
+      "phase3_population": 47531,
+      "phase4_population": 11883,
+      "phase5_population": 0,
+      "population": 118827,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        32
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4177,
+      "area_name": "Ville des Gonaives",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 50242,
+      "phase2_population": 62803,
+      "phase3_plus_population": 138167,
+      "phase3_population": 100485,
+      "phase4_population": 37682,
+      "phase5_population": 0,
+      "population": 251212,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        33
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    },
+    {
+      "approved_phase_crosswalk_label": "Medium",
+      "area_id": 4178,
+      "area_name": "Ville du Cap Haitien",
+      "confidence_level": 3,
+      "critical_phase_5": false,
+      "from_date": "2026-09-01T00:00:00.000Z",
+      "geometry_status": "point_only",
+      "hfa_value": 3,
+      "native_label": "Crisis",
+      "phase": 3,
+      "phase1_population": 80502,
+      "phase2_population": 112703,
+      "phase3_plus_population": 128803,
+      "phase3_population": 96602,
+      "phase4_population": 32201,
+      "phase5_population": 0,
+      "population": 322008,
+      "risk_of_famine": false,
+      "source_feature_indices": [
+        34
+      ],
+      "spatial_score": null,
+      "spatial_score_status": "not_released_geometry_review",
+      "thru_date": "2027-02-28T00:00:00.000Z"
+    }
+  ],
+  "candidate_repaired_polygons": {
+    "coverage_km2": 26261.55521108519,
+    "coverage_percent": 96.8459576109903,
+    "cross_phase_overlap_union_km2": 8.19985576187416,
+    "pairs": [
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.052307313874497774,
+        "right": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.20527234231718336,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.24633351926323266,
+        "right": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.36968649488304434,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.1797637931141088,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4150,
+          "feature_index": 9,
+          "name": "Artibonite HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.19117697387737906,
+        "right": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4150,
+          "feature_index": 9,
+          "name": "Artibonite HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.23908561015196042,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.24589103621547934,
+        "right": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.2577244053950957,
+        "right": {
+          "area_id": 4164,
+          "feature_index": 6,
+          "name": "Nord-ouest HT01",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.11437345532285885,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.12555760149057058,
+        "right": {
+          "area_id": 4166,
+          "feature_index": 19,
+          "name": "Ouest HT05",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.2667982939814175,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.040430262677199805,
+        "right": {
+          "area_id": 4166,
+          "feature_index": 19,
+          "name": "Ouest HT05",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.40965203162603836,
+        "right": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 0.7412535191926352,
+        "right": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 1.6896786344668961,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 0.15661168477965118,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        },
+        "overlap_km2": 0.011090394164529829,
+        "right": {
+          "area_id": 4160,
+          "feature_index": 21,
+          "name": "Nippes HT07 + HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        },
+        "overlap_km2": 0.01685435210574846,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.04200596640685863,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4159,
+          "feature_index": 18,
+          "name": "Nippes HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.23334588354172198,
+        "right": {
+          "area_id": 4160,
+          "feature_index": 21,
+          "name": "Nippes HT07 + HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4159,
+          "feature_index": 18,
+          "name": "Nippes HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.051259182275435966,
+        "right": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4159,
+          "feature_index": 18,
+          "name": "Nippes HT01",
+          "phase": 3
+        },
+        "overlap_km2": 3.183303002898486,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4160,
+          "feature_index": 21,
+          "name": "Nippes HT07 + HT08",
+          "phase": 4
+        },
+        "overlap_km2": 1.7308876599891578,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4161,
+          "feature_index": 5,
+          "name": "Nord-est HT02 + HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.18250156514331128,
+        "right": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4161,
+          "feature_index": 5,
+          "name": "Nord-est HT02 + HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.6609825858412219,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        },
+        "overlap_km2": 0.29270969321702195,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        },
+        "overlap_km2": 0.297983778906303,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4166,
+          "feature_index": 19,
+          "name": "Ouest HT05",
+          "phase": 3
+        },
+        "overlap_km2": 0.369935873138399,
+        "right": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4167,
+          "feature_index": 15,
+          "name": "Ouest HT06",
+          "phase": 3
+        },
+        "overlap_km2": 0.9447838530967981,
+        "right": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4167,
+          "feature_index": 15,
+          "name": "Ouest HT06",
+          "phase": 3
+        },
+        "overlap_km2": 0.5399250509515491,
+        "right": {
+          "area_id": 4172,
+          "feature_index": 13,
+          "name": "Sud-Est HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.011318616097829949,
+        "right": {
+          "area_id": 4171,
+          "feature_index": 10,
+          "name": "Sud-Est HT01",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.24828208697566628,
+        "right": {
+          "area_id": 4172,
+          "feature_index": 13,
+          "name": "Sud-Est HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4171,
+          "feature_index": 10,
+          "name": "Sud-Est HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.5815516779456139,
+        "right": {
+          "area_id": 4172,
+          "feature_index": 13,
+          "name": "Sud-Est HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4171,
+          "feature_index": 10,
+          "name": "Sud-Est HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.02391389854974433,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        },
+        "overlap_km2": 2.099401693383065,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      }
+    ],
+    "polygon_count": 22,
+    "sum_minus_union_km2": 17.052746898669284,
+    "uncovered_km2": 855.276435791809
+  },
+  "deduplicated_phase3_plus_population": 5943469,
+  "deduplicated_population": 11224797,
+  "feature_count": 35,
+  "geometry_status_counts": {
+    "invalid_polygon": 2,
+    "point_only": 8,
+    "valid_polygon_pending_partition_review": 20
+  },
+  "native_valid_polygons_only": {
+    "coverage_km2": 23224.6789987504,
+    "coverage_percent": 85.64672806934252,
+    "cross_phase_overlap_union_km2": 7.966510207820967,
+    "pairs": [
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.052307313874497774,
+        "right": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.20527234231718336,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.24633351926323266,
+        "right": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.36968649488304434,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4149,
+          "feature_index": 7,
+          "name": "Artibonite HT03",
+          "phase": 4
+        },
+        "overlap_km2": 0.1797637931141088,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4150,
+          "feature_index": 9,
+          "name": "Artibonite HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.19117697387737906,
+        "right": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4150,
+          "feature_index": 9,
+          "name": "Artibonite HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.23908561015196042,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.24589103621547934,
+        "right": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.2577244053950957,
+        "right": {
+          "area_id": 4164,
+          "feature_index": 6,
+          "name": "Nord-ouest HT01",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.11437345532285885,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4151,
+          "feature_index": 1,
+          "name": "Artibonite_HT01+HT05+HT08",
+          "phase": 4
+        },
+        "overlap_km2": 0.12555760149057058,
+        "right": {
+          "area_id": 4166,
+          "feature_index": 19,
+          "name": "Ouest HT05",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.2667982939814175,
+        "right": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.040430262677199805,
+        "right": {
+          "area_id": 4166,
+          "feature_index": 19,
+          "name": "Ouest HT05",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 0.7412535191926352,
+        "right": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 1.6896786344668961,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4156,
+          "feature_index": 12,
+          "name": "Grande-Anse HT07.",
+          "phase": 4
+        },
+        "overlap_km2": 0.15661168477965118,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        },
+        "overlap_km2": 0.011090394164529829,
+        "right": {
+          "area_id": 4160,
+          "feature_index": 21,
+          "name": "Nippes HT07 + HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4157,
+          "feature_index": 11,
+          "name": "Grande-Anse HT08 + Jérémie.",
+          "phase": 3
+        },
+        "overlap_km2": 0.01685435210574846,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4158,
+          "feature_index": 2,
+          "name": "Haut plateau HT04",
+          "phase": 3
+        },
+        "overlap_km2": 0.04200596640685863,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4160,
+          "feature_index": 21,
+          "name": "Nippes HT07 + HT08",
+          "phase": 4
+        },
+        "overlap_km2": 1.7308876599891578,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4161,
+          "feature_index": 5,
+          "name": "Nord-est HT02 + HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.18250156514331128,
+        "right": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4161,
+          "feature_index": 5,
+          "name": "Nord-est HT02 + HT03",
+          "phase": 3
+        },
+        "overlap_km2": 0.6609825858412219,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        },
+        "overlap_km2": 0.29270969321702195,
+        "right": {
+          "area_id": 4163,
+          "feature_index": 14,
+          "name": "Nord HT03",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3
+        },
+        "overlap_km2": 0.297983778906303,
+        "right": {
+          "area_id": 4165,
+          "feature_index": 20,
+          "name": "Nord-ouest HT02",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4167,
+          "feature_index": 15,
+          "name": "Ouest HT06",
+          "phase": 3
+        },
+        "overlap_km2": 0.5399250509515491,
+        "right": {
+          "area_id": 4172,
+          "feature_index": 13,
+          "name": "Sud-Est HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4171,
+          "feature_index": 10,
+          "name": "Sud-Est HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.5815516779456139,
+        "right": {
+          "area_id": 4172,
+          "feature_index": 13,
+          "name": "Sud-Est HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": false,
+        "left": {
+          "area_id": 4171,
+          "feature_index": 10,
+          "name": "Sud-Est HT01",
+          "phase": 3
+        },
+        "overlap_km2": 0.02391389854974433,
+        "right": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        }
+      },
+      {
+        "different_native_phase": true,
+        "left": {
+          "area_id": 4173,
+          "feature_index": 3,
+          "name": "Sud HT01 et HT07",
+          "phase": 3
+        },
+        "overlap_km2": 2.099401693383065,
+        "right": {
+          "area_id": 4174,
+          "feature_index": 16,
+          "name": "Sud HT08",
+          "phase": 4
+        }
+      }
+    ],
+    "polygon_count": 20,
+    "sum_minus_union_km2": 11.600802902259602,
+    "uncovered_km2": 3892.1526239077157
+  },
+  "period": [
+    "2026-09-01T00:00:00.000Z",
+    "2027-02-28T00:00:00.000Z"
+  ],
+  "phase_counts": {
+    "3": 20,
+    "4": 10
+  },
+  "point_features_inside_different_phase_polygon": 0,
+  "point_location_checks": [
+    {
+      "area_id": 4152,
+      "candidate_polygon_containers": [
+        {
+          "area_id": 4152,
+          "feature_index": 4,
+          "name": "Bas plateau HT03",
+          "phase": 3,
+          "same_native_phase": true
+        }
+      ],
+      "feature_index": 22,
+      "name": "Bas plateau HT03",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4153,
+      "candidate_polygon_containers": [],
+      "feature_index": 23,
+      "name": "Camp de deplacement",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4153,
+      "candidate_polygon_containers": [],
+      "feature_index": 24,
+      "name": "Camp de deplacement",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4154,
+      "candidate_polygon_containers": [],
+      "feature_index": 25,
+      "name": "Croix-Des-Bouquets et Tabarre P + TP",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4154,
+      "candidate_polygon_containers": [],
+      "feature_index": 26,
+      "name": "Croix-Des-Bouquets et Tabarre P + TP",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4155,
+      "candidate_polygon_containers": [],
+      "feature_index": 27,
+      "name": "Delmas, Pétion-Ville et Carrefour P + TP",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4167,
+      "candidate_polygon_containers": [
+        {
+          "area_id": 4168,
+          "feature_index": 0,
+          "name": "Ouest HT07+HT03",
+          "phase": 3,
+          "same_native_phase": true
+        }
+      ],
+      "feature_index": 28,
+      "name": "Ouest HT06",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4169,
+      "candidate_polygon_containers": [
+        {
+          "area_id": 4169,
+          "feature_index": 17,
+          "name": "Ouest_HT01- La gonave",
+          "phase": 4,
+          "same_native_phase": true
+        }
+      ],
+      "feature_index": 29,
+      "name": "Ouest_HT01- La gonave",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4170,
+      "candidate_polygon_containers": [],
+      "feature_index": 30,
+      "name": "Port-au-Prince et Cité Soleil P + TP",
+      "phase": 4,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4175,
+      "candidate_polygon_containers": [
+        {
+          "area_id": 4161,
+          "feature_index": 5,
+          "name": "Nord-est HT02 + HT03",
+          "phase": 3,
+          "same_native_phase": true
+        }
+      ],
+      "feature_index": 31,
+      "name": "Ville de Ouanaminthe",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4176,
+      "candidate_polygon_containers": [],
+      "feature_index": 32,
+      "name": "Ville des Cayes",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4177,
+      "candidate_polygon_containers": [],
+      "feature_index": 33,
+      "name": "Ville des Gonaives",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    },
+    {
+      "area_id": 4178,
+      "candidate_polygon_containers": [
+        {
+          "area_id": 4162,
+          "feature_index": 8,
+          "name": "Nord HT02",
+          "phase": 3,
+          "same_native_phase": true
+        }
+      ],
+      "feature_index": 34,
+      "name": "Ville du Cap Haitien",
+      "phase": 3,
+      "point_is_not_footprint": true,
+      "within_lsib": true
+    }
+  ],
+  "point_only_population": 2664521,
+  "repair_adopted": false,
+  "repair_diagnostics": [
+    {
+      "area_id": 4159,
+      "feature_index": 18,
+      "invalid_reason": "Self-intersection[-73.5611037473486 18.3466568072904]",
+      "linework_area_km2": 637.7268435609235,
+      "linework_parts": 4,
+      "linework_wkb_sha256": "5b8c3e08cbfaa1874ef7b7b7e6c8331c80ec6a08cdad4d79072048a3b7bd1d81",
+      "method_symmetric_difference_km2": 0.0,
+      "method_topologically_equal": true,
+      "name": "Nippes HT01",
+      "native_signed_ring_area_km2_not_valid_coverage": 637.6920418911775,
+      "phase": 3,
+      "repair_adopted": false,
+      "structure_area_km2": 637.7268435609235,
+      "structure_wkb_sha256": "c7bcb8bcf4d2015921e2632c3ea8a2def79c7805b7f251871a87e019b37b2ce3"
+    },
+    {
+      "area_id": 4168,
+      "feature_index": 0,
+      "invalid_reason": "Self-intersection[-72.2847433224756 18.4658283387622]",
+      "linework_area_km2": 2438.949815171606,
+      "linework_parts": 7,
+      "linework_wkb_sha256": "7a24dd1f4c9e996549d34f0341cfd11663b4f5877f5f3b0ab00a5d9c843345a2",
+      "method_symmetric_difference_km2": 0.0,
+      "method_topologically_equal": true,
+      "name": "Ouest HT07+HT03",
+      "native_signed_ring_area_km2_not_valid_coverage": 2438.9222113187548,
+      "phase": 3,
+      "repair_adopted": false,
+      "structure_area_km2": 2438.949815171605,
+      "structure_wkb_sha256": "b1e944b21e0a6468dc89b99042409cb8ddb5c118af9f5986087cb8b62ff26628"
+    }
+  ],
+  "runtime_ready": false,
+  "unique_areas": 30,
+  "versions": {
+    "geos": "3.13.1",
+    "pyproj": "3.7.2",
+    "shapely": "2.1.2"
+  }
+}

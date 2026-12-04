@@ -1,0 +1,19 @@
+{
+  "README.md": "b7cb7a5d23e7fca59802dd26390b39516e3ab275bcf3b86b96aaa55f5440f7f4",
+  "acquire_jeremie.py": "6d7a2240c2d50b22bf26e247f75d0cf807aef2e0e13dd9ca0e586ff4dfef397f",
+  "analyze_jeremie.py": "a4660e535fb9b66cfe98786081746944f5efa08e3027087b7ef944be7d114faf",
+  "archive-receipt.json": "aae97fe2fb091bd235a8b6d6b98d18e5b893c51a4368e5fbd6353d22f7f78081",
+  "asset.json": "07fda7713bb94ae5db3a00bcb41566bd3693a7ac19d53a66e0927539e4e6d842",
+  "config.json": "4a75bf897efa45526a054ad2122e745da31bd4f5086a6a8fcddd2ba046a0fc32",
+  "count_only.py": "c37c9a760a62556d9ce391b9ccf60cd59e2fa54066b14dbe19fa7fc15dbe7633",
+  "department_presence.json": "998378fa1c5ad4fd0ded253cef15442a27d151dfded1d9daa1107b0813e19160",
+  "haiti_threshold_tiles.json": "29f78a9ccf307e8b4e437d0693b793f6720076107cc8fba745af9b3510b86419",
+  "inputs.json": "07fad03661593e34ab8cb96be439e9bf911a2d6f5b04941100fe224496eff95a",
+  "inspection.json": "71a911513ed563f0d7e6683abc07fea622bb3fdb38191d9eb1131a6ef3f54d66",
+  "jeremie-acquisition.json": "68c77f97400d65e212d68600e0c62e27901736b969e6db707ee15e4cbb3a04ad",
+  "metadata-acquisition.json": "215aaf5091adea5938f0651bbe9224381cab56df2edc0d43dee8518cfa69e362",
+  "prepare.py": "1d0f0e70520097ad994659b0f1ec3793eea407f103b83860e9691cbc6deeb89e",
+  "presence.py": "afa14979fa3f1235cb59dffa736fd3aac8465a743af04fd3e8d13a489e131ed7",
+  "query-status.json": "74f106f80690f3428585fd1c327cf6a5637715967e5f193c1c8da18863e1c33e",
+  "query_gee.py": "bd18aac25bb6ff1e6aef313ee56bae83da0f9afe545cc2fa3770df97782b5c13"
+}
