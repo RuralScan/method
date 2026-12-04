@@ -44,7 +44,11 @@ def main():
         for row in sample:
             lon = rng.uniform(*settings['longitude_range'])
             lat = math.degrees(math.asin(rng.uniform(sinlo, sinhi)))
-            assert float(row['longitude']) == lon and float(row['latitude']) == lat
+            assert float(row['longitude']) == lon
+            # asin/sin implementations differ across macOS/Linux libm builds.
+            # 1e-10 degrees is about 0.011 mm: far below native grid precision.
+            # Manifest hashes above still enforce the exact retained sample bytes.
+            assert math.isclose(float(row['latitude']), lat, rel_tol=0, abs_tol=1e-10)
             for key in ['start_raw', 'end_raw', 'cover_2021']:
                 row[key] = float(row[key]) if row[key] else float('nan')
         rows.extend(sample)
