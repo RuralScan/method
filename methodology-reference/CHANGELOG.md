@@ -6,6 +6,10 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.30.2] - 2026-12-04
+
+- Keep the country-pilot section reachable when its runtime release identifier is unavailable, and state that no pilot evidence edition is inferred.
+
 ## [0.30.1] - 2026-11-27
 
 - Link newer dataset assessments from the data-selection chapter while preserving the historical evidence edition.

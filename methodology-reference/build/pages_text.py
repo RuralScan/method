@@ -1327,13 +1327,19 @@ def build():
         + live_pins()
         + f"<p>{link('review.html', 'Review queues and review records')}.</p>"
     )
+    body += '<h2 id="pilot">The country pilot uses its own release</h2>'
     if pilot:
         body += (
-            '<h2 id="pilot">The country pilot uses its own release</h2>'
             f"<p>The country pilot is maintained separately and pins a release of its own: {code(pilot['release_id'])}, "
             f"built from revision {code(pilot['source_revision'][:8])}. That is a different edition from the recipe edition shown here. "
             "The two are listed side by side so that a reader comparing them knows they differ; no arithmetic is made between them. "
             "In either release, a mapping whose calibration is held has no approved breakpoints.</p>"
+        )
+    else:
+        body += (
+            "<p>No country-pilot release identifier is available from the runtime revision used for this build. "
+            "This methodology therefore makes no claim about the pilot's evidence edition. "
+            "Its release must be checked separately before comparing results.</p>"
         )
     body += (
         '<h2 id="words">Terms</h2>'
