@@ -1,0 +1,82 @@
+{
+  "ext": ".nc",
+  "path": "/neodc/esacci/biomass/data/agb/maps/v7.0/netcdf/ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc",
+  "size": 186991408,
+  "name": "ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc",
+  "location": [
+    "on_disk"
+  ],
+  "fileset": "spot-62151-v7.0",
+  "type": "file",
+  "directory": "/neodc/esacci/biomass/data/agb/maps/v7.0/netcdf",
+  "last_modified": "2026-05-12T12:32:22",
+  "phenomena": [
+    {
+      "best_name": "longitude",
+      "agg_string": "0b7366e303dd15bc6ec11443770e21ce",
+      "standard_name": "longitude",
+      "var_id": "lon",
+      "units": "degrees_east",
+      "long_name": "WGS84 longitude coordinate"
+    },
+    {
+      "best_name": "time",
+      "agg_string": "b0778f6a4a0a171355d28fdb2cf89a91",
+      "standard_name": "time",
+      "var_id": "time",
+      "units": "days",
+      "long_name": "Reference Year"
+    },
+    {
+      "best_name": "CRS definition",
+      "agg_string": "2ae8b17606c45af69b59393321814fc9",
+      "var_id": "crs",
+      "long_name": "CRS definition"
+    },
+    {
+      "best_name": "Quality Flag",
+      "agg_string": "8742cfc48d56c124373c22c4cf4da997",
+      "var_id": "diff_qf",
+      "long_name": "Quality Flag"
+    },
+    {
+      "best_name": "latitude",
+      "agg_string": "45d35fddbe57a84411146810ce3aef71",
+      "standard_name": "latitude",
+      "var_id": "lat",
+      "units": "degrees_north",
+      "long_name": "WGS84 latitude coordinate"
+    },
+    {
+      "best_name": "AGB Difference",
+      "agg_string": "23b23aad65b0392e8789dfe0ce01e371",
+      "var_id": "diff",
+      "units": "Mg/ha",
+      "long_name": "AGB Difference"
+    },
+    {
+      "best_name": "time_bnds",
+      "agg_string": "8416ee9aa0dee39d6fe2acf960412228",
+      "var_id": "time_bnds"
+    },
+    {
+      "best_name": "lon_bnds",
+      "agg_string": "24d77ee1458c74ccf9ddbbdc8b6276de",
+      "var_id": "lon_bnds"
+    },
+    {
+      "best_name": "lat_bnds",
+      "agg_string": "80a4a82ca1f7505ed996d79c0db1ef1f",
+      "var_id": "lat_bnds"
+    },
+    {
+      "best_name": "Standard Deviation",
+      "agg_string": "576126bbb9d1d616e2421f175c158c07",
+      "var_id": "diff_sd",
+      "units": "Mg/ha",
+      "long_name": "Standard Deviation"
+    }
+  ],
+  "md5": "73912d0e8de93472caf0b6b8baa809c8",
+  "download": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/netcdf/ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc?download=1"
+}

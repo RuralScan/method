@@ -2,6 +2,8 @@
 
 26 November 2026 (Colombia time; request confirmation 27 November UTC). Technical inspection requested by Pete. Neither alternative is activated as an executable binding. The nine core variables and optional infrastructure scope remain unchanged.
 
+> **29 November follow-up:** EPM and mEPM access is resolved. Private inspection found 95.74% valid coverage of the pinned Haiti boundary; all valid area aggregates to High. See [acquisition, coverage and remaining limitations](2026-11-29-epm-haiti-inspection.md). The original decision record below is retained as historical status. Option 2 remains held.
+
 ## Decision status
 
 | Candidate | Haiti coverage established? | Fit to approved four classes | Remaining hold |

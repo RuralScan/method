@@ -1,0 +1,32 @@
+{
+  "power_classes": [
+    "line",
+    "minor_line",
+    "cable"
+  ],
+  "attribute_fields": [
+    "voltage",
+    "operator",
+    "name",
+    "ref",
+    "cables",
+    "wires",
+    "location"
+  ],
+  "department_name_field": "nom2_dep",
+  "review_tag_keys": [
+    "highway",
+    "building",
+    "construction",
+    "disused",
+    "abandoned",
+    "demolished"
+  ],
+  "lifecycle_prefixes": [
+    "construction:",
+    "disused:",
+    "abandoned:",
+    "demolished:"
+  ],
+  "deduplication_policy": "Flag candidates only; preserve distinct mapped ways and circuits."
+}

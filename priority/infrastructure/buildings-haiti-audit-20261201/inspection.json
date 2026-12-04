@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "google": {
+      "counts": {
+        "source_records": 17127,
+        "positive_area_records": 17127
+      },
+      "duplicate_id_groups": {},
+      "exact_normalized_geometry_groups": [],
+      "repeated_plus_code_groups": {},
+      "sum_clipped_footprint_m2": 1109150.548700374,
+      "confidence_passing_display_cutoff": 9282,
+      "passes_tile_precision_threshold": 3248,
+      "ambiguous_or_missing_tile": 0,
+      "positive_overlap_pairs": 3911,
+      "max_overlap_iou": 0.3059420181526611
+    },
+    "historical": {
+      "counts": {
+        "source_records": 12857,
+        "positive_area_records": 12856,
+        "empty_geometry": 1
+      },
+      "duplicate_id_groups": {},
+      "exact_normalized_geometry_groups": [
+        [
+          "2514",
+          "3504"
+        ]
+      ],
+      "repeated_plus_code_groups": null,
+      "sum_clipped_footprint_m2": 893845.5783130261,
+      "positive_overlap_pairs": 784,
+      "max_overlap_iou": 1.0
+    }
+  },
+  "cross_source_overlap": {
+    "all": {
+      "google_records": 17127,
+      "historical_records": 12856,
+      "positive_overlap_pairs": 19171,
+      "google_with_any_historical_overlap": 12682,
+      "historical_with_any_google_overlap": 11495
+    },
+    "tile_precision_threshold": {
+      "google_records": 3248,
+      "historical_records": 12856,
+      "positive_overlap_pairs": 3908,
+      "google_with_any_historical_overlap": 2662,
+      "historical_with_any_google_overlap": 3550
+    }
+  },
+  "review_queue_sha256": "cae90f6fbb3f906f3f033fb48449294ec423fcf376fbc6f26d90080e8807f150",
+  "input_sha256": {
+    "google_jeremie.geojson": "9d73f5983b64839b807dfed672e8886866bef7471f8a2da4304f19b3d4f5b580",
+    "jeremie_study_area.geojson": "4a476794385259f3900059092e7040626a0c24abf92498b8a09f4cec6085ae23",
+    "haiti_threshold_tiles.json": "29f78a9ccf307e8b4e437d0693b793f6720076107cc8fba745af9b3510b86419"
+  },
+  "historical_zip_sha256": "7e6f64452885afe9c1a2da13efbd8e53c00b41b0a2aa3db366d7f3e652ae6420",
+  "runtime_ready": false,
+  "automatic_merge": false,
+  "accuracy_validation": false,
+  "coverage_scope": "Historical Jeremie study area only; full-country geometry overlap not checked",
+  "area_crs": "EPSG:32618",
+  "config": {
+    "display_cutoff": 0.75,
+    "precision_target_percent": 90,
+    "confidence_policy": "Sensitivity only; no adopted inclusion threshold",
+    "area_crs": "EPSG:32618",
+    "automatic_merge": false
+  },
+  "config_sha256": "4a75bf897efa45526a054ad2122e745da31bd4f5086a6a8fcddd2ba046a0fc32",
+  "notes": "Date mismatch prevents interpreting spatial overlap as accuracy, recall, demolition or growth. Intersection-over-union is descriptive only; no overlap threshold or automatic merge is adopted."
+}

@@ -1,0 +1,7 @@
+classification,condition,numeric_cutoff_status,decision_status
+low,eligible and 0 < L <= Q1,not_calibrated,proposed
+medium,eligible and Q1 < L <= Q2,not_calibrated,proposed
+high,eligible and L > Q2,not_calibrated,proposed
+none_very_little,No threshold justified,not_calibrated,proposed
+not_assessed,"missing, invalid, unreliable, or inconsistent sign/quality",not_calibrated,proposed
+no_modelled_net_decline,valid L <= 0 with compatible zero/gain quality; unscored,not_calibrated,proposed

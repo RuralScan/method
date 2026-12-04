@@ -1,0 +1,1 @@
+[out:json][timeout:90];area["ISO3166-1"="HT"]["admin_level"="2"]->.a;(way["power"~"^(line|minor_line|cable)$"](area.a););out tags geom;

@@ -1,0 +1,12 @@
+{
+  "layer": "hti_buildings",
+  "source_crs": "EPSG:4326",
+  "area_crs": "EPSG:6933",
+  "display_cutoff": 0.75,
+  "precision_target_percent": 90,
+  "department_field": "nom2_dep",
+  "batch_size": 50000,
+  "overlap_batch_size": 10000,
+  "automatic_merge": false,
+  "confidence_policy": "Diagnostics only; no adopted inclusion threshold"
+}

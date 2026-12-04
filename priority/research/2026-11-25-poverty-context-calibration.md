@@ -1,12 +1,40 @@
 # Poverty classes calibrated to comparable economies
 
-25 November 2026. Provisional contextual calibration, not an accepted runtime rule.
+25 November 2026 calibration; numerical provisional defaults approved on 2 December 2026 below. Not an accepted runtime rule.
 
 **Subsequent direction approved by Pete:** use global references separately within World Bank income tiers; regional or national adaptation requires documented justification. The pooled low/lower-middle reference below records the initial comparison and is no longer the recommended default. Approval of this reference design does not constitute exact-content acceptance of the numerical rules.
 
 Table representation: one poverty variable in T5 now links through `classification_set_ref` to three [CSV classification records](../classifications/README.md), one for each income tier. Each carries the same variable/concern identity and measure, plus context, cutoffs and reference-sample provenance. The review selector uses pinned FY2027 country membership, with no cross-tier fallback. This implements the table extension; scientific acceptance and runtime activation remain separate.
 
 Poverty must be contextualized to the setting. US poverty-area thresholds are excluded from this calibration. Published, applicable classifications remain preferred. This interim analysis uses the distribution of World Bank poverty estimates within comparable economies because no transferable published four-class headcount scheme was established in the preceding search.
+
+## Numeric bands for review — 2 December 2026
+
+**Approval recorded, 2 December 2026:** Pete replied “ok fine” after reviewing the per-income-tier numerical bands and recommendation to retain them as provisional defaults. This approves the existing full-precision LIC, LMC and UMC cuts listed below, with the $3/day (2021 PPP) measure, GSAP 2024 reference, FY2027 grouping, upper-inclusive boundaries, local contextualisation and no separate None/very-little band. Displayed values remain rounded. This supersedes the earlier numerical-approval hold; it does not establish current local source representativeness or runtime release. The original proposal text below is retained as the decision basis.
+
+Next classification decision: retain the existing per-income-tier calibration below as the provisional default for review. The income-tier design is already approved; this section does not infer approval of the numerical cuts from the later carbon approval. These are the current CSV values displayed to two decimal places, not a new calibration.
+
+Measure: percentage of people below **$3/day at 2021 PPP**. Reference: GSAP 2024 lined-up estimates, grouped by pinned FY2027 World Bank income tier. Use the same poverty line in every tier; changing the comparison group does not change the measured poverty line.
+
+| World Bank tier | Low (%) | Medium (%) | High (%) |
+|---|---:|---:|---:|
+| Low income | 0–40.86 | >40.86–67.17 | >67.17–100 |
+| Lower-middle income | 0–5.92 | >5.92–39.49 | >39.49–100 |
+| Upper-middle income | 0–0.22 | >0.22–4.27 | >4.27–100 |
+
+**None/very little: no separate band.** Zero estimates remain Low; missing or invalid input remains Not assessed. Display rounding is not a threshold change: exact upper-inclusive cuts below remain the numerical source of truth.
+
+| Tier | Exact Low upper cut | Exact Medium upper cut | Reference areas |
+|---|---:|---:|---:|
+| LIC | 40.86 | 67.17333333333333 | 339 |
+| LMC | 5.916666666666663 | 39.486666666666665 | 525 |
+| UMC | 0.22 | 4.2700000000000005 | 745 |
+
+Rationale: divide the available subnational area-record distribution into thirds within comparable income tiers. Each area record has equal influence; no population or equal-country weighting is implied. This gives a reproducible relative ranking without importing US poverty-area thresholds or inventing a universal severe-poverty percentage. It is a RuralScan calibration, not a World Bank-published Low/Medium/High severity standard.
+
+Interpretation limits: High means relatively high within that tier, not equivalent absolute deprivation across tiers. Preserve raw headcount alongside class. Rates cover all population; the variable's legacy rural label does not make them rural-only. Country-endorsed poverty lines or regional/national reference alternatives remain possible with an explicit rationale. Haiti's LMC estimates rely on a 2012 survey lined up to 2024; acceptance of a generic class rule would not establish their present-day representativeness.
+
+Recommended next decision: confirm these existing numeric bands as the provisional default, retaining contextualisation and all limitations. No new data acquisition, spatial processing or recalibration was undertaken. `priority/context_rules.py check` reverified the current CSV/reference consistency on 2 December 2026.
 
 ## Initial reference and classes
 

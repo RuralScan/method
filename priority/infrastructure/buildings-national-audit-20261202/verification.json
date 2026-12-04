@@ -1,0 +1,10 @@
+{
+  "date_local": "2026-12-02",
+  "full_inventory_replay_exact": true,
+  "national_overlap_queue_replay_exact": true,
+  "cross_route_replay_exact": true,
+  "source_zip_crc_verified": true,
+  "source_size_matches_catalogue": true,
+  "geometry_repaired": false,
+  "automatic_merge": false
+}

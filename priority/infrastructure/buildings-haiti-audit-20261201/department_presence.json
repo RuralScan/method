@@ -1,0 +1,62 @@
+[
+  {
+    "department": "Sud",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:44.442623+00:00"
+  },
+  {
+    "department": "Sud-Est",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:46.756043+00:00"
+  },
+  {
+    "department": "Nippes",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:48.951011+00:00"
+  },
+  {
+    "department": "Ouest",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:51.766776+00:00"
+  },
+  {
+    "department": "Grande-Anse",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:53.699002+00:00"
+  },
+  {
+    "department": "Centre",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:55.087266+00:00"
+  },
+  {
+    "department": "Artibonite",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:46:57.347573+00:00"
+  },
+  {
+    "department": "Nord-Est",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:47:00.368797+00:00"
+  },
+  {
+    "department": "Nord",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:47:04.579729+00:00"
+  },
+  {
+    "department": "Nord-Ouest",
+    "at_least_one_footprint": true,
+    "sample_count": 1,
+    "queried_utc": "2026-12-02T02:47:07.361156+00:00"
+  }
+]

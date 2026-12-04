@@ -1,0 +1,278 @@
+{
+  "DIFF": {
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/aggregated/ESACCI-BIOMASS-L4-AGB-MERGED-DIFF-1000m-fv7.0.tif",
+    "count": 2,
+    "shape": [
+      18000,
+      36000
+    ],
+    "dtypes": [
+      "int16",
+      "int16"
+    ],
+    "nodata": null,
+    "scales": [
+      1.0,
+      1.0
+    ],
+    "offsets": [
+      0.0,
+      0.0
+    ],
+    "transform": [
+      0.01,
+      0.0,
+      -180.0,
+      0.0,
+      -0.01,
+      90.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "descriptions": [
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF-1000m-2020_2010-fv6.0",
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF-1000m-2020_2019-fv6.0"
+    ],
+    "block_shapes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "tags": {
+      "cdm_data_type": "INT",
+      "comment": "These data were produced at ESA CCI as part of the ESA Biomass CCI project.",
+      "Conventions": "CF-1.7",
+      "creator_email": "santoro@gamma-rs.ch",
+      "creator_name": "GAMMA Remote Sensing",
+      "creator_url": "www.gamma-rs.ch",
+      "date_created": "2026-1-23",
+      "EPSG": "4326",
+      "format_version": "CCI Data Standards v2.1",
+      "geospatial_lat_max": "90",
+      "geospatial_lat_min": "-90",
+      "geospatial_lat_resolution": "0.01",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_max": "180",
+      "geospatial_lon_min": "-180",
+      "geospatial_lon_resolution": "0.01",
+      "geospatial_lon_units": "degrees_east",
+      "geospatial_vertical_max": "0.0",
+      "geospatial_vertical_min": "0.0",
+      "history": "AGB estimation with BIOMASAR-L v202510, AGB estimation with BIOMASAR-C v202510, Merging of AGB estimates v202510, change detection v202510",
+      "id": "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF-1000m-fv7.0",
+      "institution": "GAMMA Remote Sensing",
+      "keywords": "satellite, observation, forest, biomass",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+      "key_variables": "AGB",
+      "license": "ESA CCI Data Policy: free and open access",
+      "naming authority": "ch.gamma-rs",
+      "platform": "ALOS-1, ENVISAT,ALOS-2, Sentinel-1A, Sentinel-1B",
+      "product_version": "7.0",
+      "proj4": "+proj=longlat +datum=WGS84 +no_defs",
+      "project": "Climate Change Initiative - European Space Agency",
+      "references": "http://cci.esa.int/biomass",
+      "sensor": "PALSAR-1, SAR-C, PALSAR-2, SAR-C",
+      "source": "ALOS-1 PALSAR-1 FB, ENVISAT ASAR WideSwath, ALOS-2 PALSAR-2 FB and WB, Sentinel-1 GRD",
+      "spatial_resolution": "1000 m",
+      "standard_name_vocabulary": "NetCDF Climate and Forecast (CF) Metadata Convention version 67",
+      "summary": "This dataset contains a global map of above-ground biomass change INDICATOR (AGB Difference) for the years 2020_2010 2020_2019.",
+      "time_coverage_duration": "P1Y",
+      "time_coverage_end": "20201231T235959Z",
+      "time_coverage_resolution": "P1Y",
+      "time_coverage_start": "20100101T000000Z",
+      "title": "ESA CCI above-ground biomass change INDICATOR level 4, years 2020_2010",
+      "tracking_id": "1AA9B124-65A9-46A2-88E3-BF7C60E381E7",
+      "AREA_OR_POINT": "Area"
+    }
+  },
+  "DIFF_QF": {
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/aggregated/ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_QF-1000m-fv7.0.tif",
+    "count": 2,
+    "shape": [
+      18000,
+      36000
+    ],
+    "dtypes": [
+      "uint16",
+      "uint16"
+    ],
+    "nodata": null,
+    "scales": [
+      1.0,
+      1.0
+    ],
+    "offsets": [
+      0.0,
+      0.0
+    ],
+    "transform": [
+      0.01,
+      0.0,
+      -180.0,
+      0.0,
+      -0.01,
+      90.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "descriptions": [
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_QF-1000m-2020_2010-fv7.0",
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_QF-1000m-2020_2019-fv7.0"
+    ],
+    "block_shapes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "tags": {
+      "cdm_data_type": "INT",
+      "comment": "These data were produced at ESA CCI as part of the ESA Biomass CCI project.",
+      "Conventions": "CF-1.7",
+      "creator_email": "santoro@gamma-rs.ch",
+      "creator_name": "GAMMA Remote Sensing",
+      "creator_url": "www.gamma-rs.ch",
+      "date_created": "2026-1-23",
+      "EPSG": "4326",
+      "format_version": "CCI Data Standards v2.1",
+      "geospatial_lat_max": "90",
+      "geospatial_lat_min": "-90",
+      "geospatial_lat_resolution": "0.01",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_max": "180",
+      "geospatial_lon_min": "-180",
+      "geospatial_lon_resolution": "0.01",
+      "geospatial_lon_units": "degrees_east",
+      "geospatial_vertical_max": "0.0",
+      "geospatial_vertical_min": "0.0",
+      "history": "AGB estimation with BIOMASAR-L v202510, AGB estimation with BIOMASAR-C v202510, Merging of AGB estimates v202510, change detection v202510",
+      "id": "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_QF-1000m-fv7.0",
+      "institution": "GAMMA Remote Sensing",
+      "keywords": "satellite, observation, forest, biomass",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+      "key_variables": "AGB",
+      "license": "ESA CCI Data Policy: free and open access",
+      "naming authority": "ch.gamma-rs",
+      "platform": "ALOS-1, ENVISAT,ALOS-2, Sentinel-1A, Sentinel-1B",
+      "product_version": "7.0",
+      "proj4": "+proj=longlat +datum=WGS84 +no_defs",
+      "project": "Climate Change Initiative - European Space Agency",
+      "references": "http://cci.esa.int/biomass",
+      "sensor": "PALSAR-1, SAR-C, PALSAR-2, SAR-C",
+      "source": "ALOS-1 PALSAR-1 FB, ENVISAT ASAR WideSwath, ALOS-2 PALSAR-2 FB and WB, Sentinel-1 GRD",
+      "spatial_resolution": "1000 m",
+      "standard_name_vocabulary": "NetCDF Climate and Forecast (CF) Metadata Convention version 67",
+      "summary": "This dataset contains a global map of above-ground biomass change INDICATOR for the years 2020_2010 2020_2019.",
+      "time_coverage_duration": "P1Y",
+      "time_coverage_end": "20201231T235959Z",
+      "time_coverage_resolution": "P1Y",
+      "time_coverage_start": "20100101T000000Z",
+      "title": "ESA CCI above-ground biomass change INDICATOR level 4, years 2020_2010",
+      "tracking_id": "1AA9B124-65A9-46A2-88E3-BF7C60E381E7",
+      "AREA_OR_POINT": "Area"
+    }
+  },
+  "DIFF_SD": {
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/aggregated/ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_SD-1000m-fv7.0.tif",
+    "count": 2,
+    "shape": [
+      18000,
+      36000
+    ],
+    "dtypes": [
+      "uint16",
+      "uint16"
+    ],
+    "nodata": null,
+    "scales": [
+      1.0,
+      1.0
+    ],
+    "offsets": [
+      0.0,
+      0.0
+    ],
+    "transform": [
+      0.01,
+      0.0,
+      -180.0,
+      0.0,
+      -0.01,
+      90.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "descriptions": [
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_SD-1000m-2020_2010-fv7.0",
+      "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_SD-1000m-2020_2019-fv7.0"
+    ],
+    "block_shapes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "tags": {
+      "cdm_data_type": "INT",
+      "comment": "These data were produced at ESA CCI as part of the ESA Biomass CCI project.",
+      "Conventions": "CF-1.7",
+      "creator_email": "santoro@gamma-rs.ch",
+      "creator_name": "GAMMA Remote Sensing",
+      "creator_url": "www.gamma-rs.ch",
+      "date_created": "2026-1-23",
+      "EPSG": "4326",
+      "format_version": "CCI Data Standards v2.1",
+      "geospatial_lat_max": "90",
+      "geospatial_lat_min": "-90",
+      "geospatial_lat_resolution": "0.01",
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_max": "180",
+      "geospatial_lon_min": "-180",
+      "geospatial_lon_resolution": "0.01",
+      "geospatial_lon_units": "degrees_east",
+      "geospatial_vertical_max": "0.0",
+      "geospatial_vertical_min": "0.0",
+      "history": "AGB estimation with BIOMASAR-L v202510, AGB estimation with BIOMASAR-C v202510, Merging of AGB estimates v202510, change detection v202510",
+      "id": "ESACCI-BIOMASS-L4-AGB-MERGED-DIFF_SD-1000m-fv7.0",
+      "institution": "GAMMA Remote Sensing",
+      "keywords": "satellite, observation, forest, biomass",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+      "key_variables": "AGB",
+      "license": "ESA CCI Data Policy: free and open access",
+      "naming authority": "ch.gamma-rs",
+      "platform": "ALOS-1, ENVISAT,ALOS-2, Sentinel-1A, Sentinel-1B",
+      "product_version": "7.0",
+      "proj4": "+proj=longlat +datum=WGS84 +no_defs",
+      "project": "Climate Change Initiative - European Space Agency",
+      "references": "http://cci.esa.int/biomass",
+      "sensor": "PALSAR-1, SAR-C, PALSAR-2, SAR-C",
+      "source": "ALOS-1 PALSAR-1 FB, ENVISAT ASAR WideSwath, ALOS-2 PALSAR-2 FB and WB, Sentinel-1 GRD",
+      "spatial_resolution": "1000 m",
+      "standard_name_vocabulary": "NetCDF Climate and Forecast (CF) Metadata Convention version 67",
+      "summary": "This dataset contains a global map of above-ground biomass change INDICATOR (standard deviation) for the years 2020_2010 2020_2019.",
+      "time_coverage_duration": "P1Y",
+      "time_coverage_end": "20201231T235959Z",
+      "time_coverage_resolution": "P1Y",
+      "time_coverage_start": "20100101T000000Z",
+      "title": "ESA CCI above-ground biomass change INDICATOR level 4, years 2020_2010",
+      "tracking_id": "1AA9B124-65A9-46A2-88E3-BF7C60E381E7",
+      "AREA_OR_POINT": "Area"
+    }
+  }
+}

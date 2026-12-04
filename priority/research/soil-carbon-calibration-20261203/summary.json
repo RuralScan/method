@@ -1,0 +1,192 @@
+{
+  "proposal_status": "proposed_numeric_calibration_not_approved",
+  "runtime_ready": false,
+  "sources": [
+    {
+      "file": "samples.csv.gz",
+      "sample_set": "reference",
+      "sha256": "4b4c6c247baff8f5f9c327472f20574b58e2b5c7cdabf70faed6cb86aad322ab",
+      "n": 50000
+    },
+    {
+      "file": "samples.csv.gz",
+      "sample_set": "replicate",
+      "sha256": "ce9e60799650b2b0b6852f7e295e695701387d1b6561c076788ae98ead9f1cf9",
+      "n": 50000
+    }
+  ],
+  "drawn_n": 100000,
+  "eligible_n": 23620,
+  "positive_n": 13178,
+  "counts": {
+    "medium": 4265,
+    "no_modelled_net_decline": 10442,
+    "high": 4145,
+    "low": 4768
+  },
+  "cutoffs_tC_ha": [
+    1.2,
+    3.6
+  ],
+  "cutoffs_raw_difference": [
+    "4",
+    "12"
+  ],
+  "reference_sample_bootstrap_95pct": [
+    [
+      1.2,
+      1.2
+    ],
+    [
+      3.6,
+      3.6
+    ]
+  ],
+  "bootstrap_warning": "Monte Carlo reference-sampling variability only; NOT model, change or ecological uncertainty.",
+  "sensitivity": {
+    "primary": {
+      "eligible_n": 23620,
+      "positive_n": 13178,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    },
+    "valid_source_any_cover": {
+      "eligible_n": 24014,
+      "positive_n": 13449,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    },
+    "vegetated_rural": {
+      "eligible_n": 22350,
+      "positive_n": 12482,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    },
+    "crop_and_grass_only": {
+      "eligible_n": 9563,
+      "positive_n": 5612,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    },
+    "reference": {
+      "eligible_n": 11717,
+      "positive_n": 6505,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    },
+    "replicate": {
+      "eligible_n": 11903,
+      "positive_n": 6673,
+      "cuts_tC_ha": [
+        1.2,
+        3.6
+      ]
+    }
+  },
+  "landcover_counts": [
+    {
+      "worldcover_class": 10,
+      "n": 9601,
+      "classes": {
+        "high": 1722,
+        "low": 1580,
+        "medium": 1902,
+        "no_modelled_net_decline": 4397
+      }
+    },
+    {
+      "worldcover_class": 20,
+      "n": 2167,
+      "classes": {
+        "no_modelled_net_decline": 1118,
+        "medium": 326,
+        "low": 609,
+        "high": 114
+      }
+    },
+    {
+      "worldcover_class": 30,
+      "n": 6815,
+      "classes": {
+        "no_modelled_net_decline": 2913,
+        "low": 1424,
+        "medium": 1228,
+        "high": 1250
+      }
+    },
+    {
+      "worldcover_class": 40,
+      "n": 2748,
+      "classes": {
+        "medium": 562,
+        "high": 565,
+        "no_modelled_net_decline": 1038,
+        "low": 583
+      }
+    },
+    {
+      "worldcover_class": 60,
+      "n": 1270,
+      "classes": {
+        "no_modelled_net_decline": 574,
+        "medium": 134,
+        "low": 478,
+        "high": 84
+      }
+    },
+    {
+      "worldcover_class": 90,
+      "n": 442,
+      "classes": {
+        "high": 181,
+        "medium": 56,
+        "no_modelled_net_decline": 165,
+        "low": 40
+      }
+    },
+    {
+      "worldcover_class": 95,
+      "n": 44,
+      "classes": {
+        "medium": 7,
+        "no_modelled_net_decline": 21,
+        "low": 8,
+        "high": 8
+      }
+    },
+    {
+      "worldcover_class": 100,
+      "n": 533,
+      "classes": {
+        "no_modelled_net_decline": 216,
+        "low": 46,
+        "medium": 50,
+        "high": 221
+      }
+    }
+  ],
+  "maximum_positive_loss_tC_ha": 79.5,
+  "haiti_diagnostic": {
+    "input_sha256": "cf8e50e8d774397edf30985196ac911486bf067f9d63f864c971860d44ed123d",
+    "n": 1440,
+    "counts": {
+      "no_modelled_net_decline": 490,
+      "high": 277,
+      "low": 129,
+      "medium": 194,
+      "not_assessed": 30,
+      "outside_reference_domain": 320
+    },
+    "warning": "Existing equal-landcover-stratum sample; NOT national area percentages or validated country classes."
+  }
+}

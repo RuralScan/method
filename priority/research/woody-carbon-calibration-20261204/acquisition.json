@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04",
+  "complete": true,
+  "size": 186991408,
+  "producer_md5_verified": "73912d0e8de93472caf0b6b8baa809c8",
+  "observed_sha256": "c4f440df7c8970db374e0bd74108f05eb89ad871fbc7f2006e3a32e3c11030b2",
+  "source_url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/netcdf/ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc?download=1",
+  "method": "Anonymous HTTP byte ranges; resumed earlier complete chunks; assembled full file; producer MD5 checked before any raster analysis.",
+  "raster_redistributed": false,
+  "native_format": "NetCDF",
+  "geotiff_status": "All three fields match at 1440 diagnostic locations (1269 unique cells); metadata discrepancy remains; global identity not established."
+}

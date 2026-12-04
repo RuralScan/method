@@ -1,0 +1,11 @@
+{
+  "collection.json": "f19f69b70cef334daf2c8b1589459662f1893e91246bc22fc3c491a56d601957",
+  "coverage.json": "d323c8f58b86e839b7294dff324d3e0cc742c3802150cf5980d5bd1baafe02ca",
+  "endpoint_metadata.json": "02a52646fecbf2df80e46b5b7544cc18ac1064d59076afdf4b1498426360d9a2",
+  "oc_summary_metadata.json": "d90d85fce31a81c2618ad289ae519655061b5aba912814d504ecf281c459c45b",
+  "probe_haiti.py": "386ed3d83e49824e5a0e31928665e9bebebe8816344e85b0b65ac60ca1db1836",
+  "probe_manifest.json": "8d27744d3a13114a5e9b56168c5e0aa31cf8a61a746d88bc5b1238df651f66f6",
+  "samples_raw.geojson": "ba0bac48695b611e277e81177d5e542c482500d66fe3b79388d3401c8217cf6e",
+  "sources.json": "bf0f980b2f23dfcbaa70c366372ed33ba9b0239bf3ce4e26fec9f08c8c1441eb",
+  "summary.json": "7fba06d2d548be6ff38c59033340c8f0a5ac66afaeb9964846259ed4128ac6bc"
+}

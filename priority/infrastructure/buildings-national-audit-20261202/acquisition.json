@@ -1,0 +1,119 @@
+{
+  "url": "https://data.humdata.org/dataset/574d5ccb-f4b3-43a8-8d26-ab4bc17c471d/resource/33cac0ca-a729-4896-bc17-eda80aa94e9c/download/hti_buildings.gdb.zip",
+  "resolved_url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/33cac0ca-a729-4896-bc17-eda80aa94e9c/hti_buildings.gdb.zip?AWSAccessKeyId=ASIAXYC32WNAS2KQGAUA&Signature=OPp2ej10CaatOOIdn%2BsDo4RYorY%3D&x-amz-security-token=FwoGZXIvYXdzEKL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDOuShvYlrdDxdCkDQiLBAYk9QwJp609Th5fDO20%2BA6wHu62BXEFZUZOnxuadu59wP4xQ%2BnoEXGdXEVv%2FJPQc46UFNNIfJzXe6FH31M4%2B9pGYDoydivzH1txPtU0HJjeiZOB7QItwP8OV4cavmoPYst9iPapyIJNDxOBsWqs37pSNxoH4PApBSgxjd0G1yia3fqnQalME4Y1W6HcEsYjirLGBNf29OSPn0%2BlQJX4OYvebi7vBQpjTs04iqKYy%2FzsF1BhIOrOVieE08gJZrqvs%2FxootObC2AYyLaG1JivDk6%2FZyJCqmsJx5gblG6gVJS7L2g5ovbqiJ1WE5OcQ7uzDVknDU9L5VA%3D%3D&Expires=1796258750",
+  "file": "hti_buildings.gdb.zip",
+  "bytes": 239168926,
+  "sha256": "c91b8714f235d993b600713e72088aebd3a70527fc551a8ffb862ffb1a82b9cb",
+  "headers": {
+    "Content-Length": "239168926",
+    "Last-Modified": "Mon, 16 Feb 2026 22:17:14 GMT",
+    "ETag": "\"5acc7fa6111e95e4f06595d744c08157\"",
+    "Content-Type": "application/zip"
+  },
+  "retrieved_utc": "2026-12-03T00:44:49.288043+00:00",
+  "members": [
+    {
+      "name": "a00000005.gdbtablx",
+      "bytes": 4128,
+      "crc32": "620e7970"
+    },
+    {
+      "name": "a00000004.gdbtablx",
+      "bytes": 4128,
+      "crc32": "5237b8d2"
+    },
+    {
+      "name": "a00000005.gdbtable",
+      "bytes": 1724,
+      "crc32": "3d86bca7"
+    },
+    {
+      "name": "a00000004.gdbtable",
+      "bytes": 4787,
+      "crc32": "d2ce88fb"
+    },
+    {
+      "name": "gdb",
+      "bytes": 8,
+      "crc32": "701aad4b"
+    },
+    {
+      "name": "timestamps",
+      "bytes": 400,
+      "crc32": "89898d0f"
+    },
+    {
+      "name": "a00000002.gdbtablx",
+      "bytes": 4128,
+      "crc32": "4ce9960c"
+    },
+    {
+      "name": "a00000003.gdbtablx",
+      "bytes": 4128,
+      "crc32": "c0ebd6e1"
+    },
+    {
+      "name": "a00000009.gdbtable",
+      "bytes": 311788256,
+      "crc32": "a9fb2113"
+    },
+    {
+      "name": "a00000009.gdbtablx",
+      "bytes": 19793952,
+      "crc32": "289e0a72"
+    },
+    {
+      "name": "a00000002.gdbtable",
+      "bytes": 2074,
+      "crc32": "1c266948"
+    },
+    {
+      "name": "a00000003.gdbtable",
+      "bytes": 777,
+      "crc32": "06161eac"
+    },
+    {
+      "name": "a00000009.gdbindexes",
+      "bytes": 122,
+      "crc32": "b013f869"
+    },
+    {
+      "name": "a00000006.gdbtable",
+      "bytes": 282,
+      "crc32": "eacc8be5"
+    },
+    {
+      "name": "a00000007.gdbtable",
+      "bytes": 2282,
+      "crc32": "998b3b71"
+    },
+    {
+      "name": "a00000006.gdbtablx",
+      "bytes": 4128,
+      "crc32": "d42a690a"
+    },
+    {
+      "name": "a00000007.gdbtablx",
+      "bytes": 4128,
+      "crc32": "74b2e622"
+    },
+    {
+      "name": "a00000001.gdbtable",
+      "bytes": 343,
+      "crc32": "20ea44df"
+    },
+    {
+      "name": "a00000001.gdbtablx",
+      "bytes": 4128,
+      "crc32": "cbdb5b9d"
+    },
+    {
+      "name": "a00000009.spx",
+      "bytes": 51417110,
+      "crc32": "e90e8b5c"
+    }
+  ],
+  "metadata_sha256": "f55825c36a5bf98ab59dd3ced72c8b3a1496b4b00c4ea71acdfeef23608f1174",
+  "licence_recorded": "Open Database License (ODC-ODbL)",
+  "national_selection": "HDX country curation using UN Geospatial Hub boundaries; not identical to pinned LSIB boundary"
+}

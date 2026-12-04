@@ -1,0 +1,247 @@
+{
+  "ESA/CCI/Above_Ground_Biomass/V7_0": {
+    "error": "ImageCollection.load: ImageCollection asset 'ESA/CCI/Above_Ground_Biomass/V7_0' not found (does not exist or caller does not have access)."
+  },
+  "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB": {
+    "count": 10,
+    "ids": [
+      "CCI_BIOMASS_100m_AGB_2007_V6",
+      "CCI_BIOMASS_100m_AGB_2010_V6",
+      "CCI_BIOMASS_100m_AGB_2015_V6",
+      "CCI_BIOMASS_100m_AGB_2016_V6",
+      "CCI_BIOMASS_100m_AGB_2017_V6",
+      "CCI_BIOMASS_100m_AGB_2018_V6",
+      "CCI_BIOMASS_100m_AGB_2019_V6",
+      "CCI_BIOMASS_100m_AGB_2020_V6",
+      "CCI_BIOMASS_100m_AGB_2021_V6",
+      "CCI_BIOMASS_100m_AGB_2022_V6"
+    ],
+    "first": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "AGB",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            405000,
+            157500
+          ],
+          "crs": "EPSG:4326",
+          "crs_transform": [
+            0.0008888888888888889,
+            0,
+            -180,
+            0,
+            -0.0008888888888888889,
+            80
+          ]
+        },
+        {
+          "id": "SD",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            405000,
+            157500
+          ],
+          "crs": "EPSG:4326",
+          "crs_transform": [
+            0.0008888888888888889,
+            0,
+            -180,
+            0,
+            -0.0008888888888888889,
+            80
+          ]
+        }
+      ],
+      "version": 1756902937372660.0,
+      "id": "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB/CCI_BIOMASS_100m_AGB_2007_V6",
+      "properties": {
+        "Conventions": "CF-1.7",
+        "keywords": "satellite, observation, forest, biomass",
+        "references": "http://cci.esa.int/biomass",
+        "year": "2007",
+        "naming_authority": "ch.gamma-rs",
+        "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+        "project": "Climate Change Initiative - European Space Agency",
+        "source": "ALOS-2 PALSAR-2 FB and WB, Sentinel-1 GRD",
+        "platform": "ALOS-2, Sentinel-1A, Sentinel-1B",
+        "institution": "GAMMA Remote Sensing",
+        "cdm_data_type": "INT",
+        "format_version": "CCI Data Standards v2.1",
+        "creator_email": "santoro@gamma-rs.ch",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              -180,
+              -90
+            ],
+            [
+              180,
+              -90
+            ],
+            [
+              180,
+              90
+            ],
+            [
+              -180,
+              90
+            ],
+            [
+              -180,
+              -90
+            ]
+          ]
+        },
+        "spatial_resolution": "100 m",
+        "EPSG": "4326",
+        "key_variables": "AGB",
+        "product_version": "6.0",
+        "date_created": "2025-04-17",
+        "system:time_end": 1199059200000,
+        "version": "6.0",
+        "system:time_start": 1167609600000,
+        "license": "ESA CCI Data Policy: free and open access",
+        "AREA_OR_POINT": "Area",
+        "creator_name": "GAMMA Remote Sensing",
+        "sensor": "PALSAR-2, SAR-C",
+        "creator_url": "www.gamma-rs.ch",
+        "system:asset_size": 25727052644,
+        "system:index": "CCI_BIOMASS_100m_AGB_2007_V6"
+      }
+    }
+  },
+  "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB_DIFF": {
+    "count": 9,
+    "ids": [
+      "CCI_BIOMASS_DIFF_AGB_100m_2010_2007",
+      "CCI_BIOMASS_DIFF_AGB_100m_2016_2015",
+      "CCI_BIOMASS_DIFF_AGB_100m_2017_2016",
+      "CCI_BIOMASS_DIFF_AGB_100m_2018_2017",
+      "CCI_BIOMASS_DIFF_AGB_100m_2019_2018",
+      "CCI_BIOMASS_DIFF_AGB_100m_2020_2010",
+      "CCI_BIOMASS_DIFF_AGB_100m_2020_2019",
+      "CCI_BIOMASS_DIFF_AGB_100m_2021_2020",
+      "CCI_BIOMASS_DIFF_AGB_100m_2022_2021"
+    ],
+    "first": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "AGB_DIFF_SD",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            405000,
+            157500
+          ],
+          "crs": "EPSG:4326",
+          "crs_transform": [
+            0.0008888888888888889,
+            0,
+            -180,
+            0,
+            -0.0008888888888888889,
+            80
+          ]
+        },
+        {
+          "id": "AGB_DIFF_QF",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 255
+          },
+          "dimensions": [
+            405000,
+            157500
+          ],
+          "crs": "EPSG:4326",
+          "crs_transform": [
+            0.0008888888888888889,
+            0,
+            -180,
+            0,
+            -0.0008888888888888889,
+            80
+          ]
+        }
+      ],
+      "version": 1756903016724682,
+      "id": "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB_DIFF/CCI_BIOMASS_DIFF_AGB_100m_2010_2007",
+      "properties": {
+        "Conventions": "CF-1.7",
+        "keywords": "satellite, observation, forest, biomass",
+        "references": "http://cci.esa.int/biomass",
+        "naming_authority": "ch.gamma-rs",
+        "start_year": "2007",
+        "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+        "project": "Climate Change Initiative - European Space Agency",
+        "source": "ALOS-2 PALSAR-2 FB and WB, Sentinel-1 GRD",
+        "platform": "ALOS-2, Sentinel-1A, Sentinel-1B",
+        "institution": "GAMMA Remote Sensing",
+        "cdm_data_type": "INT",
+        "format_version": "CCI Data Standards v2.1",
+        "creator_email": "santoro@gamma-rs.ch",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              -180,
+              -90
+            ],
+            [
+              180,
+              -90
+            ],
+            [
+              180,
+              90
+            ],
+            [
+              -180,
+              90
+            ],
+            [
+              -180,
+              -90
+            ]
+          ]
+        },
+        "spatial_resolution": "100 m",
+        "EPSG": "4326",
+        "key_variables": "AGB_DIFF",
+        "product_version": "6.0",
+        "date_created": "2025-04-17",
+        "system:time_end": 1293753600000,
+        "version": "6.0",
+        "system:time_start": 1167609600000,
+        "license": "ESA CCI Data Policy: free and open access",
+        "AREA_OR_POINT": "Area",
+        "creator_name": "GAMMA Remote Sensing",
+        "sensor": "PALSAR-2, SAR-C",
+        "creator_url": "www.gamma-rs.ch",
+        "system:asset_size": 15582066945,
+        "end_year": "2010",
+        "system:index": "CCI_BIOMASS_DIFF_AGB_100m_2010_2007"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "decision_date": "2026-12-04",
+  "reviewer": "Pete Steward",
+  "user_instruction": "ok approved, capture those soil carbon classes and limitations, then proceed with woody carbon loss classification. Make sure the analysis and method is recorded, Keep infrastructure in scope while we wait for Brayden.",
+  "classification_status": "approved",
+  "scope": "OpenLandMap v20250204; 0\u201330 cm; 2000\u20132005 minus 2020\u20132022; fixed global positive-loss reference; magnitude-only classes with temporal-change confidence unverified",
+  "cutoffs_tC_ha": [
+    1.2,
+    3.6
+  ],
+  "nonpositive": "no_modelled_net_decline_unscored",
+  "missing": "not_assessed",
+  "none_very_little": "not_established",
+  "runtime_ready": false,
+  "soil_woody_combination": "not_approved",
+  "historical_proposal": "proposed_classes.csv",
+  "calibration_manifest_sha256_before_acceptance": "9089f6f7a6221dadb7be3f7c49ba606a5da30e261fb0856ffdfe8db39c099735"
+}

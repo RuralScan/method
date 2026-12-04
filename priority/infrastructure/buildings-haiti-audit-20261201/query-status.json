@@ -1,0 +1,12 @@
+{
+  "date_local": "2026-12-01",
+  "national_count": "held_read_timeout",
+  "national_duplicate_geometry_check": "not_completed",
+  "national_extended_timeout_seconds": 240,
+  "initial_timeout_seconds": 60,
+  "department_totals": "held_incomplete_aggregate_queries",
+  "department_presence": "10_of_10_confirmed_by_bounded_samples",
+  "jeremie_subset": "complete_17127_features_18_pages",
+  "automatic_fallback_to_zero": false,
+  "attempt_notes": "Combined national aggregations with distinct counts were interrupted after nearly three minutes without result. Simpler aggregates and a standalone count failed at 60 seconds; a final standalone count failed at 240 seconds. Department presence and full Jeremie pagination succeeded."
+}

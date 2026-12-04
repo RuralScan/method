@@ -1,0 +1,23 @@
+{
+  "archive": "poverty-haiti-20261202/reviewed_sources.zip",
+  "members": {
+    "GSAP_AM26.xlsx": "a4b47f19b3cac0d9a3604bdb174de1a6f2b56908e3afbb143e68f8a139330671",
+    "GSAP_AM26_2023.ZIP": "5e2ce445a546c9a8131fc5de38088f1edbe2c91ef7cab19cf0159aa4f3e5a590",
+    "WB_income_groups.xlsx": "f164422e0c9868d12775727c88fc5fc4242512acc4006cc501fbcc5792c96b5d",
+    "audit/README.md": "bac1a2b7bcaedd0846b1dc709e25947c912106822650651e0322701fee74f41e",
+    "audit/contract.json": "e690b2fc0bda7e99ff62aab97918da61032607aa1f6c49ebafc8cecbc6054fa0",
+    "audit/inspection.json": "481ac2ba2622545a46c0759d085b7679c024ee40fcde4222a39be80a68e84481",
+    "audit/probe.py": "00314913b5d9b2e429f8ee6a1ffeeb0c10c38ce0eee6b5ed096ab48f4229c839",
+    "audit/verify_audit.py": "10414fea983f28a75d1a35ff05ad762f1143a55dfb1140316a885dcecfcb5e9b",
+    "findings.md": "0481b2a263aef61cd2f94cf0e54df9ccd8f845b320ec06a818b94bf73daee20b",
+    "priority/classifications/columns.json": "4d9fdadbb8c660787e1127c0e9522b2b81111ed23ea2e1840a938405af5fae2b",
+    "priority/classifications/country_groups.csv": "ca84f757fb2c4006a4f6647adc16cb326b0f64b2a317de7b30bdc72cda1e9ce2",
+    "priority/classifications/reference_samples.csv": "b80d52b46a1d0b1e0ce55dc2297ab981cb58ce72800486fae3ff783b856e9760",
+    "priority/classifications/rules.csv": "2342753c7702e49b216be819bbd8e7bd0dac3949a1b1847fc10ecc3a7e1a51ae",
+    "priority/classifications/sources.csv": "7f7293192ab91c3a74c7c1cd309d8065303482bcff660c55645d6da49797c3fb"
+  },
+  "remote_team_access_verified": false,
+  "sha256": "7d2cca3fbf4a8aa15d219d5fafec746197a90cc80681ce93ee8e90d32afaae55",
+  "size_bytes": 109791470,
+  "storage": "private sibling directory outside Git; no external upload"
+}

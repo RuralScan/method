@@ -1,0 +1,167 @@
+{
+  "input_sha256": {
+    "power": "bf6a91f7de8426488ba0878c7446059c554bd46ec1a92a858b9a7692615c430f",
+    "boundary": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+    "departments": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812"
+  },
+  "config_sha256": "be7f5b260d8de633999953fac664b71936237e32d2829f32476c6c8251894f15",
+  "source_timestamp_utc": "2026-11-26T21:52:35Z",
+  "area_selector_timestamp_utc": "2026-11-26T17:04:01Z",
+  "runtime_ready": false,
+  "automatic_merge": false,
+  "exposure_computed": false,
+  "national_completeness_established": false,
+  "geometry_repaired": false,
+  "counts": {
+    "empty_or_invalid_geometry": 0,
+    "haiti_positive_length_records": 310,
+    "missing_or_short_geometry": 0,
+    "nonsimple_source_geometry": 0,
+    "outside_or_touch_only_pinned_boundary": 0,
+    "source_records": 310
+  },
+  "source_classes": {
+    "line": 259,
+    "minor_line": 51
+  },
+  "haiti_classes": {
+    "line": {
+      "records": 259,
+      "mapped_line_km": 153.49650994537743
+    },
+    "minor_line": {
+      "records": 51,
+      "mapped_line_km": 31.993995659876312
+    },
+    "cable": {
+      "records": 0,
+      "mapped_line_km": 0.0
+    }
+  },
+  "haiti_mapped_line_km": 185.4905056052538,
+  "repeated_source_ids": {},
+  "exact_normalized_geometry_groups": [],
+  "topologically_equal_pairs": [],
+  "positive_length_overlap_pairs": [
+    {
+      "ids": [
+        "way/48646970",
+        "way/48646971"
+      ],
+      "shared_line_km": 0.007464426852278693
+    }
+  ],
+  "geometric_union_length_km": 185.48304117841175,
+  "sum_minus_union_length_km": 0.0074644268420343,
+  "missing_attribute_counts": {
+    "voltage": 272,
+    "operator": 277,
+    "name": 309,
+    "ref": 308,
+    "cables": 242,
+    "wires": 264,
+    "location": 310
+  },
+  "native_attribute_histograms": {
+    "voltage": {
+      "": 272,
+      "115000": 8,
+      "69000": 30
+    },
+    "operator": {
+      "": 277,
+      "EDH": 33
+    },
+    "name": {
+      "": 309,
+      "Route eglise de Dieu": 1
+    },
+    "ref": {
+      "": 308,
+      "Péligre - Port-au-Prince": 2
+    },
+    "cables": {
+      "": 242,
+      "1": 4,
+      "2": 4,
+      "3": 40,
+      "5": 5,
+      "6": 11,
+      "8": 4
+    },
+    "wires": {
+      "": 264,
+      "single": 45,
+      "triple": 1
+    },
+    "location": {
+      "": 310
+    }
+  },
+  "department_intersections": {
+    "Artibonite": {
+      "intersecting_way_count": 20,
+      "mapped_line_km": 6.556253033634043
+    },
+    "Centre": {
+      "intersecting_way_count": 15,
+      "mapped_line_km": 42.36429469865547
+    },
+    "Grande-Anse": {
+      "intersecting_way_count": 0,
+      "mapped_line_km": 0.0
+    },
+    "Nippes": {
+      "intersecting_way_count": 6,
+      "mapped_line_km": 1.4783984293947225
+    },
+    "Nord": {
+      "intersecting_way_count": 10,
+      "mapped_line_km": 6.714366554862623
+    },
+    "Nord-Est": {
+      "intersecting_way_count": 4,
+      "mapped_line_km": 1.9418698207438925
+    },
+    "Nord-Ouest": {
+      "intersecting_way_count": 0,
+      "mapped_line_km": 0.0
+    },
+    "Ouest": {
+      "intersecting_way_count": 256,
+      "mapped_line_km": 126.43532306796308
+    },
+    "Sud": {
+      "intersecting_way_count": 0,
+      "mapped_line_km": 0.0
+    },
+    "Sud-Est": {
+      "intersecting_way_count": 0,
+      "mapped_line_km": 0.0
+    }
+  },
+  "department_covered_mapped_line_km": 185.4905056052538,
+  "department_unmatched_mapped_line_km": 0.0,
+  "department_sum_minus_covered_length_km": 5.684341886080802e-14,
+  "national_boundary_comparison": {
+    "positive_length_records": 310,
+    "mapped_line_km": 185.49050560525367
+  },
+  "review_flags": [
+    {
+      "id": "way/49063604",
+      "reason": "conflicting_or_lifecycle_tags_need_review",
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "id": "way/308796677",
+      "reason": "conflicting_or_lifecycle_tags_need_review",
+      "tags": {
+        "highway": "path"
+      }
+    }
+  ],
+  "method": "Geodesic WGS84 length of native line geometry clipped to pinned boundary; no snapping, buffering, merging or repair. Department counts may repeat ways crossing boundaries. Union length is a geometry diagnostic, not unique circuits."
+}

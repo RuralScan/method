@@ -1,0 +1,12 @@
+{
+  "date_local": "2026-12-02",
+  "source": "HDX country-curated Google Open Buildings v3",
+  "country_inventory_geometry_checks": "complete_for_acquired_file",
+  "national_inventory_completeness": "not_established",
+  "global_gee_asset_count": "previous_timeout_preserved",
+  "exact_geometry_duplicate_check": "complete_no_exact_normalized_duplicates",
+  "positive_area_overlap_check": "complete_for_pinned_LSIB_selection_candidates_unresolved",
+  "runtime_ready": false,
+  "confidence_cutoff_adopted": false,
+  "automatic_merge": false
+}

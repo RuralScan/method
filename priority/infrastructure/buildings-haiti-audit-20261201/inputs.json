@@ -1,0 +1,11 @@
+{
+  "boundary_sha256": "dd853929ae8e731442f4a0d207eab6ea418b3d084e3a9599f6b3eb35c47277b9",
+  "departments_sha256": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812",
+  "google_jeremie_sha256": "9d73f5983b64839b807dfed672e8886866bef7471f8a2da4304f19b3d4f5b580",
+  "historical_zip_sha256": "7e6f64452885afe9c1a2da13efbd8e53c00b41b0a2aa3db366d7f3e652ae6420",
+  "historical_archive": "0_Methodology_&_Frameworks/priority_classification/haiti_national_infrastructure_2026_11_26/reviewed_sources.zip",
+  "historical_archive_sha256": "4f2475317c7c8cadafb9e8e5d4b43d5e9cba53441b6ba431aed0786b932d6e30",
+  "new_sources_location": "Private sibling buildings-haiti-20261201/reviewed_sources.zip; see archive-receipt.json",
+  "source_licence": "Google Open Buildings CC BY 4.0; historical source conditions retained separately",
+  "formal_dataset_intake": false
+}

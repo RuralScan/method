@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install source-replay dependency
-        run: python3 -m pip install 'pymupdf==1.27.2.3' 'jsonschema==4.25.1'
+        run: python3 -m pip install 'pymupdf==1.27.2.3' 'jsonschema==4.25.1' 'numpy==2.4.6' 'netCDF4==1.7.5.1.post1'
       - name: Read source packet revision
         id: pin
         run: |
@@ -56,6 +56,8 @@ jobs:
         run: python3 priority/research/verify_research.py
       - name: Verify Haiti water and food research audit records
         run: python3 priority/research/verify_haiti_bindings.py
+      - name: Verify recent carbon, poverty and IPC audit records
+        run: python3 priority/research/verify_recent_audits.py
       - name: Verify Haiti infrastructure research audit records
         run: python3 priority/infrastructure/verify_infrastructure.py
       - name: Check accepted package history against current evidence main

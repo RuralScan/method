@@ -1,0 +1,99 @@
+{
+  "type": "Image",
+  "bands": [
+    {
+      "id": "Map",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "dimensions": [
+        4320000,
+        1728000
+      ],
+      "crs": "EPSG:4326",
+      "crs_transform": [
+        8.333333333333333e-05,
+        0,
+        -180,
+        0,
+        -8.333333333333333e-05,
+        84
+      ]
+    }
+  ],
+  "version": 1746488833928724,
+  "id": "ESA/WorldCover/v200/2021",
+  "properties": {
+    "Map_class_names": [
+      "Tree cover",
+      "Shrubland",
+      "Grassland",
+      "Cropland",
+      "Built-up",
+      "Bare / sparse vegetation",
+      "Snow and ice",
+      "Permanent water bodies",
+      "Herbaceous wetland",
+      "Mangroves",
+      "Moss and lichen"
+    ],
+    "system:time_start": 1609459200000,
+    "system:footprint": {
+      "type": "LinearRing",
+      "coordinates": [
+        [
+          -180,
+          -90
+        ],
+        [
+          180,
+          -90
+        ],
+        [
+          180,
+          90
+        ],
+        [
+          -180,
+          90
+        ],
+        [
+          -180,
+          -90
+        ]
+      ]
+    },
+    "system:time_end": 1640991600000,
+    "Map_class_palette": [
+      "006400",
+      "ffbb22",
+      "ffff4c",
+      "f096ff",
+      "fa0000",
+      "b4b4b4",
+      "f0f0f0",
+      "0064c8",
+      "0096a0",
+      "00cf75",
+      "fae6a0"
+    ],
+    "Map_class_values": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "system:asset_size": 109661138988,
+    "system:index": "2021"
+  }
+}

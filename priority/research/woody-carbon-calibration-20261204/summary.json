@@ -1,0 +1,207 @@
+{
+  "status": "proposed_numeric_calibration_not_approved",
+  "runtime_ready": false,
+  "source_md5": "73912d0e8de93472caf0b6b8baa809c8",
+  "source_sha256": "c4f440df7c8970db374e0bd74108f05eb89ad871fbc7f2006e3a32e3c11030b2",
+  "source_bytes": 186991408,
+  "config_sha256": "41576955cfcd5c94a30140d52350679929162616f069055186cc848e4b686633",
+  "metadata": {
+    "product_version": "7.0",
+    "id": "ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc",
+    "title": "ESA CCI above-ground biomass change INDICATOR level 4, years 2010-2020",
+    "history": "AGB estimation with BIOMASAR-L,v202511, AGB estimation with BIOMASAR-C,v202511, Merging of AGB estimates,v202511, change detection,v202511",
+    "shape": [
+      1,
+      18000,
+      36000
+    ],
+    "lat_edges": [
+      89.995,
+      -89.995
+    ],
+    "lon_edges": [
+      -179.995,
+      179.995
+    ],
+    "chunking": {
+      "diff": [
+        1,
+        3600,
+        7200
+      ],
+      "diff_sd": [
+        1,
+        3600,
+        7200
+      ],
+      "diff_qf": [
+        1,
+        3600,
+        7200
+      ]
+    }
+  },
+  "grid_counts": {
+    "all_grid_cells": 648000000,
+    "valid_numeric_cells": 648000000,
+    "invalid_cells": 0,
+    "positive_loss_cells_any_valid_flag": 40678122
+  },
+  "valid_numeric_quality_counts": {
+    "0": 529762319,
+    "1": 8350413,
+    "2": 4421820,
+    "3": 81256509,
+    "4": 12166240,
+    "5": 12042699
+  },
+  "reference_and_sensitivity": {
+    "primary": {
+      "quality_flags": [
+        1,
+        2
+      ],
+      "n_positive": 8350448,
+      "area_km2": 7355712.15572723,
+      "cutoffs_Mg_dry_matter_ha": [
+        3,
+        11
+      ],
+      "cutoffs_tC_ha": [
+        1.41,
+        5.17
+      ],
+      "classes": {
+        "low": {
+          "n": 3185110,
+          "area_km2": 2834916.4883515416
+        },
+        "medium": {
+          "n": 2472510,
+          "area_km2": 2128980.320265563
+        },
+        "high": {
+          "n": 2692828,
+          "area_km2": 2391815.3471101252
+        }
+      }
+    },
+    "strong_loss_only": {
+      "quality_flags": [
+        1
+      ],
+      "n_positive": 4792889,
+      "area_km2": 4307228.640213931,
+      "cutoffs_Mg_dry_matter_ha": [
+        2,
+        8
+      ],
+      "cutoffs_tC_ha": [
+        0.94,
+        3.76
+      ],
+      "classes": {
+        "low": {
+          "n": 1787259,
+          "area_km2": 1621606.8068212038
+        },
+        "medium": {
+          "n": 1459185,
+          "area_km2": 1303672.1459536029
+        },
+        "high": {
+          "n": 1546445,
+          "area_km2": 1381949.6874391234
+        }
+      }
+    },
+    "all_positive_differences": {
+      "quality_flags": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_positive": 40678122,
+      "area_km2": 37883668.75068757,
+      "cutoffs_Mg_dry_matter_ha": [
+        3,
+        9
+      ],
+      "cutoffs_tC_ha": [
+        1.41,
+        4.23
+      ],
+      "classes": {
+        "low": {
+          "n": 16268074,
+          "area_km2": 14749535.240151588
+        },
+        "medium": {
+          "n": 11946417,
+          "area_km2": 11085429.721327165
+        },
+        "high": {
+          "n": 12463631,
+          "area_km2": 12048703.789208818
+        }
+      }
+    },
+    "primary_equal_pixel_weighting": {
+      "cutoffs_Mg_dry_matter_ha": [
+        3,
+        11
+      ]
+    }
+  },
+  "maximum_positive_dry_loss": 332,
+  "haiti_diagnostic": {
+    "n_locations": 1440,
+    "unique_cells": 1269,
+    "quality_flags_unique_cells": {
+      "3": 946,
+      "4": 166,
+      "5": 51,
+      "1": 65,
+      "2": 37,
+      "0": 4
+    },
+    "classes_locations": {
+      "not_assessed_unreliable_change": 1068,
+      "no_modelled_net_decline": 244,
+      "high": 17,
+      "low": 57,
+      "medium": 47,
+      "not_assessed_zero_or_background": 4,
+      "not_assessed_sign_quality_mismatch": 3
+    },
+    "classes_unique_cells": {
+      "not_assessed_unreliable_change": 946,
+      "no_modelled_net_decline": 217,
+      "high": 14,
+      "low": 49,
+      "medium": 36,
+      "not_assessed_zero_or_background": 4,
+      "not_assessed_sign_quality_mismatch": 3
+    },
+    "geotiff_comparison": {
+      "diff": {
+        "mismatch_locations": 0,
+        "maximum_absolute_difference": 0
+      },
+      "diff_sd": {
+        "mismatch_locations": 0,
+        "maximum_absolute_difference": 0
+      },
+      "diff_qf": {
+        "mismatch_locations": 0,
+        "maximum_absolute_difference": 0
+      }
+    },
+    "comparison_sample_sha256": "0958a2a6d93755cb3013b21c127f41ae5217f481ab395d2cbdb0eb6419760070",
+    "warning": "Equal land-cover-stratum diagnostic; not national area percentages or validation."
+  },
+  "meaning": "Relative magnitude of modelled woody aboveground decline; producer quality retained independently; no field validation or confidence guarantee."
+}

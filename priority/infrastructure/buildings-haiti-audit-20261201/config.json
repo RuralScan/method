@@ -1,0 +1,7 @@
+{
+  "display_cutoff": 0.75,
+  "precision_target_percent": 90,
+  "confidence_policy": "Sensitivity only; no adopted inclusion threshold",
+  "area_crs": "EPSG:32618",
+  "automatic_merge": false
+}

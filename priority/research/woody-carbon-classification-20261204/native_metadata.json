@@ -1,0 +1,280 @@
+{
+  "global": {
+    "_nc3_strict": 1,
+    "_NCProperties": "version=2,netcdf=4.9.2,hdf5=1.14.4",
+    "institution": "GAMMA Remote Sensing",
+    "source": "ALOS-2 PALSAR-2 FB and WB mosaics, Sentinel-1 GRD",
+    "history": "AGB estimation with BIOMASAR-L,v202511, AGB estimation with BIOMASAR-C,v202511, Merging of AGB estimates,v202511, change detection,v202511",
+    "references": "http://cci.esa.int/biomass",
+    "tracking_id": "1AA9B124-65A9-46A2-88E3-BF7C60E381E7",
+    "Conventions": "CF-1.7",
+    "product_version": "7.0",
+    "format_version": "CCI Data Standards v2.1",
+    "summary": "This dataset contains a global map of above-ground biomass change INDICATOR (AGB difference, quality flag and standard deviation) for the years 2020-2010",
+    "keywords": "satellite, observation, forest, biomass",
+    "id": "ESACCI-BIOMASS-L4-DIFF-1000m-2020-2010-fv7.0.nc",
+    "naming authority": "ch.gamma-rs",
+    "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Science Keywords",
+    "cdm_data_type": "INT",
+    "comment": "These data were produced at ESA CCI as part of the ESA Biomass CCI project.",
+    "creator_name": "GAMMA Remote Sensing",
+    "creator_url": "www.gamma-rs.ch",
+    "creator_email": "santoro@gamma-rs.ch",
+    "project": "Climate Change Initiative - European Space Agency",
+    "geospatial_lat_min": "-90",
+    "geospatial_lat_max": "90",
+    "geospatial_lon_min": "-180",
+    "geospatial_lon_max": "180",
+    "geospatial_vertical_min": "0.0",
+    "geospatial_vertical_max": "0.0",
+    "license": "ESA CCI Data Policy: free and open access",
+    "time_coverage_start": "20100101T000000Z",
+    "time_coverage_end": "20201231T235959Z",
+    "time_coverage_duration": "P1Y",
+    "time_coverage_resolution": "P10Y",
+    "standard_name_vocabulary": "NetCDF Climate and Forecast (CF) Metadata Convention version 67",
+    "platform": "ALOS-1, ALOS-2, ENVISAT,Sentinel-1A, Sentinel-1B",
+    "sensor": "PALSAR-1, PALSAR-2, ASAR, SAR-C",
+    "spatial_resolution": "1000 m",
+    "key_variables": "agb",
+    "geospatial_lon_units": "degrees_east",
+    "geospatial_lat_units": "degrees_north",
+    "geospatial_lon_resolution": "0.01",
+    "geospatial_lat_resolution": "0.01",
+    "date_created": "23-Jan-2026 15:48:49",
+    "EPSG": "4326",
+    "proj4": "+proj=longlat +datum=WGS84 +no_defs",
+    "title": "ESA CCI above-ground biomass change INDICATOR level 4, years 2010-2020"
+  },
+  "variables": {
+    "lon": {
+      "shape": [
+        36000
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "_Netcdf4Coordinates": [
+          0
+        ],
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "lon",
+        "_Netcdf4Dimid": 0,
+        "long_name": "WGS84 longitude coordinate",
+        "standard_name": "longitude",
+        "units": "degrees_east",
+        "bounds": "lon_bnds",
+        "valid_min": [
+          -180.0
+        ],
+        "valid_max": [
+          180.0
+        ]
+      },
+      "edges": [
+        -179.995,
+        179.995
+      ]
+    },
+    "lat": {
+      "shape": [
+        18000
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "lat",
+        "_Netcdf4Coordinates": [
+          1
+        ],
+        "_Netcdf4Dimid": 1,
+        "bounds": "lat_bnds",
+        "long_name": "WGS84 latitude coordinate",
+        "standard_name": "latitude",
+        "units": "degrees_north",
+        "valid_max": [
+          90.0
+        ],
+        "valid_min": [
+          -90.0
+        ]
+      },
+      "edges": [
+        89.995,
+        -89.995
+      ]
+    },
+    "time": {
+      "shape": [
+        1
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "time",
+        "_Netcdf4Coordinates": [
+          2
+        ],
+        "_Netcdf4Dimid": 2,
+        "bounds": "time_bnds1",
+        "long_name": "Reference Year",
+        "standard_name": "time",
+        "units": "days since 1990-01-01"
+      }
+    },
+    "diff_qf": {
+      "shape": [
+        1,
+        18000,
+        36000
+      ],
+      "dtype": "int16",
+      "attrs": {
+        "_FillValue": [
+          -32768
+        ],
+        "_Netcdf4Coordinates": [
+          2,
+          1,
+          0
+        ],
+        "grid_mapping": "crs",
+        "long_name": "Quality Flag",
+        "valid_max": [
+          5.0
+        ],
+        "valid_min": [
+          0.0
+        ]
+      }
+    },
+    "diff_sd": {
+      "shape": [
+        1,
+        18000,
+        36000
+      ],
+      "dtype": "int16",
+      "attrs": {
+        "_FillValue": [
+          -32768
+        ],
+        "_Netcdf4Coordinates": [
+          2,
+          1,
+          0
+        ],
+        "grid_mapping": "crs",
+        "long_name": "Standard Deviation",
+        "units": "Mg/ha",
+        "valid_max": [
+          10000.0
+        ],
+        "valid_min": [
+          0.0
+        ]
+      }
+    },
+    "diff": {
+      "shape": [
+        1,
+        18000,
+        36000
+      ],
+      "dtype": "int16",
+      "attrs": {
+        "_FillValue": [
+          -32768
+        ],
+        "_Netcdf4Coordinates": [
+          2,
+          1,
+          0
+        ],
+        "grid_mapping": "crs",
+        "long_name": "AGB Difference",
+        "units": "Mg/ha",
+        "valid_max": [
+          10000.0
+        ],
+        "valid_min": [
+          -10000.0
+        ]
+      }
+    },
+    "crs": {
+      "shape": [],
+      "dtype": "|S1",
+      "attrs": {
+        "GeoTransform": "-180               0.01                  0                 90                  0              -0.01",
+        "false_easting": [
+          0.0
+        ],
+        "false_northing": [
+          0.0
+        ],
+        "grid_mapping_name": "latitude_longitude",
+        "inverse_flattening": [
+          298.257223563
+        ],
+        "long_name": "CRS definition",
+        "longitude_of_prime_meridian": [
+          0.0
+        ],
+        "semi_major_axis": [
+          6378137.0
+        ],
+        "spatial_ref": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433],AUTHORITY[\"EPSG\",\"4326\"]]"
+      }
+    },
+    "nv": {
+      "shape": [
+        2
+      ],
+      "dtype": ">f4",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+        "_Netcdf4Dimid": 3
+      }
+    },
+    "lon_bnds": {
+      "shape": [
+        36000,
+        2
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "_Netcdf4Coordinates": [
+          0,
+          3
+        ]
+      }
+    },
+    "lat_bnds": {
+      "shape": [
+        18000,
+        2
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "_Netcdf4Coordinates": [
+          1,
+          3
+        ]
+      }
+    },
+    "time_bnds": {
+      "shape": [
+        1,
+        2
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "_Netcdf4Coordinates": [
+          2,
+          3
+        ]
+      }
+    }
+  }
+}
