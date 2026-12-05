@@ -1,5 +1,7 @@
 # Carbon loss: Haiti checks of the promising broader-land-use candidates
 
+**4 December status:** [soil](soil-carbon-calibration-20261203/approval-20261204.json) and [woody](woody-carbon-calibration-20261204/approval-20261204.json) numerical classes are approved. The historical proposals below remain as an evidence trail. The [current combined-class proposal](2026-12-04-combined-carbon-classification-proposal.md) retains the common-period/spatial-support gate; no combined result is approved.
+
 **Subsequent decision, 3 December 2026:** Pete [approved OpenLandMap-soildb for the soil-carbon component](2026-12-03-openlandmap-soil-source-decision.md). That decision supersedes the soil-source recommendation status in this historical review; scientific limitations and other pending decisions remain.
 
 26 November 2026. Follow-up authorised by Pete. Research and binding preparation only: no scientific acceptance, runtime release, four-class cutoffs or aggregation rule introduced. The earlier forest-only proposal is superseded as a proposal for the whole carbon concern; its forest-domain data inspection remains valid. Infrastructure stays in scope through the existing [infrastructure notes](../infrastructure/README.md).

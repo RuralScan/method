@@ -27,3 +27,7 @@ Team project root: `ClimateActionNetZero/1_Projects/D591_Rural-Scan_NBS/`.
 - The Teams request is a request for confirmation, not evidence of scientific approval. Record the reply and source/version before changing the active rule or binding.
 
 The [verified drought interpretation](2026-11-25-drought-four-classes.md) and [flood proposal](2026-11-25-flood-hazard-classes.md) retain useful work while that confirmation is pending. [Infrastructure exposure](../infrastructure/README.md) stays in scope.
+
+## Follow-up — 4 December 2026
+
+At Pete's explicit request, a short reminder was sent to Brayden Youngberg in the existing direct Teams chat from `P.Steward@cgiar.org`; the UI showed **Sent**, 05:48 local time. It asks for drought, flooding and heat indicators, preferred datasets and periods, noting the classification work and infrastructure scope. It also asks Brayden to let Pete know whether Pete should select the indicators for his review if he lacks time. No indicator selection or delegation approval is inferred from sending this reminder. No newer reply was visible in that direct chat when the reminder was sent.

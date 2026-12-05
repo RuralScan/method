@@ -1,5 +1,7 @@
 # Carbon-loss classes: global reference and contextual review
 
+**Subsequent decision, 4 December:** Pete separately approved the [woody numerical classes and limitations](woody-carbon-calibration-20261204/approval-20261204.json). The original global-reference ruling below is retained as recorded; its then-pending woody numerical status is superseded by that approval. Combined scoring and runtime activation remain unresolved.
+
 Decision recorded 4 December 2026. Pete approved logging this ruling and opening a pull request for the accumulated classification and dataset research (reply: “hmm ok. log this decision and raise PR for the work we have not committed yeat”). Scientific decision ID: `carbon_loss_global_reference`.
 
 ## Ruling

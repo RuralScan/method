@@ -57,6 +57,19 @@ def main():
         assert n == result['n_positive']
         assert [float(Decimal(x) * multiplier) for x in cuts] == result['cutoffs_tC_ha']
         assert sum(v['n'] for v in result['classes'].values()) == n
+    approval = json.loads((ROOT / 'approval-20261204.json').read_text())
+    assert approval['classification_status'] == 'approved' and approval['runtime_ready'] is False
+    assert approval['soil_woody_combination'] == 'not_approved'
+    assert approval['cutoffs_tC_ha'] == summary['reference_and_sensitivity']['primary']['cutoffs_tC_ha']
+    assert approval['eligible_quality_flags'] == config['eligible_quality_flags']
+    assert approval['carbon_fraction'] == config['carbon_fraction']
+    assert approval['calibration_config_sha256'] == summary['config_sha256']
+    assert approval['historical_proposal_sha256'] == hashlib.sha256((ROOT / 'proposed_classes.csv').read_bytes()).hexdigest()
+    with (ROOT / 'approved_classes.csv').open(newline='') as f:
+        approved = list(csv.DictReader(f))
+    expected = [dict(row, status=('approved_interpretation_2026-12-04'
+                if row['classification'] in {'low', 'medium', 'high'} else row['status'])) for row in classes]
+    assert approved == expected  # Acceptance changes status, never the calibrated boundaries.
     cuts = summary['reference_and_sensitivity']['primary']['cutoffs_Mg_dry_matter_ha']
     assert Decimal(classes[0]['upper_inclusive_tC_ha']) == Decimal(cuts[0]) * multiplier
     assert Decimal(classes[1]['lower_exclusive_tC_ha']) == Decimal(cuts[0]) * multiplier
@@ -82,7 +95,7 @@ def main():
         assert sum(int(r[field]) != int(r[old]) for r in haiti) == summary['haiti_diagnostic']['geotiff_comparison'][field[3:]]['mismatch_locations']
     for script in ROOT.glob('*.py'):
         compile(script.read_text(), str(script), 'exec')
-    print('PASS: retained hashes; source/config pins; independent Decimal-weighted CDF; carbon conversion; exact boundaries; quality/missing/zero handling; Haiti classifications and format comparison.')
+    print('PASS: retained hashes; source/config pins; independent Decimal-weighted CDF; carbon conversion; exact boundaries; approval scope and unchanged cuts; quality/missing/zero handling; Haiti classifications and format comparison.')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Soil-carbon loss: approved numerical classification
 
-**Global-reference decision, 4 December 2026:** [approved policy and methods wording](2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil cuts remain approved; woody numerical cuts and combined scoring remain proposed.
+**Global-reference decision, 4 December 2026:** [approved policy and methods wording](2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil and woody numerical cuts are now approved separately; combined scoring remains proposed.
 
 3 December 2026. Pete authorised numerical calibration after approving OpenLandMap and the fixed-global-tercile approach. **Subsequently approved by Pete on 4 December 2026**, including the numerical classes, calibration settings and limitations. [Exact approval record](soil-carbon-calibration-20261203/approval-20261204.json). No runtime release is activated. This completes a reproducible candidate calibration, not independent validation of carbon loss.
 

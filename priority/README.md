@@ -1,6 +1,6 @@
 # Classify problems and weight priorities
 
-**Global-reference decision, 4 December 2026:** [approved policy and methods wording](research/2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil cuts remain approved; woody numerical cuts and combined scoring remain proposed.
+**Global-reference decision, 4 December 2026:** [approved policy and methods wording](research/2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil and woody numerical cuts are now approved separately; combined scoring remains proposed.
 
 [Machine-readable contract](../data-model/priority-contract.json). This is the current T2/T5 priority interface. The CSVs in `data-model/configuration/` and their frozen definition snapshot retain historical inputs; their old normalization, default-weight and climate-mode fields do not supply defaults to this route. Adopting the new contract does not calibrate those historical variables or change any evidence finding.
 
@@ -30,9 +30,9 @@ Record the exact edition, field, depth, period, conversion, native support, asse
 
 The approved classification approach uses fixed global terciles of positive modelled loss per component/product/period. The [calibration approved on 4 December](research/2026-12-03-soil-carbon-classification-calibration.md) supplies boundaries of 1.2/3.6 t C/ha for v20250204, 0–30 cm, 2000–2005 minus 2020–2022 block stocks, using 13,178 positive observations from 100,000 spherical-area-uniform global draws. Pete approved its settings and magnitude-only treatment with unverified temporal-change confidence; no None/very-little cutoff is justified. Source selection does not activate a runtime binding or approve the separate soil/woody combination. The [decision record's methods text](research/2026-12-03-openlandmap-soil-source-decision.md#methods-text) provides the fuller rationale and reporting limitations.
 
-### Woody-carbon classification proposal
+### Woody-carbon classification approval
 
-The [completed woody calibration](research/2026-12-04-woody-carbon-numerical-calibration.md) proposes **1.41/5.17 t C/ha** cutoffs for ESA v7 NetCDF, nominal 1 km, 2010–2020, using 8,350,448 positive-loss cells in a complete global area-weighted reference. Producer loss/potential-loss quality flags remain separate from magnitude; unreliable change and unconfirmed zero/background are unassessed. Source checksum, sensitivity, Haiti cross-format comparison, exact reference and methods are recorded. Numerical settings remain proposed. Soil approval does not activate woody runtime rules or the soil/woody combination.
+The [completed woody calibration](research/2026-12-04-woody-carbon-numerical-calibration.md) supplies approved **1.41/5.17 t C/ha** cutoffs for ESA v7 NetCDF, nominal 1 km, 2010–2020, using 8,350,448 positive-loss cells in a complete global area-weighted reference. Producer loss/potential-loss quality flags remain separate from magnitude; unreliable change and unconfirmed zero/background are unassessed. Source checksum, sensitivity, Haiti cross-format comparison, exact reference and methods are recorded. Pete approved the numerical settings and limitations on 4 December. This approval does not activate runtime rules or the soil/woody combination.
 
 ## Correlation and weighting
 
