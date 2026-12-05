@@ -1,0 +1,58 @@
+{
+  "inspection_date": "2026-12-05",
+  "status": "research_proposal_not_approved",
+  "runtime_repository": "RuralScan/runtime",
+  "runtime_pr": 15,
+  "branch": "feat/project-risk-data",
+  "revision": "78172833abdc80df8f044e5211fa10747ee47669",
+  "files": [
+    {
+      "path": "config/variables.toml",
+      "sha256": "071280922c91e9ae988fc90cee91735807034db2eb63d82d30682bbd72063d47",
+      "url": "https://github.com/RuralScan/runtime/blob/78172833abdc80df8f044e5211fa10747ee47669/config/variables.toml"
+    },
+    {
+      "path": "config/project_risk.toml",
+      "sha256": "6c8a61d20311f6878abdb10b507cb5d63cdd04a39e227177b645ba559235728c",
+      "url": "https://github.com/RuralScan/runtime/blob/78172833abdc80df8f044e5211fa10747ee47669/config/project_risk.toml"
+    },
+    {
+      "path": "src/nbs_runtime/data/zarr_store.py",
+      "sha256": "89b1bf0dea135dbdb443520eccd3b9be3ea06a9a4d83f328316be188ef78ea9e",
+      "url": "https://github.com/RuralScan/runtime/blob/78172833abdc80df8f044e5211fa10747ee47669/src/nbs_runtime/data/zarr_store.py"
+    },
+    {
+      "path": "src/nbs_runtime/data/gee.py",
+      "sha256": "5a802fe9e07ed2fcc6544bb095eedeb0cd2b56c45a62525159fc0517bf220fdf",
+      "url": "https://github.com/RuralScan/runtime/blob/78172833abdc80df8f044e5211fa10747ee47669/src/nbs_runtime/data/gee.py"
+    },
+    {
+      "path": "src/nbs_runtime/data/variables_loader.py",
+      "sha256": "2fcda0efbe1116c0ca8dc68e90236d2eac0d1b73a6fd37cd454bd80a6b4e2433",
+      "url": "https://github.com/RuralScan/runtime/blob/78172833abdc80df8f044e5211fa10747ee47669/src/nbs_runtime/data/variables_loader.py"
+    }
+  ],
+  "downloaded_public_sources": [
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099625007202629991/pdf/IDU-d750af44-4620-4e14-a885-f5a9e6fa1631.pdf",
+      "sha256": "20fca4e24dfa4a434bedb8e42fb4d435be8cbca06865e83d98e9f617c6f23f4d",
+      "bytes": 9227090,
+      "locator": "Tables 2.6, 2.9, 2.11; printed/PDF pages 28,32,33"
+    },
+    {
+      "url": "https://hdr.undp.org/system/files/documents/global-report-document/mpireport2025en.pdf",
+      "sha256": "c9e747c1c027f60b6436ad65249ebbb897c3603bb94cb85131013587a572df8d",
+      "bytes": 3082801,
+      "locator": "Technical annex; printed page23 / PDF page25"
+    },
+    {
+      "url": "https://confluence.ecmwf.int/download/thumbnails/340774762/flood100yr_colorscale.png?api=v2&modificationDate=1690385272554&version=1",
+      "sha256": "e4782272ba04ed196b14ced5fba93c5ac180581459292a9d71c8d0e372b4addc",
+      "bytes": 14386,
+      "locator": "Complete flood depth legend, visually inspected on white"
+    }
+  ],
+  "formal_evidence_registration": false,
+  "haiti_raster_validation_performed": false,
+  "runtime_modified": false
+}

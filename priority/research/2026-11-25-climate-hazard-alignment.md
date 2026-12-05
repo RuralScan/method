@@ -1,4 +1,6 @@
-# Climate hazard alignment: confirmation requested
+# Climate hazard alignment: guidance received; drought pending
+
+**Update, 5 December 2026:** [Brayden guidance, pinned runtime inspection and classification implications](2026-12-05-heat-flood-runtime-alignment.md). Heat = CHIRTS-ERA5 days above 35°C; river flood = JRC RP20; coastal flood = Aqueduct. Drought remains pending. Historical requests below are preserved; their no-reply status describes those earlier checks, not the current position.
 
 25 November 2026. Pete requested alignment with Brayden's intended hazard variables and explicitly instructed a Teams confirmation request. A direct message was sent to Brayden Youngberg from Pete's CGIAR Teams account at 22:39 local time; Teams displayed `Sent`. It asks for the current indicator list/table, datasets and periods, the drought index/timescale, flood measure/return period, heat indicator, and the distinction between opportunity priorities and the investment-risk screen. No answer or alignment approval is recorded yet.
 

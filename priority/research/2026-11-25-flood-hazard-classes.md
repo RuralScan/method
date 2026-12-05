@@ -1,5 +1,7 @@
 # Flooding: proposed river-inundation classes
 
+**Update, 5 December 2026:** Brayden selected JRC **RP20**, superseding the unselected RP100 candidate below. The four depth classes remain proposed. [Guidance and pinned runtime alignment](2026-12-05-heat-flood-runtime-alignment.md).
+
 25 November 2026. Next variable in the nine-problem review. Proposal only: no flood classes or default return period approved. [Brayden's confirmation is requested](2026-11-25-climate-hazard-alignment.md).
 
 Measure: modelled river-flood inundation depth, in metres, for a declared return period. A 100-year scenario is a candidate because GloFAS publishes it as a standard static display; it is not yet the selected RuralScan default. A return period describes event probability, not a prediction that the event occurs regularly every 100 years. Compare classes only within the same scenario.
@@ -22,3 +24,13 @@ The [official Earth Engine catalogue](https://developers.google.com/earth-engine
 CEMS documentation limits GloFAS river simulations to catchments exceeding 500 km²; pluvial and coastal flooding are excluded. Consequently this is a river-flood screening layer, not complete flooding coverage. It does not establish protection by existing defences or site-level engineering performance. Reuse a verified selected scenario for [infrastructure exposure](../infrastructure/README.md), keeping inventory coverage and assessed denominators explicit.
 
 Original official documentation, catalogue HTML and inspected legend PNG are archived with the drought verification packet: `0_Methodology_&_Frameworks/priority_classification/drought_flood_alignment_2026_11_25/reviewed_sources.zip`, SHA-256 `0ef2fd6ddbe77574a1ddc76f208a69fc59cf5ad8be033aa25822dbcfe5c2bfc4`. The legend was inspected on a white background because its source image has transparency. Remote team access was not checked.
+
+## RP20 alignment and retained holds — 5 December 2026
+
+Use the existing four-class proposal with `RP20_depth` (and its verified native category, where available). This is the selected 20-year river event, approximately 5% annual exceedance probability under the return-period model. The official Earth Engine catalogue explicitly states that per-return-period categories use the GloFAS static legend; the legend was visually rechecked and retains 0.09–<1, 1–<3, 3–<10 and ≥10 m. Thus its depth crosswalk can be proposed for RP20 without pretending RP100 and RP20 describe the same event. Exact 1 m is Medium; exact 3 m is High.
+
+Brayden's **>0.5 m project-risk threshold** is kept separately. A location at 0.6 m can be Low in the descriptive opportunity depth scheme and exceed the investment-risk screen; the different questions and labels must remain visible. Low does not mean safe.
+
+The draft runtime's `blank=0` and `unmask(0)` do not settle the dry-land/coverage distinction. None/very little requires confirmed dry land within an assessed domain. Keep unknown coverage, permanent water, flagged spurious depth and unresolved sub-0.09 m values unassessed. The approximately 90 m river model omits pluvial/coastal mechanisms and small catchments; no Haiti coverage test or national flood-source validation is claimed here.
+
+Aqueduct coastal flooding stays in scope under the same flooding concern, with its own scenario. Runtime currently proposes 2050/RCP4.5/RP25, median sea-level projection, subsidence included. These are draft settings, not the river baseline scenario. Do not combine them by a maximum or silently label both RP20. Applying the river bands to coastal depth would be a separate descriptive adaptation, not published Aqueduct severity classes; leave that transfer pending until scenario, valid-domain and depth encoding are resolved. Infrastructure overlays retain each scenario and inventory-coverage limitations separately.

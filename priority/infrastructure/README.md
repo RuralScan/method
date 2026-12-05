@@ -1,5 +1,8 @@
 # Infrastructure exposure: retained Bank scoping request
 
+**Heat/flood alignment, 5 December 2026:** [Brayden guidance and runtime inspection](../research/2026-12-05-heat-flood-runtime-alignment.md) retain roads, power lines, buildings, schools and health facilities. River RP20 and coastal 2050/RP25 are distinct scenarios; unknown hazard coverage cannot count as unexposed inventory. Heat remains coarse outdoor context. National datasets should be acquired and assessed to replace global fallbacks where fitter; Haiti source gaps and duplicate flags remain open. No exposure or damage result is claimed.
+
+
 25 November 2026. Active optional work alongside the nine core problems, not discarded with supplementary classifications. Pete reiterated the Bank requirement while limiting the problem menu to nine.
 
 The project feedback log records the World Bank team and Pete's 9 November request to explore infrastructure exposure and optional prioritisation. Pete's later instruction that day restricts desk scoping to mapped exposure; potential protection benefits pass to feasibility. The current visual method implements this separation in [Stage 03, section 3.5](https://ciat.github.io/nbs_ruralscan/redesign/03-opportunity.html) and optional prioritisation in [Stage 05](https://ciat.github.io/nbs_ruralscan/redesign/05-hotspots.html). Its Haiti figures are illustrative, not data-backed results.

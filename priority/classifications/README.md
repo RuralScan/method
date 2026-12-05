@@ -1,5 +1,7 @@
 # Contextual classification table
 
+**Heat/flood proposals, 5 December 2026:** [heat <1 / 1–5 / >5–10 / >10 days/year](../research/2026-12-05-heat-frequency-classes.md), using Brayden's CHIRTS-ERA5 Tmax >35°C measure; [river depth proposal](../research/2026-11-25-flood-hazard-classes.md) now tied to JRC RP20. These remain unapproved review tables. [Pinned runtime inspection](../research/2026-12-05-heat-flood-runtime-alignment.md) records completeness, coverage and aggregation holds; drought remains pending, infrastructure retained. No generated rule or accepted binding changes.
+
 **Global-reference decision, 4 December 2026:** [approved policy and methods wording](../research/2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil and woody numerical cuts are now approved separately; combined scoring remains proposed.
 
 T5 keeps one row per variable. Its `classification_set_ref` links to a core or supplementary rule set; each set holds context-specific rows. The active review follows exactly the nine problems in [visual scope](../visual-scope.md). This extension is tracked under [method issue #103](https://github.com/RuralScan/method/issues/103), with columns frozen in `columns.json` and the T5 manifest. It does not reshape the historical T5 table.
@@ -14,7 +16,7 @@ T5 keeps one row per variable. Its `classification_set_ref` links to a core or s
 | `sources.csv` | Source URLs, original-byte hashes and locators; technical provenance, not formal evidence acceptance |
 | `rules.json` | Generated typed bundle; never edit directly |
 
-Current classification decisions for all nine opportunity variables, including approved interpretations kept in linked decision tables, are summarized in the [classification decision table](../visual-scope.md#classification-decisions--updated-4-december-2026). Classification evidence and table completion are the active task; additional dataset engineering is deferred unless necessary to settle a classification question.
+Current classification decisions for all nine opportunity variables, including approved interpretations kept in linked decision tables, are summarized in the [classification decision table](../visual-scope.md#classification-decisions--updated-5-december-2026). Classification evidence and table completion are the active task; additional dataset engineering is deferred unless necessary to settle a classification question.
 
 ## Poverty
 
