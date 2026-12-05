@@ -1,5 +1,7 @@
 # Heat guidance currency, sector transfer and flood classification basis
 
+**Current heat proposal.** See the [rural livelihood evidence and absolute hot-day frequency bands](2026-12-05-rural-heat-evidence.md). The school-derived bands below are retained as the earlier candidate.
+
 5 December 2026. Pete asked whether the heat proposal reflects the most modern World Bank advice, whether other sectors matter, and what the flood classification is based on. This follow-up qualifies the [heat proposal](2026-12-05-heat-frequency-classes.md); it approves no thresholds or additional variables.
 
 ## Currency and authority are different questions
