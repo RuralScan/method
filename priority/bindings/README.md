@@ -1,5 +1,7 @@
 # First dataset-binding candidates
 
+**5 December 2026:** [Brayden's heat/flood selections and runtime PR #15](../research/2026-12-05-heat-flood-runtime-alignment.md) are recorded as alignment inputs, not accepted bindings. Heat uses Hub CHIRTS-ERA5; river flood JRC RP20; coastal flood Aqueduct with draft future selectors. Missingness, aggregation and Haiti validity checks remain open. Drought remains pending.
+
 These fourteen candidates supply concrete acquisition routes, fields, units, temporal/spatial support, raw-value handling and known limits for the first drought, water, carbon and IPLC batch. They are technically inspected proposals, not accepted BIND rows or calibrated pilot inputs. Existing historical configuration CSVs, classifications and decisions remain reproducible.
 
 | Candidate | Checked route and usable detail | What still prevents adoption |
