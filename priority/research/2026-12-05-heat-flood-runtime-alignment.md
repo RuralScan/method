@@ -1,5 +1,7 @@
 # Heat and flood: Brayden guidance and runtime alignment
 
+**Current heat proposal.** See the [rural livelihood evidence and absolute hot-day frequency bands](2026-12-05-rural-heat-evidence.md). The school-derived bands below are retained as the earlier candidate.
+
 5 December 2026. Pete instructed capture of Brayden's guidance, heat/flood classification work, drought pending and infrastructure retained. This records source selection and proposals, not approval of new opportunity bands or an accepted runtime release. The nine-variable scope remains unchanged.
 
 ## Guidance received
