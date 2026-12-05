@@ -6,6 +6,7 @@ Start with the [Brayden/Diego handover](2026-11-26-handover-brayden-diego.md) fo
 
 | Research question | Current report | Reproducible observations |
 |---|---|---|
+| Is the heat precedent current and transferable; what does flood depth mean? | [World Bank guidance currency, sector review and flood basis](2026-12-05-heat-sector-review-and-flood-basis.md) | School bands remain a candidate, not universal rural advice; retain one physical-hazard variable and separate sector impacts |
 | What did Brayden select, and how does his runtime branch align? | [Guidance and pinned PR #15 inspection](2026-12-05-heat-flood-runtime-alignment.md) | Heat/flood source and scenario table; missingness and aggregation holds; drought pending; infrastructure retained |
 | How should annual hot-day frequency be classified? | [Published World Bank precedent and four-class proposal](2026-12-05-heat-frequency-classes.md) | <1 / 1–5 / >5–10 / >10 days/year; source context and fractional-boundary adaptation explicit; not approved |
 | How should the approved carbon components be combined? | [Maximum-class proposal and compatibility gate](2026-12-04-combined-carbon-classification-proposal.md) | Explicit missing/no-decline table; current soil/woody periods differ, so no combined mapped score is authorized |
