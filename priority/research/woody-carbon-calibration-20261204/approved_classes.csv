@@ -1,0 +1,5 @@
+component,classification,lower_exclusive_tC_ha,upper_inclusive_tC_ha,eligibility,status
+woody_aboveground_2010_2020_1km,low,0,1.41,valid positive loss; quality flag 1 or 2,approved_interpretation_2026-12-04
+woody_aboveground_2010_2020_1km,medium,1.41,5.17,valid positive loss; quality flag 1 or 2,approved_interpretation_2026-12-04
+woody_aboveground_2010_2020_1km,high,5.17,,valid positive loss; quality flag 1 or 2,approved_interpretation_2026-12-04
+woody_aboveground_2010_2020_1km,none_very_little,,,No justified cutoff,not_established

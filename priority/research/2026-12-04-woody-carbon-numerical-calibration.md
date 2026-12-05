@@ -1,10 +1,10 @@
 # Woody aboveground carbon loss: numerical classification
 
-**Global-reference decision, 4 December 2026:** [approved policy and methods wording](2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil cuts remain approved; woody numerical cuts and combined scoring remain proposed.
+**Global-reference decision, 4 December 2026:** [approved policy and methods wording](2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. Soil and woody numerical cuts are now approved separately; combined scoring remains proposed.
 
-4 December 2026. Pete instructed “ok go” after the [woody-method proposal](2026-12-04-woody-carbon-classification.md). Calibration and source checks are now complete. **The numerical bands below are proposed for review, not yet approved or activated in runtime.** Approved soil-carbon classes remain unchanged.
+4 December 2026. Pete instructed “ok go” after the [woody-method proposal](2026-12-04-woody-carbon-classification.md). Calibration and source checks are now complete. **Pete subsequently approved these numerical classes and limitations on 4 December 2026.** [Exact approval](woody-carbon-calibration-20261204/approval-20261204.json) and [approved CSV](woody-carbon-calibration-20261204/approved_classes.csv) preserve the settings and boundaries; runtime activation and soil/woody combination remain separate. Approved soil-carbon classes remain unchanged.
 
-## Proposed bands
+## Approved bands
 
 These bands apply only to **ESA CCI Biomass v7.0, the published 0.01° (nominal 1 km) NetCDF change product, 2010–2020**, with the eligibility below. Units are **t C/ha over that comparison**, not per year.
 
@@ -19,7 +19,7 @@ These bands apply only to **ESA CCI Biomass v7.0, the published 0.01° (nominal 
 
 Eligibility requires a negative native biomass difference, valid native fields and producer quality flag **1 (loss) or 2 (potential loss)**. Keep that flag alongside the magnitude class. A High label is an upper relative rank within this reference; it does not establish severe ecological damage, measured loss, statistical significance or NbS mitigation potential.
 
-[Generated class CSV](woody-carbon-calibration-20261204/proposed_classes.csv) · [Full summary](woody-carbon-calibration-20261204/summary.json) · [Reproducible audit](woody-carbon-calibration-20261204/README.md).
+[Historical generated proposal](woody-carbon-calibration-20261204/proposed_classes.csv) · [Full summary](woody-carbon-calibration-20261204/summary.json) · [Reproducible audit](woody-carbon-calibration-20261204/README.md).
 
 ## Source and conversion
 
@@ -43,11 +43,11 @@ The [reference histogram](woody-carbon-calibration-20261204/reference_histogram.
 
 | Reference | Positive cells | Lower cutoff, t C/ha | Upper cutoff, t C/ha |
 |---|---:|---:|---:|
-| Proposed: loss plus potential-loss flags 1 and 2 | 8,350,448 | 1.41 | 5.17 |
+| Approved reference: loss plus potential-loss flags 1 and 2 | 8,350,448 | 1.41 | 5.17 |
 | Loss flag 1 only | 4,792,889 | 0.94 | 3.76 |
 | All valid positive differences, without quality exclusion | 40,678,122 | 1.41 | 4.23 |
 
-Equal-pixel weighting happens to give the same two primary cutoffs here; area weighting remains the specified method. Eligibility materially changes the reference and must be pinned with the bands. Flag 1-only cutoffs are lower: stronger source support does not necessarily mean a larger carbon amount. The all-positive comparison includes unreliable changes and is not the proposed classifier. None of these checks validates model accuracy.
+Equal-pixel weighting happens to give the same two primary cutoffs here; area weighting remains the specified method. Eligibility materially changes the reference and must be pinned with the bands. Flag 1-only cutoffs are lower: stronger source support does not necessarily mean a larger carbon amount. The all-positive comparison includes unreliable changes and is not the approved classifier. None of these checks validates model accuracy.
 
 ## Zero/background and Haiti findings
 

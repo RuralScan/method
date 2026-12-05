@@ -1,0 +1,42 @@
+{
+  "decision_date": "2026-12-04",
+  "reviewer": "Pete Steward",
+  "user_instruction": "ok approved, capture those woody carbon loss classes and limitations, then proceed to the next remaining classification. Keep infrastructure in scope while we wait for Brayden. Can we remind brayden?",
+  "classification_status": "approved",
+  "decision_id": "woody_carbon_loss_classes",
+  "scope": "ESA CCI Biomass v7.0 published NetCDF 0.01 degree nominal 1 km aboveground woody biomass change; 2010–2020; fixed global area-weighted positive-loss reference",
+  "cutoffs_tC_ha": [
+    1.41,
+    5.17
+  ],
+  "boundary_convention": "lower_exclusive_upper_inclusive",
+  "eligible_quality_flags": [
+    1,
+    2
+  ],
+  "carbon_fraction": 0.47,
+  "native_loss_formula": "-diff * 0.47",
+  "unit": "t C/ha over 2010–2020; not annualized",
+  "interpretation": "relative modelled loss magnitude; producer flags retained separately; not validated ecological severity or mitigation benefit",
+  "valid_gain": "no_modelled_net_decline_unscored",
+  "missing_invalid_unreliable_sign_mismatch": "not_assessed",
+  "zero_or_background": "not_assessed_until_independent_coverage_and_applicability_confirmed",
+  "none_very_little": "not_established",
+  "limitations": [
+    "Endpoint 2020; no claim about subsequent loss",
+    "Nominal 1 km support; within-cell change can be concealed",
+    "Global classes are context-dependent magnitude ranks, not universal severity",
+    "Uniform carbon fraction is a scoping approximation",
+    "Quality flags are not a 95 percent change-confidence guarantee",
+    "Roots, non-woody biomass, deadwood, litter and soil excluded",
+    "Haiti diagnostic counts are not national area shares or field validation",
+    "Haiti format agreement does not establish global GeoTIFF/NetCDF equivalence",
+    "Recalibrate and version changed source, period, support or eligibility; national replacements require compatibility review"
+  ],
+  "runtime_ready": false,
+  "soil_woody_combination": "not_approved",
+  "historical_proposal": "proposed_classes.csv",
+  "calibration_config_sha256": "41576955cfcd5c94a30140d52350679929162616f069055186cc848e4b686633",
+  "historical_proposal_sha256": "957594c8efb0d525a5d4ede522dad5866b4a6386ac581911d7816c44710eba15",
+  "calibration_manifest_sha256_before_acceptance": "d6fa234dad0e31d9cee3ddc1abb4344881fcef7ccb22fc5addf73cbfdc495557"
+}
