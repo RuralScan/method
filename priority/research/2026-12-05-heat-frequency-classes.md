@@ -1,5 +1,7 @@
 # Heat: proposed annual hot-day frequency classes
 
+**Currency/sector follow-up, 5 December:** the [broader guidance review](2026-12-05-heat-sector-review-and-flood-basis.md) confirms this is a recent school-specific precedent, not Bank-wide advice. Keep these bands as a candidate; do not yet recommend them as a universal rural default. The review below preserves the original proposal and its rationale.
+
 5 December 2026. Proposal only; no numerical approval or runtime activation. [Brayden guidance and runtime inspection](2026-12-05-heat-flood-runtime-alignment.md) resolve the intended measure: **mean annual number of days with daily maximum 2 m air temperature strictly above 35°C**. Align provisionally with the runtime's CHIRTS-ERA5 `Tmax`, 1991–2020 baseline, native 0.05° support. Counts are calculated within each year before taking the 30-year mean; the result can be fractional. This is frequency of hot days, not heatwave duration, humidity-adjusted heat stress or estimated crop/health loss.
 
 ## Published precedent and proposed crosswalk
