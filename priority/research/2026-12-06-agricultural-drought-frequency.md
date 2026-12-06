@@ -21,6 +21,8 @@ Use FAO grassland for grazing-dependent livelihoods and cropland for crop liveli
 
 FAO's Global Agricultural Stress Index System uses a grassland mask from **Global Land Cover-SHARE (GLC-SHARE)**. Global Pasture Watch is a separate product. The FAO land-cover mask identifies the vegetation used to compute grassland stress. Establishing actual grazing use at a project site requires land-use information. [ASIS methods, Table 1](https://www.mdpi.com/2072-4292/13/5/959#tbl1-remotesensing-13-00959) · [FAO ASIS 2, pp. 3 and 11](https://www.fao.org/giews/earthobservation/asis/data/ref/ASIS2_major_improvments.pdf#page=3)
 
+The [Kenya rangeland check](2026-12-06-kenya-rangeland-check.md) illustrates when local pasture and browse reports or the second forage season can qualify interpretation. These checks preserve the single global score.
+
 ## Haiti coverage and period check, 6 December 2026
 
 For each land type the service returned exactly one Season 1 annual ASI raster for every year from 1984 through 2025. Coverage below counts 30-arcsecond grid centres inside the ten CNIGS–IHSI department boundaries with a valid percentage in **every** year. Each department had some assessed cells for each selection. The denominator is all in-boundary grid centres. These percentages describe data coverage and cannot be read as hectares of grassland or cropland, grazing intensity or household exposure. [National boundaries](https://opendata.haitidata.org/catalogue/#/dataset/35) · [FAO annual ASI service](https://asis-esri.fao.org/image/rest/services/ASI_A/ImageServer)
