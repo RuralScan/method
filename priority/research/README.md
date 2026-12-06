@@ -6,6 +6,7 @@ Start with the [Brayden/Diego handover](2026-11-26-handover-brayden-diego.md) fo
 
 | Research question | Current report | Reproducible observations |
 |---|---|---|
+| How often does drought affect cropland or grazing forage? | [FAO frequency decision and livestock proposal](2026-12-06-agricultural-drought-frequency.md) | Cropland classes approved. Grassland alternative proposed for grazing systems. |
 | Is the heat precedent current and transferable; what does flood depth mean? | [World Bank guidance currency, sector review and flood basis](2026-12-05-heat-sector-review-and-flood-basis.md) | School bands remain a candidate, not universal rural advice; retain one physical-hazard variable and separate sector impacts |
 | What did Brayden select, and how does his runtime branch align? | [Guidance and pinned PR #15 inspection](2026-12-05-heat-flood-runtime-alignment.md) | Heat/flood source and scenario table; missingness and aggregation holds; drought pending; infrastructure retained |
 | What supports absolute hot-day bands for rural livelihoods? | [Outcome studies and OECD duration bands](2026-12-05-rural-heat-evidence.md) | Proposed zero / >0–<14 / 14–<28 / ≥28 days per year. Frequency only, outcome thresholds unresolved. |
