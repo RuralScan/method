@@ -1,5 +1,7 @@
 # Drought and baseline water stress in the opportunity table
 
+**6 December update.** Pete selected [FAO cropland drought frequency](2026-12-06-agricultural-drought-frequency.md) for the opportunity table. The rainfall ratio below records the earlier physical-hazard proposal.
+
 5 December 2026. Keep both rows. Baseline water stress measures competition for the renewable water available to a basin. Meteorological drought measures an unusual precipitation shortfall for a place and period. A lightly used rainfed basin can have a major drought. An intensively irrigated basin can experience high water stress during a normal rainfall year. A drought can also aggravate pre-existing competition. The approved Aqueduct classification uses WRI's baseline indicator. [WRI indicator definitions](https://www.wri.org/aqueduct/help-center/water-risk-indicators)
 
 ## Candidate physical hazard for drought

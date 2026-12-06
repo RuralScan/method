@@ -6,13 +6,13 @@
 
 The published [Opportunity space problem table](https://ciat.github.io/nbs_ruralscan/redesign/03-opportunity.html) contains the following nine problems. The machine-readable list is `classifications/visual_variables.csv`.
 
-## Classification decisions — updated 5 December 2026
+## Classification decisions — updated 6 December 2026
 
 Primary task: gather evidence for the nine opportunity-variable classifications, agree their High/Medium/Low/None-or-very-little meanings, and record the rules, rationale and limitations. Dataset access, geometry repair, raster processing and runtime integration are supporting implementation work; they do not determine whether a classification interpretation has been agreed. Existing technical investigations remain saved separately. Infrastructure remains a separate optional requirement.
 
 | Opportunity variable / measure | None / very little | Low | Medium | High | Classification decision and rationale |
 |---|---|---|---|---|---|
-| Drought — dry-year annual rainfall as % of local mean | ≥80% | 70% to <80% | 55% to <70% | <55% | **Proposed for review with Brayden.** Lower percentages mean larger shortfalls. CHIRPS v3, 1991–2020, local 10th-percentile annual rainfall. Missing or incomplete baseline = unassessed. [Annual evidence and Haiti sensitivity check](research/2026-12-05-drought-rainfall-shortfall.md#proposed-opportunity-classes). [FAO vegetation-health classes](research/2026-11-25-drought-four-classes.md) describe vegetation response. |
+| Drought — cropland drought frequency | 0% | >0% to 10% | >10% to 20% | >20% to 100% | **Approved 6 December.** Share of years when >30% of local cropland experienced FAO agricultural drought in Season 1. Missing data, no season or no applicable land are unassessed. Grassland for grazing systems is proposed as an alternative selection for this same row. [Rationale, livestock applicability and binding limits](research/2026-12-06-agricultural-drought-frequency.md) |
 | Flooding — JRC river-inundation depth, RP20 | Confirmed not flooded within assessed coverage | ≥0.09 to <1 m | ≥1 to <3 m | ≥3 m | **Proposed classes; Brayden selected JRC RP20.** Preserve CEMS depth bands, combine deepest categories. Depths below 0.09 m, missing coverage and permanent water are unresolved states, not automatically None. Return period must be stated. [Evidence](research/2026-11-25-flood-hazard-classes.md) |
 | Soil erosion — modelled soil loss, t/ha/year | 0–1 | >1–3 | >3–5 | >5 | **Approved.** Retain first three published erosion bands and combine higher bands; upper-inclusive endpoints. Not a universal soil-specific safe-loss threshold. Cropland-only and catchment products retain their separate limitations. [Rationale](research/2026-11-25-soil-erosion-global-classes.md) |
 | Heat — mean annual days with Tmax >35°C, 1991–2020 | Zero exceedances, complete record | >0 to <14 days/year | ≥14 to <28 days/year | ≥28 days/year | **Proposed hot-day frequency classes.** OECD two- and four-week exposure breaks, with RuralScan endpoint and grouping conventions. Livelihood severity remains uncalibrated. Show raw frequency. [Rural evidence and proposed rule](research/2026-12-05-rural-heat-evidence.md) |
@@ -38,7 +38,7 @@ Neither component has a justified None/very-little cutoff. Soil/woody combinatio
 ### Next classification work
 
 1. Carbon loss: soil and woody classes are approved. Review the [combined-class proposal](research/2026-12-04-combined-carbon-classification-proposal.md): higher assessed component, explicit missing/no-decline handling, and a period/spatial-support gate. Current periods differ, so a combined mapped result remains held.
-2. Heat and river flooding: review the [heat frequency proposal](research/2026-12-05-heat-frequency-classes.md) and RP20 depth crosswalk. [Runtime alignment](research/2026-12-05-heat-flood-runtime-alignment.md) records missing-data and aggregation holds. Coastal flooding remains a distinct scenario; drought still awaits Brayden's final indicator.
+2. Heat and river flooding: review the [heat frequency proposal](research/2026-12-05-heat-frequency-classes.md) and RP20 depth crosswalk. [Runtime alignment](research/2026-12-05-heat-flood-runtime-alignment.md) records missing-data and aggregation holds. Coastal flooding remains a distinct scenario; the cropland drought-frequency classification is approved for opportunity mapping.
 
 Poverty numerical bands are now approved as provisional contextual defaults; the [decision table](research/2026-11-25-poverty-context-calibration.md#numeric-bands-for-review--2-december-2026) records acceptance and retained limitations.
 
@@ -46,7 +46,7 @@ T5 identifies the opportunity variable; classification records hold its rule and
 
 Visual labels anchor scope, not scientific thresholds or proxy choice. Existing approvals can refine placeholder metrics shown in the mock-up (for example, IPC chronic food insecurity). Carbon and biodiversity retain legacy T5 IDs only for traceability: this does not equate sequestration potential with observed carbon loss or biodiversity priority with observed biodiversity loss.
 
-Pete subsequently required alignment with Brayden's intended hazard variables. The [alignment record](research/2026-11-25-climate-hazard-alignment.md) distinguishes physical hazards from agricultural impacts, exposure and vulnerability. Guidance has now been received for heat, river and coastal flooding; drought remains pending. The [5 December branch inspection](research/2026-12-05-heat-flood-runtime-alignment.md) distinguishes selected measures from provisional runtime settings. This does not expand the nine-variable scope.
+Pete subsequently required alignment with Brayden's intended hazard variables. The [alignment record](research/2026-11-25-climate-hazard-alignment.md) distinguishes physical hazards from agricultural impacts, exposure and vulnerability. Guidance has now been received for heat, river and coastal flooding; the opportunity table now uses agricultural drought frequency, while Brayden’s physical drought indicator remains a separate decision. The [5 December branch inspection](research/2026-12-05-heat-flood-runtime-alignment.md) distinguishes selected measures from provisional runtime settings. This does not expand the nine-variable scope.
 
 The broader historical T5 table remains intact. Extra-variable notes and rules are [saved separately](supplementary/README.md), excluded from default core selection. No new classification is approved by this scope correction. The generator checks nine unique visual entries and prevents supplementary rules from entering the core rule table.
 

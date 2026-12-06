@@ -16,6 +16,8 @@ The follow-up resolves access/encoding/version issues using actual producer serv
 
 ## Drought recurrence
 
+The [6 December decision](../research/2026-12-06-agricultural-drought-frequency.md) selects cropland Season 1 and the >30% event for the opportunity classification. The earlier diagnostic findings below document both provider options and the denominator hold.
+
 The candidate measures the percentage of valid selected growing seasons where ASI affected area is strictly greater than either 30% or 50%, following FAO's two published event definitions. The user must choose the definition and crop/pasture season for the intended context; neither is silently selected. This is an unclassified frequency, not a new four-level priority score or household-loss estimate.
 
 The checked period contains 42 annual records (1984–2025 inclusive). Eight diagnostic locations produced 336 raw observations: four locations had all 42 valid observations, while four lay outside the selected host system. Observed event counts at the four covered locations were 1, 3, 0 and 3 for >30%, and 0, 1, 0 and 0 for >50%. Native half-percent values survive the F32 export. Special codes are not drought events. A missing/invalid season makes the proposed complete-period value unknown while retaining counts and completeness. This avoids silently changing the denominator. The initial HDF product's rounded integer samples still cannot distinguish its competing 2024/2025 end-year claims; its original hold stays recorded.

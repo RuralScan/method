@@ -1,6 +1,6 @@
 # First dataset-binding candidates
 
-**5 December 2026:** [Brayden's heat/flood selections and runtime PR #15](../research/2026-12-05-heat-flood-runtime-alignment.md) are recorded as alignment inputs, not accepted bindings. Heat uses Hub CHIRTS-ERA5; river flood JRC RP20; coastal flood Aqueduct with draft future selectors. Missingness, aggregation and Haiti validity checks remain open. Drought remains pending.
+**5 December 2026:** [Brayden's heat/flood selections and runtime PR #15](../research/2026-12-05-heat-flood-runtime-alignment.md) are recorded as alignment inputs, not accepted bindings. Heat uses Hub CHIRTS-ERA5; river flood JRC RP20; coastal flood Aqueduct with draft future selectors. Missingness, aggregation and Haiti validity checks remain open. The [6 December cropland decision](../research/2026-12-06-agricultural-drought-frequency.md) records the approved opportunity classes and period verification required for the binding.
 
 These fourteen candidates supply concrete acquisition routes, fields, units, temporal/spatial support, raw-value handling and known limits for the first drought, water, carbon and IPLC batch. They are technically inspected proposals, not accepted BIND rows or calibrated pilot inputs. Existing historical configuration CSVs, classifications and decisions remain reproducible.
 
@@ -8,7 +8,7 @@ These fourteen candidates supply concrete acquisition routes, fields, units, tem
 |---|---|---|
 | FAO annual drought intensity | Official ArcGIS `DI_A`; choose year × season × cropland/grassland, resolve one record, request unrendered pixels; float 0–1 → wVHI percent | Local system/season fitness, reference period, valid-season denominator and classification; provider threshold equality unresolved |
 | FAO annual stress extent | `ASI_A`; same explicit selectors; percentage 0–100 | Choose extent versus intensity/recurrence as the drought representative |
-| FAO historical frequency / explicit recurrence | Original HDF remains held; annual ASI reconstruction checks 42 years and both published event definitions | Select AOI, season and event definition; classification still pending |
+| FAO historical frequency / explicit recurrence | Original HDF remains held; annual ASI reconstruction checks 42 years and both published event definitions | Cropland Season 1, >30% affected, four frequency classes approved. Resolve service period or use complete annual reconstruction for the selected AOI |
 | FAO DI in Earth Engine | Optional route unavailable; official ArcGIS fallback checked | No GEE access request needed to use the fallback |
 | SPEI-03 and SPEI-12 | `CSIC/SPEI/2_11`, explicit accumulation bands; 1901–2024 monthly series | Meteorological corroboration/event measure; livelihood interpretation and period reducer unresolved |
 | Aqueduct annual/monthly | Native fields checked; pinned WRI production code confirms raw ratios above 1 | Four-class interpretation and AOI support need scientific/context review |
