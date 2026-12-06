@@ -16,7 +16,7 @@ The follow-up resolves access/encoding/version issues using actual producer serv
 
 ## Drought recurrence
 
-The [6 December decision](../research/2026-12-06-agricultural-drought-frequency.md) selects cropland Season 1 and the >30% event for the opportunity classification. The earlier diagnostic findings below document both provider options and the denominator hold.
+The [6 December decision](../research/2026-12-06-agricultural-drought-frequency.md) selects Season 1 cropland for crops or grassland for grazing, and the >30% event for the opportunity classification. The earlier diagnostic findings below document both provider options and the denominator hold.
 
 The candidate measures the percentage of valid selected growing seasons where ASI affected area is strictly greater than either 30% or 50%, following FAO's two published event definitions. The user must choose the definition and crop/pasture season for the intended context; neither is silently selected. This is an unclassified frequency, not a new four-level priority score or household-loss estimate.
 

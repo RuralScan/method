@@ -1,6 +1,6 @@
 # Contextual classification table
 
-**6 December drought decision.** [Cropland drought frequency](../research/2026-12-06-agricultural-drought-frequency.md) is the approved opportunity classification. The grassland option for livestock is proposed.
+**6 December drought decision.** [Agricultural drought frequency](../research/2026-12-06-agricultural-drought-frequency.md) is the approved opportunity classification. Cropland for crop systems and grassland for grazing systems are approved. Each assessment uses one score.
 
 **Heat/flood proposals, 5 December 2026:** [heat frequency: zero / >0–<14 / 14–<28 / ≥28 days/year](../research/2026-12-05-rural-heat-evidence.md), using Brayden's CHIRTS-ERA5 Tmax >35°C measure; [river depth proposal](../research/2026-11-25-flood-hazard-classes.md) now tied to JRC RP20. These remain unapproved review tables. [Pinned runtime inspection](../research/2026-12-05-heat-flood-runtime-alignment.md) records completeness, coverage and aggregation holds; physical drought indicator remains pending, infrastructure retained. No generated rule or accepted binding changes.
 

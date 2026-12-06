@@ -1,0 +1,178 @@
+{
+  "boundary_geometry_sha256": "0b5305c445555dbf56b4ea0c9e9ae37239a998492bf8d09e910c04b199356a48",
+  "bounds": [
+    -74.48333333333333,
+    18.016666666666666,
+    -71.61666666666666,
+    20.091666666666665
+  ],
+  "size": [
+    344,
+    249
+  ],
+  "inside_cells": 33277,
+  "land_types": {
+    "Grassland": {
+      "annual_record_range": [
+        "ASIS.ASI-A.1984.GS1.LC-G",
+        "ASIS.ASI-A.2025.GS1.LC-G"
+      ],
+      "annual_records": 42,
+      "hdf_record": "ASIS.HDF.LC-G.GS1.AL30",
+      "complete_annual_cells": 31023,
+      "hdf_valid_cells": 31023,
+      "hdf_flags_inside": {
+        "252": 1071,
+        "253": 436,
+        "254": 747
+      },
+      "comparison_to_integer_hdf": {
+        "2023": {
+          "common_cells": 31023,
+          "within_half_percentage_point": 26744
+        },
+        "2024": {
+          "common_cells": 31023,
+          "within_half_percentage_point": 26744
+        },
+        "2025": {
+          "common_cells": 31023,
+          "within_half_percentage_point": 29875
+        }
+      },
+      "event_counts_on_complete_cells": {
+        "0": 9072,
+        "1": 12117,
+        "2": 3784,
+        "3": 284,
+        "5": 1394,
+        "6": 1257,
+        "7": 1241,
+        "8": 1874
+      },
+      "departments": {
+        "Ouest": {
+          "inside": 6045,
+          "complete": 5884
+        },
+        "Sud-Est": {
+          "inside": 2508,
+          "complete": 2424
+        },
+        "Nord": {
+          "inside": 2603,
+          "complete": 2366
+        },
+        "Nord-Est": {
+          "inside": 2025,
+          "complete": 2004
+        },
+        "Artibonite": {
+          "inside": 6101,
+          "complete": 6047
+        },
+        "Centre": {
+          "inside": 4276,
+          "complete": 4247
+        },
+        "Sud": {
+          "inside": 3254,
+          "complete": 3185
+        },
+        "Grande-Anse": {
+          "inside": 2356,
+          "complete": 1347
+        },
+        "Nord-Ouest": {
+          "inside": 2595,
+          "complete": 2314
+        },
+        "Nippes": {
+          "inside": 1514,
+          "complete": 1205
+        }
+      }
+    },
+    "Cropland": {
+      "annual_record_range": [
+        "ASIS.ASI-A.1984.GS1.LC-C",
+        "ASIS.ASI-A.2025.GS1.LC-C"
+      ],
+      "annual_records": 42,
+      "hdf_record": "ASIS.HDF.LC-C.GS1.AL30",
+      "complete_annual_cells": 30945,
+      "hdf_valid_cells": 30945,
+      "hdf_flags_inside": {
+        "252": 0,
+        "253": 389,
+        "254": 1943
+      },
+      "comparison_to_integer_hdf": {
+        "2023": {
+          "common_cells": 30945,
+          "within_half_percentage_point": 29010
+        },
+        "2024": {
+          "common_cells": 30945,
+          "within_half_percentage_point": 29010
+        },
+        "2025": {
+          "common_cells": 30945,
+          "within_half_percentage_point": 29020
+        }
+      },
+      "event_counts_on_complete_cells": {
+        "0": 12248,
+        "1": 7611,
+        "2": 3365,
+        "3": 1687,
+        "4": 2148,
+        "5": 3550,
+        "6": 10,
+        "7": 326
+      },
+      "departments": {
+        "Ouest": {
+          "inside": 6045,
+          "complete": 5377
+        },
+        "Sud-Est": {
+          "inside": 2508,
+          "complete": 2422
+        },
+        "Nord": {
+          "inside": 2603,
+          "complete": 2386
+        },
+        "Nord-Est": {
+          "inside": 2025,
+          "complete": 1949
+        },
+        "Artibonite": {
+          "inside": 6101,
+          "complete": 5681
+        },
+        "Centre": {
+          "inside": 4276,
+          "complete": 4228
+        },
+        "Sud": {
+          "inside": 3254,
+          "complete": 3124
+        },
+        "Grande-Anse": {
+          "inside": 2356,
+          "complete": 1993
+        },
+        "Nord-Ouest": {
+          "inside": 2595,
+          "complete": 2363
+        },
+        "Nippes": {
+          "inside": 1514,
+          "complete": 1422
+        }
+      }
+    }
+  }
+}
