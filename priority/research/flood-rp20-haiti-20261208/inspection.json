@@ -1,0 +1,72 @@
+{
+  "source": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/",
+  "window_col_row_width_height": [
+    8830,
+    823,
+    252,
+    228
+  ],
+  "files": {
+    "depth": {
+      "path": "RP20/ID57_N20_W80_RP20_depth.tif",
+      "sha256": "ae51de9c3bfeaa2719f65edf593050ec560f3d9074b313e12b9fa23d9bbeacbc",
+      "nodata": -9999.0
+    },
+    "category": {
+      "path": "RP20/ID57_N20_W80_RP20_depth_reclass.tif",
+      "sha256": "14df8d116a1cb667fd30d679cade74c97a07a0ebe0f840fb2deee4c9ee40265f",
+      "nodata": 255.0
+    },
+    "water": {
+      "path": "Permanent_WaterBodies/ID57_N20_W80_permanent_water.tif",
+      "sha256": "2e20871ef1dea549ffeecd974d5a423113ca32326b741d25e617d657f246ccf2",
+      "nodata": 255.0
+    },
+    "spurious": {
+      "path": "Spurious_Depths/ID57_N20_W80_spurious_depth_areas.tif",
+      "sha256": "12a7af910a9bda401525a67d8d8decf5b5d8b9d214645d486dd0df6e8631f9c9",
+      "nodata": 255.0
+    }
+  },
+  "bounds_wgs84": [
+    -72.650415601924,
+    19.13040000000079,
+    -72.44041560134404,
+    19.320400000000618
+  ],
+  "window_cells": 57456,
+  "water_flags": 19970,
+  "spurious_flags": 0,
+  "depth_category_nodata_agree": true,
+  "category_summary": {
+    "1": {
+      "all_cells": 10525,
+      "without_auxiliary_flags": 3025,
+      "valid_depth_range_m": [
+        0.1,
+        0.999
+      ]
+    },
+    "2": {
+      "all_cells": 13305,
+      "without_auxiliary_flags": 879,
+      "valid_depth_range_m": [
+        1.0,
+        2.984
+      ]
+    },
+    "3": {
+      "all_cells": 61,
+      "without_auxiliary_flags": 17,
+      "valid_depth_range_m": [
+        3.0,
+        3.113
+      ]
+    },
+    "255": {
+      "all_cells": 33565,
+      "without_auxiliary_flags": 33565,
+      "valid_depth_range_m": null
+    }
+  }
+}
