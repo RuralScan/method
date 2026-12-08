@@ -36,3 +36,19 @@ The draft runtime's `blank=0` and `unmask(0)` do not settle the dry-land/coverag
 Aqueduct coastal flooding stays in scope under the same flooding concern, with its own scenario. Runtime currently proposes 2050/RCP4.5/RP25, median sea-level projection, subsidence included. These are draft settings, not the river baseline scenario. Do not combine them by a maximum or silently label both RP20. Applying the river bands to coastal depth would be a separate descriptive adaptation, not published Aqueduct severity classes; leave that transfer pending until scenario, valid-domain and depth encoding are resolved. Infrastructure overlays retain each scenario and inventory-coverage limitations separately.
 
 [Follow-up: flood-model basis and sector-risk distinction](2026-12-05-heat-sector-review-and-flood-basis.md#what-the-flood-classification-actually-measures). These classes describe depth, not common damage severity across crops, people and infrastructure.
+
+## Haiti check of the RP20 depth classes
+
+**Approved 8 December 2026 for opportunity mapping.** Use raw modelled depth in metres for the opportunity classes. In the Artibonite valley test window the Earth Engine RP20 category band grouped depths on both sides of 1 m into code 2. Applying the JRC GeoTIFF category codes to that hosted band would label shallow flooding Medium. The continuous depth band preserves the distinction. [Earth Engine catalogue](https://developers.google.com/earth-engine/datasets/catalog/JRC_CEMS_GLOFAS_FloodHazard_v2_1) · [JRC v2.1.2 producer definitions, F02](https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt)
+
+| Opportunity class | Rule for the selected river event | Cells in test window |
+|---|---|---:|
+| None / very little | Independently confirmed dry land within the modelled domain | 0 confirmed |
+| Low | Valid depth ≥0.09 and <1 m | 3,025 |
+| Medium | Valid depth ≥1 and <3 m | 879 |
+| High | Valid depth ≥3 m | 17 |
+| Unassessed | Permanent water, flagged spurious depth, missing coverage or unresolved shallow/background value | 53,535 |
+
+The nominal 90 m window covers 57,456 grid cells centred near 19.23°N, 72.55°W. Of these, 19,970 carried the permanent-water flag **and** had a valid depth. A further 33,565 carried producer depth nodata (−9999) and category nodata (255). No spurious-depth flag or explicit dry value occurred. The minimum positive depth was 0.10 m; the 0.09 m display boundary comes from the published legend. Counts are for this test window only. They do not measure national coverage, flood frequency, damage or safety for livelihoods.
+
+The producer reclassified raster had 10,525 code-1 cells and 13,305 code-2 cells before auxiliary exclusions. Over the same native-grid window, Earth Engine returned 23,830 code-2 cells spanning 0.10–2.984 m, and 61 code-3 cells spanning 3.000–3.113 m. Record the source version, band and geometry for each assessment. Keep a masked depth unassessed unless an assessed-domain source explicitly identifies dry land. This check does not validate the coastal scenario. [Native input hashes, boundaries and results](flood-rp20-haiti-20261208/inspection.json) · [GeoTIFF replay](flood-rp20-haiti-20261208/check.py) · [Earth Engine replay](flood-rp20-haiti-20261208/earth_engine.py)
