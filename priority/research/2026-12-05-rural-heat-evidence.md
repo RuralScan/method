@@ -29,3 +29,19 @@ The choice to split out zero, merge upper bands, include exact 14 and 28 in the 
 [UNDP/OPHI's 2025 technical annex, p.23](https://hdr.undp.org/system/files/documents/global-report-document/mpireport2025en.pdf#page=25) uses a 30-day high-exposure screen in a survey year with Tmax **at least** 35°C. This is a separate reporting precedent. It does not validate the 28-day boundary. The [World Bank Haiti diagnostic, footnote 47](https://documents1.worldbank.org/curated/en/709131656602892706/pdf/Haiti-Systematic-Country-Diagnostic-Update-Pathways-to-Responding-to-Recurrent-Crises-and-Chronic-Fragility.pdf#page=29) discusses a projected humidity-adjusted heat index. It supplies no Haiti calibration for this historical Tmax indicator. The previously reviewed school cuts remain an education-specific example. Global or country quantiles have no role in assigning these classes.
 
 **Review scope.** Targeted primary-source searches covered annual days above 35°C and rural poverty/income, OECD absolute durations, rice flowering, milk production, forest plots, farm labour and Haiti. Included studies either evaluated relevant outcomes or documented an explicit exposure scale. This was a targeted evidence review. Transfer to Haiti and local outcome severity remain unverified.
+
+## Haiti baseline check, 8 December 2026
+
+**Recommendation for review.** Use one heat score for the frequency of very hot days across the opportunity area. Report the unrounded mean annual count alongside the class. A strictly greater-than comparison excludes days at exactly 35°C. Two and four weeks mean cumulative hot days anywhere in the year. [OECD Skills Outlook 2023, Figure 4.2](https://www.oecd.org/en/publications/oecd-skills-outlook-2023_27452f29-en/full-report/component-10.html)
+
+| Proposed class | Mean annual days with daily maximum air temperature above 35°C | Haiti grid centres |
+|---|---|---:|
+| None / very little | Exactly 0 in a complete baseline | 411 |
+| Low | Greater than 0 and below 14 | 448 |
+| Medium | At least 14 and below 28 | 42 |
+| High | 28 or more | 19 |
+| Unassessed | Incomplete daily record | 0 |
+
+The Hub CHIRTS-ERA5 daily Tmax store contained all 10,958 unique expected dates for 1991–2020. All 920 native 0.05° grid centres inside the project's simplified Haiti boundary had a valid value for every date. Mean annual counts ranged from 0 to 49.87 days. The replay counts hot days across the complete record and divides by 30, which equals the mean of the 30 annual counts including leap days. With the verified scale of 0.1°C and zero offset, the exact packed-data test is greater than 350. Missing dates or missing temperatures cannot establish a zero. [Data Hub temperature catalogue](https://cgiar-climate-data-hub.github.io/catalog/chirts-era5-daily/) · [Pinned input revision](https://huggingface.co/datasets/aaguilar90/chirts-era5-daily/tree/ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8) · [Replay](heat-haiti-20261208/check.py) · [Results](heat-haiti-20261208/inspection.json)
+
+Counts describe grid centres in the simplified boundary. Smaller islands and coastal areas may be omitted. Population, agricultural land use and infrastructure exposure were not used as weights. This source check establishes data availability and shows that the proposed bands distinguish locations in Haiti. Local yield losses, animal heat stress and safe outdoor work time require other evidence. The bands remain proposed. [Boundary scope](haiti-diagnostic-inputs-20261126/README.md)

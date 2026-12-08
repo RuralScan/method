@@ -1,0 +1,21 @@
+{
+  "dataset_revision": "ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8",
+  "period": [
+    "1991-01-01",
+    "2020-12-31"
+  ],
+  "expected_dates": 10958,
+  "grid_centres_inside": 920,
+  "complete_cells": 920,
+  "class_counts": {
+    "none": 411,
+    "low": 448,
+    "medium": 42,
+    "high": 19,
+    "unassessed": 0
+  },
+  "range_days_per_year": [
+    0.0,
+    49.86666666666667
+  ]
+}
