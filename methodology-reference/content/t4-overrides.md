@@ -42,3 +42,14 @@ For each candidate, inspect the source edition and locator, what it reports, the
 [[ch:suitability-synthesis]] explains the acceptance and packaging route. [[ch:farming-systems-and-data]] distinguishes dataset choice from relationship transfer, and [[ch:m1-suitability]] explains opportunity-space interpretation. The expandable records below show the pinned candidate data, continuous curves, separate screens and worked reference outputs. They provide no control to accept or activate a rule. [src: evidence:suitability/overrides/README.md §Dashboard and methods integration]
 
 ## Pending rule catalogue
+
+
+## Assumptions and limits
+
+The catalogue is a read-only projection of the authoritative pending candidates, not another analytical rule store. Each card distinguishes source-reported relationships, mechanism interpretation and analyst choices. Continuous functions and named exclusion screens appear separately. Source-register presence and source-linked finding states are read at the displayed evidence revision; they do not approve a curve, replace a mapping or establish present runtime support. Older admission statements remain preserved in the exact candidate but do not override the newer register snapshot. [src: evidence:suitability/overrides/README.md §Dashboard and methods integration]
+
+FMNR and assisted natural regeneration have their own moisture function and dry-limit screen. The cold combination does not replace these. Mangrove scores retain their source scale, while whole-unit estimates and partial-unit allocation bounds remain separate from score and from any verified restoration footprint. Missing exact replacements, acceptance records, binding decisions or spatial adapters remain unresolved. [src: evidence:suitability/overrides/README.md §Pending rules created] [src: evidence:suitability/overrides/README.md §Mangrove area and release safeguards]
+
+## Where this is configured
+
+The authoritative pending override CSV generates typed candidate records under the evidence repository's suitability overrides. The shared dashboard and this chapter display those same records; earlier OVR projections are not a second acceptance route. [[table:T4]] production mappings still require exact per-family scientific acceptance and packaging under the synthesis contract. Candidate references retain citations and locators; [[table:SRC]] and [[table:EV]] record admission and finding review separately. [src: evidence:suitability/overrides/README.md §What is implemented] [src: evidence:workflows/t4_synthesis/contract.json]

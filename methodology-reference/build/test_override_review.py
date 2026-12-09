@@ -27,7 +27,20 @@ class OverrideReview(unittest.TestCase):
             self.assertEqual(candidate['status'], 'pending')
             self.assertIs(candidate['activate'], False)
         self.assertIs(self.model['activate'], False)
-        self.assertIs(self.model['runtime_implemented'], False)
+        self.assertEqual(self.model['runtime_integration'], 'not_established_by_candidate')
+
+    def test_register_status_does_not_rewrite_candidate_admission_statement(self):
+        status = self.model['source_status']['tree_climate_berdugo2020']
+        self.assertTrue(status['registered'])
+        self.assertEqual(status['extraction_status'], 'pending')
+        self.assertEqual(status['finding_count'], 0)
+        refs = [ref for item in self.model['records'] for ref in item['candidate']['evidence_refs']
+                if ref['source_id'] == 'tree_climate_berdugo2020']
+        self.assertTrue(refs)
+        self.assertTrue(all('PR117_pending' in ref['admission_status'] for ref in refs))
+        mangrove = self.model['source_status']['candidate_worthington_mangrove_restoration_2024_v1']
+        self.assertFalse(mangrove['registered'])
+        self.assertEqual(mangrove['finding_count'], 0)
 
     def test_curves_preserve_declared_twenty_and_eighty_percent_anchors(self):
         curves = [c for r in self.model['records'] for c in r['curves']]

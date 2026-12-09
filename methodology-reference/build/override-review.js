@@ -6,11 +6,11 @@
   const num = value => value == null ? 'Unknown / not assigned' : Number(value).toLocaleString('en', {maximumFractionDigits: 4});
   const safeUrl = url => { try { const u = new URL(url); return ['https:', 'http:'].includes(u.protocol) ? u.href : ''; } catch (_) { return ''; } };
   const link = (url, label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : esc(label);
-  const details = (title, body) => `<details><summary>${esc(title)}</summary>${body}</details>`;
+  const details = (title, body, open=false) => `<details${open ? ' open' : ''}><summary>${esc(title)}</summary>${body}</details>`;
   const para = value => `<p>${esc(value)}</p>`;
   const table = (caption, headings, rows) => `<div class="ovr-table" tabindex="0" role="region" aria-label="${esc(caption)}"><table><caption>${esc(caption)}</caption><thead><tr>${headings.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   function validate(model) {
-    if (model.format !== 'ruralscan.override-review.v1' || !/^[a-f0-9]{40}$/.test(model.revision) || model.activate !== false || model.runtime_implemented !== false || model.scientific_acceptance !== 'pending' || !Array.isArray(model.records) || !model.records.length) throw Error('Unsupported review snapshot');
+    if (model.format !== 'ruralscan.override-review.v2' || !/^[a-f0-9]{40}$/.test(model.revision) || model.activate !== false || model.runtime_integration !== 'not_established_by_candidate' || model.scientific_acceptance !== 'pending' || !model.source_status || !Array.isArray(model.records) || !model.records.length) throw Error('Unsupported review snapshot');
     const ids = new Set();
     for (const item of model.records) {
       const r = item.candidate;
@@ -24,6 +24,36 @@
   }
   function expression(node) {
     return node.kind === 'minimum' ? `minimum(${node.children.map(expression).join(', ')})` : `${words(node.input)} support`;
+  }
+  function title(r) {
+    // Presentation labels only. Scope, coefficients and decisions come from the record.
+    const labels = {planted_silvoarable:'Planted silvoarable', regeneration_farmland:'Farmer-managed / assisted natural regeneration (FMNR / ANR)', planted_silvopastoral:'Planted silvopastoral', tidal_coastal:'Mangrove restoration'};
+    return [...new Set(r.profile.scope.map(s => s.family_id.endsWith('__silvopastoral') && s.pathways?.length && s.pathways.every(p=>p === 'planted') ? 'Planted silvopastoral' : labels[s.family_id.split('__').pop()] || words(s.family_id)))].join(' / ');
+  }
+  function leaves(node) { return node.kind === 'minimum' ? node.children.flatMap(leaves) : [node]; }
+  function formula(node) {
+    const transform = node.kind === 'log_logistic' ? 'ln(x)' : 'x';
+    const lo = node.kind === 'log_logistic' ? `ln(${node.x20})` : String(node.x20);
+    const hi = node.kind === 'log_logistic' ? `ln(${node.x80})` : String(node.x80);
+    return `support(x) = 1 / (1 + exp(−2 ln(4) × ((${transform} − ${lo}) / (${hi} − ${lo}) − 1/2)))`;
+  }
+  function condition(screen, profile) {
+    return `${words(screen.input)} ${{lt:'<',le:'≤',gt:'>',ge:'≥'}[screen.operator]} ${screen.threshold} ${profile.inputs[screen.input].unit}`;
+  }
+  function brief(r) {
+    const p = r.profile;
+    return p.type === 'composite_scoping'
+      ? leaves(p.score).map(n => `${words(n.input)}: ${words(n.kind)}, 20% at ${n.x20}, 80% at ${n.x80} ${p.inputs[n.input].unit}`).join('; ')
+      : `Native ${p.score_input} unchanged; ${p.area_to_hectares} × ${p.area_input} gives source estimated hectares, reported separately.`;
+  }
+  function sourceState(ref, model) {
+    const state = model.source_status[ref.source_id];
+    if (!state) return '<p>Register status unavailable. No source admission or finding review inferred.</p>';
+    const states = Object.entries(state.review_states).map(([key,value]) => `${words(key)}: ${value}`).join('; ');
+    return `<p><strong>Source register:</strong> ${state.registered ? 'Source ID registered' : 'No matching source ID in this register snapshot'}. <strong>Extraction:</strong> ${esc(words(state.extraction_status || 'not recorded'))}.</p><p><strong>Finding review:</strong> ${state.finding_count ? `${esc(state.finding_count)} source-linked units (${esc(states)}). These counts do not establish support for this particular relationship.` : 'No source-linked Evidence Register units; no finding Keep can be inferred.'}</p>`;
+  }
+  function overview(model) {
+    return '<nav class="ovr-index" aria-label="Proposed override rules">'+model.records.map(({candidate:r})=>`<a href="#overrides/${esc(r.id)}"><strong>${esc(title(r))}</strong><span>${esc(brief(r))}</span><small>${esc(r.status)} · inactive</small></a>`).join('')+'</nav>';
   }
   function curve(item, p, index) {
     const pts = item.points, lo = pts[0][0], hi = pts[pts.length-1][0];
@@ -41,18 +71,32 @@
     let relationship;
     if (p.type === 'composite_scoping') {
       relationship = `<p class="ovr-formula">${esc(expression(p.score))}</p><p>Membership describes climatic limitation, not establishment probability or an area fraction. The continuous curve and separate screens serve different purposes.</p><div class="ovr-curves">${item.curves.map((c,i) => curve(c,p,i)).join('')}</div>`;
-      relationship += table('Separate exclusion screens', ['Screen','Condition','Mapped water may bypass this screen'], p.screens.map(s => [words(s.id), `${words(s.input)} ${{lt:'<',le:'≤',gt:'>',ge:'≥'}[s.operator]} ${s.threshold} ${p.inputs[s.input].unit}`, s.water_bypass ? 'Conditional pathway only; no score or automatic hectares' : 'No']));
+      relationship += table('Exact continuous functions', ['Input x','Function','Boundary and units'], leaves(p.score).map(n => [words(n.input), formula(n), `${p.inputs[n.input].unit}; ${n.kind === 'log_logistic' ? 'x = 0 gives support 0; negative input invalid' : 'Logistic tails retained'}. Missing input stays unknown.`]));
+      relationship += table('Separate exclusion screens', ['Screen','Condition','Mapped water may bypass this screen'], p.screens.map(s => [words(s.id), condition(s,p), s.water_bypass ? 'Conditional pathway only; no score or automatic hectares' : 'No']));
       relationship += `<p>Combined-score cutoff: ${p.combined_score_cutoff === null ? 'none' : esc(p.combined_score_cutoff)}. Criterion weight: ${p.weight === null ? 'not assigned' : esc(p.weight)}.</p>`;
-      relationship += details('Exact thermal derivation and missing-state policy', `<pre>${esc(JSON.stringify({thermal_season:p.thermal_season,water_policy:p.water_policy,missing:p.missing},null,2))}</pre><p>Missing climate remains unknown. A known independent exclusion stays visible. Retention-only parklands and mismatched pathways receive no inherited recruitment exclusion.</p>`);
+      const t = p.thermal_season;
+      if(t) relationship += `<h4>Temperature-only cold inputs</h4><p>Reconstruct ${t.month_lengths.reduce((a,b)=>a+b,0)} daily temperatures by periodic linear interpolation between monthly means. Count all days at or above ${esc(t.threshold)} ${esc(p.inputs[t.input].unit)} and average their temperatures. Complete zero qualifying days gives support ${esc(t.empty_season_score)}; an incomplete monthly series stays unknown. Water-limited growing-season products cannot substitute for these independent cold inputs.</p>`;
+      relationship += '<p>Strict lower screens retain equality. Missing climate remains unknown; a known independent cold, host or legal exclusion still applies. Mapped water refuges stay conditional and unscored. Retention-only parklands and mismatched pathways receive no inherited recruitment exclusion.</p>';
     } else {
       relationship = `<p class="ovr-formula">Score = native ${esc(p.score_input)} where ${esc(p.area_input)} &gt; 0</p><p>Keep the source score unchanged. Support polygons are not restoration footprints. Zero modelled area and missing coverage have different meanings.</p><p>Source area conversion: ${esc(p.area_to_hectares)} hectares per km². Allocation policy: ${esc(words(p.area_policy))}. No score-weighted hectares or polygon-area proration.</p>`;
+      relationship += table('Score and area have different meanings', ['Case','Score','Source estimated hectares'], [
+        ['Whole source unit','Preserve native score',`${p.area_to_hectares} × ${p.area_input}, once per source unit`],
+        ['Partial unit; no verified loss allocation','Preserve native score','Point estimate unknown; allocation interval 0 to whole-unit estimate'],
+        ['Zero modelled area and zero score','No modelled restorable area in this release','0'],
+        ['Missing coverage or geometry','Unknown','Unknown; no complete finite AOI bounds'],
+        ['Inconsistent zero values or invalid inputs','Validation fails','No area calculation']]);
+      relationship += '<p>Union overlapping areas of interest and deduplicate source unit IDs before totals. Allocation bounds are not confidence intervals. A separately verified eligible-loss footprint and spatial adapter are required for pixel intersections. Rasterising support polygons does not create that footprint.</p>';
     }
     const examples = model.examples.filter(e => e.candidate_id === r.id).map(e => {
       const v = e.result;
       return details(e.id === 'mangrove-partial-unit' ? 'Worked example: synthetic partial unit' : 'Worked example: selected climate reference', `<p>${e.id === 'mangrove-partial-unit' ? 'Synthetic arithmetic only; not a mapped restoration unit.' : 'Selected contradiction check; host/legal context unresolved. Not global validation or site eligibility.'}</p>${table('Reference-evaluator output', ['State','Score','Point estimate (ha)','Lower allocation bound (ha)','Upper allocation bound (ha)'], [[words(v.state),num(v.score),num(v.area_ha),num(v.area_lower_ha),num(v.area_upper_ha)]])}<pre>${esc(JSON.stringify(e.inputs,null,2))}</pre>`);
     }).join('');
-    const evidence = r.evidence_refs.map(ref => `<li>${link(ref.url,ref.citation)}<p><strong>Locator:</strong> ${esc(ref.locator)}</p><p><strong>Role:</strong> ${esc(ref.claim_role)}</p><p><strong>Source status at this pin:</strong> ${esc(words(ref.admission_status))}</p><code>${esc(ref.source_id)}</code></li>`).join('');
-    return `<article class="ovr-card" id="rule-${esc(r.id)}"><h3>${esc(words(p.scope[0].family_id))} · ${p.type === 'composite_scoping' ? 'Climate proposal' : 'Restoration index proposal'}</h3><p class="ovr-id">${esc(r.id)}</p><dl class="ovr-lifecycle"><div><dt>Rule</dt><dd>Pending</dd></div><div><dt>Scientific acceptance</dt><dd>Pending</dd></div><div><dt>Reference implementation</dt><dd>Implemented for review</dd></div><div><dt>Runtime activation</dt><dd>Inactive · unimplemented</dd></div></dl>${para(j.rationale)}${scope}${details('Evidence and source locators', '<p>Source admission is separate from finding Keep and relationship acceptance. These references are not invented Evidence Register units.</p><ul class="ovr-sources">'+evidence+'</ul>')}${details('Mechanism and justification', '<h4>What the sources report</h4>'+para(j.source_relationship)+'<h4>Mechanism interpretation</h4>'+para(j.mechanism)+'<h4>Analyst choices and transfer</h4>'+para(j.analyst_choices)+para(j.transfer_limits))}${details('Quantitative relationship and separate screens',relationship)}${examples}${details('Dataset bindings and area accounting',inputs+para(j.binding)+'<h4>Area accounting</h4>'+para(j.area_accounting))}${details('Replacements, dependencies and remaining approval',para(j.replacement_policy)+para(j.approval_remaining)+'<p>No accepted replacement or activation receipt is recorded in this pending candidate. Exact replacement fingerprints and dependencies must be settled in the official proposal route; source Keep and software tests cannot supply them.</p>')}<p>${link(source,'Exact candidate and revision history')} · <a href="#overrides/${esc(r.id)}">Link to this rule</a></p><details><summary>Exact profile and candidate fingerprint</summary><p>Candidate SHA-256: <code>${esc(item.sha256)}</code></p><pre>${esc(JSON.stringify(p,null,2))}</pre></details></article>`;
+    const evidence = r.evidence_refs.map(ref => `<li>${link(ref.url,ref.citation)}<p><strong>Locator:</strong> ${esc(ref.locator)}</p><p><strong>What this reference supports:</strong> ${esc(ref.claim_role)}</p>${sourceState(ref,model)}<code>${esc(ref.source_id)}</code></li>`).join('');
+    const sourceIds = [...new Set(r.evidence_refs.map(ref=>ref.source_id))];
+    const registered = sourceIds.filter(id=>model.source_status[id]?.registered).length;
+    const findingCount = sourceIds.reduce((sum,id)=>sum+(model.source_status[id]?.finding_count || 0),0);
+    return `<article class="ovr-card" id="rule-${esc(r.id)}"><h3>${esc(title(r))}</h3><p class="ovr-id">${esc(r.id)}</p><dl class="ovr-lifecycle"><div><dt>Reference code</dt><dd>Implemented for review</dd></div><div><dt>Source admission</dt><dd>${registered} of ${sourceIds.length} source IDs registered</dd></div><div><dt>Finding review</dt><dd>${findingCount ? `${findingCount} source-linked units; see status below` : 'No linked finding records'}</dd></div><div><dt>Scientific relationship</dt><dd>${esc(words(r.status))}</dd></div><div><dt>Active in maps</dt><dd>${r.activate === false ? 'No · inactive candidate' : 'Unsupported'}</dd></div></dl><p>Code is present in the pinned evidence revision; software merge and validation do not approve the science. Production spatial integration is not established by this candidate. Source-level finding review is shown with each citation.</p>${para(j.rationale)}${scope}<section class="ovr-reasoning"><h4>What the sources report</h4>${para(j.source_relationship)}<h4>Mechanism interpretation</h4>${para(j.mechanism)}<h4>Analyst choices and transfer assumptions</h4>${para(j.analyst_choices)}${para(j.transfer_limits)}</section>${details('Quantitative relationship and separate screens',relationship,true)}${examples}${details('Evidence, citations, locators and recorded review status','<p>Source admission is separate from finding Keep and relationship acceptance. These bibliographic references are not invented Evidence Register units. Status below comes from the committed source and evidence registers at this snapshot, rather than older status text embedded in the candidate.</p><ul class="ovr-sources">'+evidence+'</ul>')}${details('Dataset bindings and area accounting',inputs+para(j.binding)+'<h4>Area accounting</h4>'+para(j.area_accounting))}${details('Intended replacements and remaining approval', '<h4>Replacement intention</h4>'+para(j.replacement_policy)+'<h4>Approval still required</h4>'+para(j.approval_remaining)+'<p>Exact variable-withdrawal lists, mapping fingerprints, dependencies, supersession decisions and an authenticated acceptance receipt are not supplied by this pending candidate. No prior rule is withdrawn. A source Keep or successful software test cannot supply these missing decisions.',true)}<p>${link(source,'Exact candidate at this revision')} · <a href="#overrides/${esc(r.id)}">Link to this rule</a></p><details><summary>Exact profile and candidate fingerprint</summary><p>Candidate SHA-256: <code>${esc(item.sha256)}</code></p><pre>${esc(JSON.stringify(p,null,2))}</pre></details></article>`;
+
   }
   function routeId(hash) { return hash.startsWith('#overrides/') ? hash.slice(11) : ''; }
   async function mount(root) {
@@ -61,7 +105,8 @@
       if (!response.ok) throw Error('Snapshot unavailable');
       const model = validate(await response.json());
       const practices = [...new Set(model.records.flatMap(i => i.candidate.profile.scope.map(s => s.nbs_id)))].sort();
-      root.innerHTML = `<p class="ovr-notice"><strong>Pending proposals · inactive.</strong> Read source evidence, mechanism and authored policy choices separately. This pinned review snapshot does not change maps or approve relationships.</p><p>${link(model.summary_url,'Scientific review summary')} · ${link(model.source_csv,'Authoritative CSV')} · <a href="${esc(root.dataset.source)}">Download review snapshot</a><br><small>Evidence revision: <code>${esc(model.revision)}</code>. Source/finding status may have changed since this snapshot.</small></p><div class="ovr-filters"><label>Practice<select data-practice><option value="">All practices</option>${practices.map(p => `<option value="${esc(p)}">${esc(words(p))}</option>`).join('')}</select></label><label>Family<select data-family></select></label><a href="#overrides" data-reset>Show all rules</a></div><p data-count role="status"></p><div data-cards></div>`;
+      root.innerHTML = `<p class="ovr-notice"><strong>Proposed rules · pending and inactive.</strong> An override records a deliberate relationship when pooling literature findings would not answer the suitability question. Read the source findings, mechanism and analyst choices separately. Nothing here approves a relationship or changes a map.</p><p>Select a rule below to inspect its function, exclusion screens, source evidence and outstanding decisions without leaving this page.</p>${overview(model)}<div class="ovr-filters"><label>Practice<select data-practice><option value="">All practices</option>${practices.map(p => `<option value="${esc(p)}">${esc(words(p))}</option>`).join('')}</select></label><label>Family<select data-family></select></label><a href="#overrides" data-reset>Show all rules</a></div><p data-count role="status"></p><div data-cards></div>${details('Snapshot provenance and downloads',`<p>The authoritative override CSV generates typed candidates; this view projects those candidates and the source/evidence registers. It is not another rule store. Earlier OVR dashboard projections do not establish current acceptance or active mappings.</p><p>${link(model.summary_url,'Scientific review summary')} · ${link(model.source_csv,'Authoritative CSV')} · <a href="${esc(root.dataset.source)}">Download review snapshot</a></p><p>Evidence revision: <code>${esc(model.revision)}</code>. Status is recorded at this revision, not a live claim. The historical evidence edition elsewhere in this site retains its own pin.</p>`)}`;
+
       const practice = root.querySelector('[data-practice]'), family = root.querySelector('[data-family]');
       function families() {
         const fs = [...new Set(model.records.flatMap(i => i.candidate.profile.scope.filter(s => !practice.value || s.nbs_id === practice.value).map(s => s.family_id)))].sort();
@@ -81,7 +126,7 @@
       families();render();
     } catch (error) { root.innerHTML='<p role="alert">Pending rule snapshot unavailable or unsupported. No active rule is inferred. Reload to retry.</p>'; }
   }
-  const api={validate,select,renderCard,expression,routeId,safeUrl};
+  const api={validate,select,renderCard,expression,formula,brief,overview,sourceState,routeId,safeUrl};
   if(typeof module!=='undefined') module.exports=api;
   if(typeof document!=='undefined') { const start=()=>document.querySelectorAll('[data-override-review]').forEach(mount); if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start(); }
 })();

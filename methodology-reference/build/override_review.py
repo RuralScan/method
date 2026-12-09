@@ -2,14 +2,41 @@
 
 import hashlib
 import importlib
+import csv
+import io
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
 import sys
+import re
 
 
 def blob(repo, revision, path):
     return subprocess.check_output(["git", "-C", str(repo), "show", f"{revision}:{path}"])
+
+
+def source_status(repo, revision, records):
+    """Project committed source and finding records without changing candidate provenance."""
+    source_path = "registers/schema/registers/SRC_source_register.csv"
+    evidence_path = "registers/schema/registers/EV_evidence_register.csv"
+    sources = list(csv.DictReader(io.StringIO(blob(repo, revision, source_path).decode())))
+    evidence = list(csv.DictReader(io.StringIO(blob(repo, revision, evidence_path).decode())))
+    result = {}
+    for sid in sorted({ref["source_id"] for record in records for ref in record["evidence_refs"]}):
+        found = [row for row in sources if row["source_id"] == sid]
+        if len(found) > 1:
+            raise ValueError(f"Duplicate source identifier: {sid}")
+        units = [row for row in evidence if row["source_id"] == sid]
+        result[sid] = {
+            "registered": bool(found),
+            "extraction_status": found[0]["extraction_status"] if found else None,
+            "finding_count": len(units),
+            "review_states": dict(Counter(row["review_state"] or "unrecorded" for row in units)),
+            "source_url": f"https://github.com/RuralScan/evidence/blob/{revision}/{source_path}",
+            "evidence_url": f"https://github.com/RuralScan/evidence/blob/{revision}/{evidence_path}",
+        }
+    return result
 
 
 def payload(repo, revision):
@@ -63,12 +90,13 @@ def payload(repo, revision):
                 raise ValueError("Example does not identify one pending candidate")
             examples.append({"id": name, "candidate_id": matching[0]["id"], "inputs": sample,
                              "result": profiles.evaluate_candidate(matching[0], sample["values"], sample["context"])})
-        return {"format": "ruralscan.override-review.v1", "revision": revision,
+        return {"format": "ruralscan.override-review.v2", "revision": revision,
                 "contract_sha256": hashlib.sha256((repo / "workflows/t4_synthesis/contract.json").read_bytes()).hexdigest(),
                 "source_csv": f"https://github.com/RuralScan/evidence/blob/{revision}/suitability/overrides/overrides.csv",
                 "summary_url": f"https://github.com/RuralScan/evidence/blob/{revision}/suitability/overrides/README.md",
                 "manifest": manifest, "records": summaries, "examples": examples,
-                "scientific_acceptance": "pending", "runtime_implemented": False, "activate": False}
+                "source_status": source_status(repo, revision, records),
+                "scientific_acceptance": "pending", "runtime_integration": "not_established_by_candidate", "activate": False}
     finally:
         sys.path.pop(0)
 
@@ -89,4 +117,16 @@ def build():
     if core.PAGES[target].count(placeholder) != 1:
         raise ValueError("Pending override chapter must have one catalogue mount")
     core.PAGES[target] = core.PAGES[target].replace(placeholder, placeholder + mount)
+    # Discoverability follows actual scope, including a candidate naming several practices.
+    # Keep the existing chapter as the methods home; do not create a competing catalogue.
+    practices = sorted({scope["nbs_id"] for item in model["records"] for scope in item["candidate"]["profile"]["scope"]})
+    for target in [f"practice-{practice}.html" for practice in practices] + ["ch-m1-suitability.html", "ch-suitability-synthesis.html", "ch-t4-overrides.html"]:
+        note = ('<aside class="callout" aria-label="Proposed suitability rules"><p><strong>Proposed suitability rule overrides.</strong> '
+                + core.link(core.live("overrides"), "Open rules, evidence and approval status in the dashboard")
+                + '. Relationships remain pending and inactive. '
+                + (core.link("ch-t4-overrides.html", "Read the override method") + '.' if target != "ch-t4-overrides.html" else '')
+                + '</p></aside>')
+        core.PAGES[target], count = re.subn(r'(<h1\b[^>]*>.*?</h1>)', lambda m: m[1] + note, core.PAGES[target], count=1, flags=re.S)
+        if count != 1:
+            raise ValueError(f"Missing page heading for override navigation: {target}")
     return model
