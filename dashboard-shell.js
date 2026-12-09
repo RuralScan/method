@@ -35,6 +35,12 @@
     if (route && location.hash !== route) history.replaceState(null, '', route);
     if (kind === 'query') {
       currentQuery = view;
+      document.body.dataset.queryView = view;
+      document.body.dataset.overrideView = String(view === 'overrides');
+      document.querySelectorAll('.override-entry').forEach(function (entry) {
+        if (view === 'overrides') entry.setAttribute('aria-current', 'page');
+        else entry.removeAttribute('aria-current');
+      });
       var legacyNote = byId('legacy-analysis-note'); if (legacyNote) legacyNote.hidden = view === 'evidence' || view === 'overrides';
       if (view === 'evidence' && window.DashboardEvidence) window.DashboardEvidence.render();
     }
@@ -61,6 +67,11 @@
   }
   function onTab(tab, updateRoute) {
     ReviewWorkspace.onTab(tab);
+    document.body.dataset.overrideView = String(tab === 'tab-interrogator' && currentQuery === 'overrides');
+    document.querySelectorAll('.override-entry').forEach(function (entry) {
+      if (tab === 'tab-interrogator' && currentQuery === 'overrides') entry.setAttribute('aria-current', 'page');
+      else entry.removeAttribute('aria-current');
+    });
     var sourceTab = tab === 'tab-stocktake' || tab === 'tab-variables';
     byId('btn-stocktake').classList.toggle('shell-group-active', sourceTab);
     document.querySelectorAll('#tab-stocktake [data-shell-open], #tab-variables [data-shell-open]').forEach(function (button) {
