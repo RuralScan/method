@@ -1,8 +1,16 @@
-# Combined carbon-loss concern: next classification decision
+# Carbon loss in the pilot
+
+## Approved pilot display
+
+Pete approved separate soil and woody aboveground loss classes under **Carbon loss** on 9 December 2026. Report each available class with its period. Display the combined pilot score as **Unassessed** in all cases. For example, an area with High soil loss and Low woody loss displays both classes and an Unassessed combined score.
+
+The soil product compares 2000–2005 with 2020–2022 at 30 m. The woody product compares 2010 with 2020 at nominal 1 km. The different periods and spatial resolutions limit comparison. The higher-of-two rule below remains a historical proposal for a future assessment using compatible inputs. [Approval on PR 153](https://github.com/RuralScan/method/pull/153#issuecomment-7554355815)
+
+## Original proposal
 
 4 December 2026. **Proposal for review; not approved and not runtime-ready.** Both component class interpretations are now approved: [soil](soil-carbon-calibration-20261203/approval-20261204.json) and [woody aboveground carbon](woody-carbon-calibration-20261204/approval-20261204.json). This note develops the remaining [2 December combination proposal](2026-11-26-carbon-loss-followup.md#proposed-combined-carbon-loss-class--2-december-2026); it adds no tenth opportunity variable.
 
-## Recommended rule
+### Proposed rule for compatible inputs
 
 Use the **higher of the two assessed component classes**, retaining which component drives it. Keep soil and woody raw values, periods, quality and coverage visible. This is one relative carbon-loss concern, not a sum of tonnes or an ecosystem carbon balance.
 
@@ -35,7 +43,7 @@ This is a **RuralScan screening convention**, not a published carbon-accounting 
 
 Belowground biomass, herbaceous biomass, deeper soils/peat, deadwood and litter remain omitted; do not fill them with zero. The result, if later released, should be labelled **relative carbon-loss concern in assessed soil and woody aboveground pools**, never total ecosystem carbon loss, validated damage or recoverable mitigation potential.
 
-## Decision requested and other holds
+## Review history, 4 December 2026
 
 Accept or revise the maximum-class table, missing/no-decline handling and compatibility condition. Component class boundaries are not being reopened. No combination approval is inferred from Pete's approval of the woody classes.
 
