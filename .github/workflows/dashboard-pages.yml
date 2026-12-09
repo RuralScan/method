@@ -36,7 +36,7 @@ jobs:
         id: reference_source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: e56e0c3b331b116127a875ca31f1e0e29b7ec280
+          ref: d41c3c63ae0aab0fa1c6aaa02842355c0a324380
           path: reference-src
           fetch-depth: 0
           persist-credentials: false
