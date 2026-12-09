@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const view = require('./override-review.js');
 function model() {
-  return {format:'ruralscan.override-review.v1',revision:'a'.repeat(40),activate:false,runtime_implemented:false,scientific_acceptance:'pending',examples:[{id:'mangrove-partial-unit',candidate_id:'shared',inputs:{},result:{state:'partial_unit',score:0,area_ha:null,area_lower_ha:0,area_upper_ha:100}}],records:[{sha256:'b'.repeat(64),curves:[],candidate:{id:'shared',format:'ruralscan.t4-profile-candidate.v1',status:'pending',activate:false,evidence_refs:[{url:'javascript:alert(1)',citation:'<script>unsafe</script>',locator:'page 1'}],justification:{rationale:'<img src=x onerror=alert(1)>'},profile:{type:'precomputed_unit_index',scope:[{nbs_id:'one',family_id:'first',subpractice_ids:[]},{nbs_id:'two',family_id:'second',subpractice_ids:[]}],inputs:{},score_input:'native',area_input:'restorable_km2',area_to_hectares:100,area_policy:'bounds'}}}]};
+  return {format:'ruralscan.override-review.v2',revision:'a'.repeat(40),activate:false,runtime_integration:'not_established_by_candidate',source_status:{},scientific_acceptance:'pending',examples:[{id:'mangrove-partial-unit',candidate_id:'shared',inputs:{},result:{state:'partial_unit',score:0,area_ha:null,area_lower_ha:0,area_upper_ha:100}}],records:[{sha256:'b'.repeat(64),curves:[],candidate:{id:'shared',format:'ruralscan.t4-profile-candidate.v1',status:'pending',activate:false,evidence_refs:[{url:'javascript:alert(1)',citation:'<script>unsafe</script>',locator:'page 1'}],justification:{rationale:'<img src=x onerror=alert(1)>'},profile:{type:'precomputed_unit_index',scope:[{nbs_id:'one',family_id:'first',subpractice_ids:[]},{nbs_id:'two',family_id:'second',subpractice_ids:[]}],inputs:{},score_input:'native',area_input:'restorable_km2',area_to_hectares:100,area_policy:'bounds'}}}]};
 }
 test('scope filters match one declared scope without duplicating multi-practice rules',()=>{
   const m=view.validate(model());
@@ -12,14 +12,14 @@ test('scope filters match one declared scope without duplicating multi-practice 
   assert.equal(view.select(m,'','','missing').length,0);
 });
 test('active, accepted, duplicate and unsupported candidates fail closed',()=>{
-  for (const mutate of [m=>m.activate=true,m=>m.runtime_implemented=true,m=>m.records[0].candidate.status='accepted',m=>m.records[0].candidate.activate=true,m=>m.records.push(m.records[0]),m=>m.records[0].candidate.profile.type='new_kind']) {
+  for (const mutate of [m=>m.activate=true,m=>m.runtime_integration='implemented',m=>m.records[0].candidate.status='accepted',m=>m.records[0].candidate.activate=true,m=>m.records.push(m.records[0]),m=>m.records[0].candidate.profile.type='new_kind']) {
     const m=model(); mutate(m); assert.throws(()=>view.validate(m));
   }
 });
 test('missing point estimate remains unknown while true zero remains zero',()=>{
   const m=model(), html=view.renderCard(m.records[0],m);
   assert.match(html,/<td>0<\/td><td>Unknown \/ not assigned<\/td><td>0<\/td><td>100<\/td>/);
-  assert.match(html,/Inactive · unimplemented/);
+  assert.match(html,/No · inactive candidate/);
   assert.match(html,/Source admission is separate from finding Keep/);
   assert.doesNotMatch(html,/<button|<form/);
 });
@@ -51,4 +51,18 @@ test('show-all resets filters even when the URL already names the catalogue',asy
   assert.equal(nodes['[data-practice]'].value,'');assert.equal(nodes['[data-family]'].value,'');
   assert.match(nodes['[data-count]'].textContent,/^1 pending/);
   assert.equal(context.location.hash,'#overrides');
+});
+test('exact equations use supplied anchors and keep the log zero boundary separate',()=>{
+  assert.equal(view.formula({kind:'logistic',x20:3,x80:10}),'support(x) = 1 / (1 + exp(−2 ln(4) × ((x − 3) / (10 − 3) − 1/2)))');
+  assert.match(view.formula({kind:'log_logistic',x20:0.03,x80:0.2}),/ln\(0.03\).*ln\(0.2\)/);
+  assert.match(view.formula({kind:'log_logistic',x20:0.1,x80:0.7}),/ln\(0.1\).*ln\(0.7\)/);
+});
+test('register observation supersedes old admission wording without implying finding Keep',()=>{
+  const m=model();
+  m.source_status.paper={registered:true,extraction_status:'pending',finding_count:0,review_states:{}};
+  const html=view.sourceState({source_id:'paper',admission_status:'source_admission_pending'},m);
+  assert.match(html,/Source ID registered/);
+  assert.match(html,/no finding Keep can be inferred/);
+  assert.doesNotMatch(html,/source_admission_pending/);
+  assert.match(view.sourceState({source_id:'missing'},m),/status unavailable/);
 });

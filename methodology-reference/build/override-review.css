@@ -2,6 +2,11 @@
 .override-review *, .override-review *::before, .override-review *::after { box-sizing:border-box; }
 .override-review a { color:var(--accent-emerald); }
 .override-review .ovr-notice { padding:1rem; border-left:4px solid var(--accent-amber); background:var(--bg-tertiary); }
+.override-review .ovr-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:.8rem; margin:1rem 0; }
+.override-review .ovr-index a { display:grid; gap:.6rem; padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-md); text-decoration:none; background:var(--bg-secondary); }
+.override-review .ovr-index a:hover { border-color:var(--accent-emerald); }
+.override-review .ovr-index span { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+.override-review .ovr-reasoning { border-left:3px solid var(--accent-sky); padding-left:1rem; }
 .override-review .ovr-filters { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin:1rem 0; }
 .override-review label { display:grid; gap:.35rem; font-weight:600; }
 .override-review select { padding:.6rem; background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--border-color); border-radius:var(--radius-md); max-width:100%; }
@@ -10,7 +15,7 @@
 .override-review h4 { margin:1rem 0 .4rem; }
 .override-review p { line-height:1.65; margin:.6rem 0; }
 .override-review .ovr-id, .override-review code, .override-review small { overflow-wrap:anywhere; color:var(--text-secondary); }
-.override-review .ovr-lifecycle { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1rem 0; }
+.override-review .ovr-lifecycle { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; margin:1rem 0; }
 .override-review .ovr-lifecycle div { padding:.65rem; background:var(--bg-tertiary); border-radius:var(--radius-md); }
 .override-review dt { color:var(--text-secondary); font-size:.8rem; }
 .override-review dd { margin:.25rem 0 0; font-weight:600; color:var(--accent-amber); }
