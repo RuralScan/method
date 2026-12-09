@@ -108,10 +108,10 @@ def build():
     core.FILES["data/t4-overrides.json"] = json.dumps(model, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     for name in ("override-review.js", "override-review.css"):
         core.FILES[name] = Path(__file__).with_name(name).read_text()
-    mount = ('<link rel="stylesheet" href="override-review.css">'
-             '<div class="override-review" data-override-review data-source="data/t4-overrides.json">'
+    mount = ('<link rel="stylesheet" href="override-review.css?v=2">'
+             '<div class="override-review" data-override-review data-source="data/t4-overrides.json?v=2">'
              '<p role="status">Loading pinned pending rule proposals…</p></div>'
-             '<script src="override-review.js" defer></script>')
+             '<script src="override-review.js?v=2" defer></script>')
     target = "ch-t4-overrides.html"
     placeholder = '<h2 id="pending-rule-catalogue">Pending rule catalogue</h2>'
     if core.PAGES[target].count(placeholder) != 1:

@@ -21,6 +21,8 @@ The override directory is byte-identical between the prior operating pin and the
 5. The view previously asserted runtime implementation was absent. It now states the narrower supported fact: reference evaluation is implemented, relationship approval is pending, activation is false, and production integration is not established by these candidate records.
 6. Practice pages buried their override links inside historical background. Relevant practice and method pages now carry a visible route to the dashboard catalogue, generated from declared candidate scope.
 
+The renderer and snapshot URLs share a version query so an older cached v1 renderer is not paired with the new v2 review snapshot.
+
 ## Scientific boundaries retained
 
 FMNR/ANR retains its own aridity function and independent dry-limit screen alongside the cold combination. Retention-only parklands do not inherit recruitment constraints. Temperature-only derivation, missing values, strict-screen equality, conditional water pathways, mixed climate periods, host and legal exclusions remain explicit.
