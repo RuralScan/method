@@ -100,3 +100,7 @@ The mock-up demonstrates selected practices and questions with synthetic data. I
 ## Where this is configured
 
 The mock-up uses its own display files rather than live analytical tables. In an application, [[table:T0]], [[table:FAM]] and [[table:T7]] identify practices and contexts; [[table:T1]] and [[table:BIND]] identify data; [[table:T4]] holds suitability; [[table:T2]] and [[table:T5]] identify concerns; and [[table:T3]], [[table:T6]] and [[table:T6E]] provide response and cost evidence. [src: docs/redesign/v1b-fixture.js §header]
+
+## Flood sources and optional infrastructure priority — 10 December 2026
+
+Use JRC as the global river-flood source and World Bank as the provisional Haiti override. Google inundation history supplies unscored supporting evidence. Opportunity space presents depth, asset exposure, exact event and unresolved coverage. Optional infrastructure priority stays off by default and unscored until comparable coverage, denominators and an accepted aggregation rule exist. Do not count the same flood concern twice. World Bank has no RP20 layer: changing to a supported event requires explicit selection, not silent substitution. These are the [current integration requirements](../../priority/infrastructure/2026-12-10-flood-dataset-policy.md); they do not claim the linked mock-up or runtime has already adopted them.

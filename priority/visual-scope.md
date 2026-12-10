@@ -1,5 +1,7 @@
 # Active visual-method classification scope
 
+**Flood source decision, 10 December 2026:** JRC global default; World Bank Haiti override; Google historical wetness as unscored supporting evidence. [10 December source-selection policy](infrastructure/2026-12-10-flood-dataset-policy.md) defines Stage 03 exposure and Stage 05 optional-priority behaviour. Preserve existing RP20 decision; World Bank has no RP20, so require explicit supported-event selection. Blanks remain outside mapped footprint with unresolved physical interpretation. Numerical priority remains held where coverage/denominator gates fail.
+
 **Global-reference decision, 4 December 2026:** [approved policy and methods wording](research/2026-12-04-carbon-global-reference-decision.md). Keep fixed global default bands for soil and woody carbon; document contextual alternatives rather than recalculating country/project terciles automatically. The pilot reports the two approved component classes separately under Carbon loss. The combined pilot score is **Unassessed**.
 
 25 November 2026. Pete instructed: “ok stick to those nine variables in the visual method, keep the other work saved separately, and proceed to the next one that still needs classification” and “rememeber the bank want this ifnrastrcuture stuff too (if possible)”.
