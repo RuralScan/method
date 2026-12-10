@@ -1,6 +1,8 @@
 # KBA access and Haiti inspection hold — 27 November 2026
 
-Status: **request submitted; BirdLife manual review pending; no polygon package acquired; Haiti coverage unverified**. No accepted T1/BIND row or runtime change. The approved [BII/KBA maximum rule and distance classes](../conservation/README.md) remain unchanged; combined biodiversity remains Not assessed until both inputs are valid.
+**Current status, 10 December 2026.** BirdLife directed this project to the World Bank’s existing IBAT subscription following clarification of the intended use. IBAT was asked to identify the Bank’s focal point. This identifies the access route. Project-specific permission for analysis, derived outputs and sharing, and the applicable attribution and restrictions, remain unconfirmed.
+
+The team has received no authorised polygon package. Haiti and 5 km cross-border coverage remain unverified. The combined biodiversity score stays **Not assessed** until both inputs are valid. [Classification and dataset status](../conservation/README.md#kba-access-status-10-december-2026)
 
 ## Access findings
 

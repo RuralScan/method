@@ -84,4 +84,6 @@ Pete approved the inspected NHM v2.1.1 2020 map as **coarse context** on 26 Nove
 
 ## KBA access status, 10 December 2026
 
-BirdLife responded to the Haiti request on 30 November. Processing requires clarification of the intended map outputs (interactive polygons or static maps) and the role of the analysis in investment decisions. The project has yet to verify an authorised polygon package or permission for those outputs. Public KBA information is available globally. Spatial data access depends on use and sharing terms. The external request is waiting on clarification from the project team. [Official GIS request routes](https://www.keybiodiversityareas.org/en/request-gis-data) · [KBA terms](https://www.keybiodiversityareas.org/en/terms-service)
+The project clarified its intended analytical use on 10 December. BirdLife directed the team to seek access through the World Bank’s existing Integrated Biodiversity Assessment Tool (IBAT) subscription. The next step is for IBAT to identify the Bank’s focal point and for the project to confirm access under that subscription. [IBAT](https://www.ibat-alliance.org/) · [Haiti access record](../research/2026-11-27-kba-access-hold.md)
+
+Project-team access for analysis, sharing derived screening categories with the Bank, any wider output use, and applicable attribution and restrictions still need confirmation. No authorised polygons have been received. Coverage of Haiti and the 5 km cross-border search area remains unverified. Combined Haiti biodiversity priority remains **Not assessed**.
