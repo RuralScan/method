@@ -74,7 +74,10 @@ def archived_citations(ciat, membership):
         promisor = subprocess.run(["git", "-C", str(ciat), "config", "--get", "remote.origin.promisor"],
                                   capture_output=True).stdout.strip()
         if promisor == b"true" and blobs:
-            git(ciat, "fetch", "--no-tags", "--no-write-fetch-head", "origin", *sorted({oid for oid, _ in blobs}))
+            # Ask for the blobs without reporting local commits. A server told which commits
+            # are present may leave out blobs they reach, and a partial checkout lacks those.
+            git(ciat, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "--no-tags", "--no-write-fetch-head",
+                "origin", *sorted({oid for oid, _ in blobs}))
         current = {key: set(ids) for key, ids in membership.items()}
         former = {key: {} for key in REVIEW_TABLES}
         for (oid, table), (revision, path) in blobs.items():
