@@ -1,0 +1,141 @@
+{
+  "status": "proposal_only_no_migration",
+  "method_input_revision": "6eaac7ee6117685176f0e69076decff5c31aafed",
+  "evidence_input_revision": "f8cf37045f7dd04fbace552633d9d3404ed69b65",
+  "inputs_sha256": {
+    "method_FAM": "c9117feae1fd9d39a099fbfcc172e32daa845596e8cad80cbde93a00851d07c8",
+    "evidence_FAM": "c9117feae1fd9d39a099fbfcc172e32daa845596e8cad80cbde93a00851d07c8",
+    "review_queue": "a2bfcd9c80c2c8c5f540ff9a225f7185a48821fc0347df723f6b33d687c1cbe6",
+    "crosswalk": "2cbd20bd4b3c1d9105e87b4de9bafb81ddfda70bc2ab747473f54a03c506e46e"
+  },
+  "crosswalk_rows": 19,
+  "inventory": {
+    "agroforestry__homegardens_proximity": {
+      "findings_including_history": 20,
+      "dropped_findings": 2,
+      "roles_including_history": {
+        "asset_vulnerability": 6,
+        "nbs_effect": 13,
+        "operational_risk": 1
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 0,
+        "T4_suitability_mappings": 0,
+        "T6E_economic_profile": 0,
+        "T6_nbs_scorecard": 0
+      }
+    },
+    "water_harvesting__cross_family": {
+      "findings_including_history": 229,
+      "dropped_findings": 15,
+      "roles_including_history": {
+        "asset_vulnerability": 2,
+        "nbs_effect": 179,
+        "operational_risk": 48
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 3,
+        "T4_suitability_mappings": 0,
+        "T6E_economic_profile": 2,
+        "T6_nbs_scorecard": 10
+      }
+    },
+    "water_harvesting__in_situ": {
+      "findings_including_history": 616,
+      "dropped_findings": 253,
+      "roles_including_history": {
+        "asset_vulnerability": 20,
+        "nbs_effect": 490,
+        "operational_risk": 43,
+        "structural_suitability": 63
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 6,
+        "T4_suitability_mappings": 4,
+        "T6E_economic_profile": 1,
+        "T6_nbs_scorecard": 11
+      }
+    },
+    "water_harvesting__micro_catchment": {
+      "findings_including_history": 200,
+      "dropped_findings": 90,
+      "roles_including_history": {
+        "asset_vulnerability": 15,
+        "nbs_effect": 134,
+        "operational_risk": 9,
+        "structural_suitability": 42
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 6,
+        "T4_suitability_mappings": 3,
+        "T6E_economic_profile": 1,
+        "T6_nbs_scorecard": 8
+      }
+    },
+    "water_harvesting__rooftop": {
+      "findings_including_history": 58,
+      "dropped_findings": 26,
+      "roles_including_history": {
+        "asset_vulnerability": 8,
+        "nbs_effect": 35,
+        "operational_risk": 5,
+        "structural_suitability": 10
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 0,
+        "T4_suitability_mappings": 0,
+        "T6E_economic_profile": 0,
+        "T6_nbs_scorecard": 0
+      }
+    },
+    "water_harvesting__runoff_catchment": {
+      "findings_including_history": 703,
+      "dropped_findings": 196,
+      "roles_including_history": {
+        "asset_vulnerability": 64,
+        "nbs_effect": 434,
+        "operational_risk": 46,
+        "structural_suitability": 159
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 9,
+        "T4_suitability_mappings": 9,
+        "T6E_economic_profile": 4,
+        "T6_nbs_scorecard": 11
+      }
+    },
+    "water_harvesting__spate": {
+      "findings_including_history": 155,
+      "dropped_findings": 86,
+      "roles_including_history": {
+        "asset_vulnerability": 16,
+        "nbs_effect": 102,
+        "operational_risk": 5,
+        "structural_suitability": 32
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 4,
+        "T4_suitability_mappings": 0,
+        "T6E_economic_profile": 2,
+        "T6_nbs_scorecard": 6
+      }
+    },
+    "water_harvesting__terracing": {
+      "findings_including_history": 680,
+      "dropped_findings": 259,
+      "roles_including_history": {
+        "asset_vulnerability": 54,
+        "nbs_effect": 505,
+        "operational_risk": 45,
+        "structural_suitability": 76
+      },
+      "analytical_rows_in_published_queue": {
+        "T3_nbs_hazard_farming": 9,
+        "T4_suitability_mappings": 4,
+        "T6E_economic_profile": 3,
+        "T6_nbs_scorecard": 11
+      }
+    }
+  },
+  "interpretation": "Historical inventory, not admitted practice counts, target coverage, search completion or new scientific approval."
+}
