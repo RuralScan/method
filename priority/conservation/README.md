@@ -81,3 +81,7 @@ Pete approved the inspected NHM v2.1.1 2020 map as **coarse context** on 26 Nove
 ## KBA access follow-up — 27 November 2026
 
 [Request preparation and inspection scope](../research/2026-11-27-kba-access-hold.md) records the official restricted GEE lead and the Haiti-plus-cross-border-buffer request. Pete approved terms, CAPTCHA and submission on 27 November; the form confirmed receipt and manual review, up to 10 working days. No polygons acquired and Haiti KBA coverage remains unverified. Combined biodiversity stays Not assessed.
+
+## KBA access status, 10 December 2026
+
+BirdLife responded to the Haiti request on 30 November. Processing requires clarification of the intended map outputs (interactive polygons or static maps) and the role of the analysis in investment decisions. The project has yet to verify an authorised polygon package or permission for those outputs. Public KBA information is available globally. Spatial data access depends on use and sharing terms. The external request is waiting on clarification from the project team. [Official GIS request routes](https://www.keybiodiversityareas.org/en/request-gis-data) · [KBA terms](https://www.keybiodiversityareas.org/en/terms-service)

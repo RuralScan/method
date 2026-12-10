@@ -1,5 +1,8 @@
 # Infrastructure exposure: retained Bank scoping request
 
+[10 December flood–infrastructure review](2026-12-10-flood-infrastructure-review.md) compares published methods and datasets and proposes exposure measures for the Haiti pilot. Diego owns runtime integration.
+
+
 **Heat/flood alignment, 5 December 2026:** [Brayden guidance and runtime inspection](../research/2026-12-05-heat-flood-runtime-alignment.md) retain roads, power lines, buildings, schools and health facilities. River RP20 and coastal 2050/RP25 are distinct scenarios; unknown hazard coverage cannot count as unexposed inventory. Heat remains coarse outdoor context. National datasets should be acquired and assessed to replace global fallbacks where fitter; Haiti source gaps and duplicate flags remain open. No exposure or damage result is claimed.
 
 
