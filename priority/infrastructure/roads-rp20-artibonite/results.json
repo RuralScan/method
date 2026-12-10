@@ -1,0 +1,84 @@
+{
+  "osm_features_with_window_linework": 4009,
+  "mapped_km": 1461.039924,
+  "km": {
+    "low": 108.429955,
+    "medium": 30.831129,
+    "high": 2.132141,
+    "unassessed": 1319.646698
+  },
+  "bridge_or_tunnel_tagged_km_included": {
+    "low": 0.766349,
+    "medium": 0.232515,
+    "high": 0.005483,
+    "unassessed": 4.121135
+  },
+  "by_osm_fclass_km": {
+    "footway": {
+      "low": 0.027771,
+      "medium": 0,
+      "high": 0,
+      "unassessed": 6.335022
+    },
+    "living_street": {
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "unassessed": 0.334342
+    },
+    "path": {
+      "low": 8.993048,
+      "medium": 8.488332,
+      "high": 0.585153,
+      "unassessed": 254.973467
+    },
+    "primary": {
+      "low": 2.364216,
+      "medium": 0.665445,
+      "high": 0,
+      "unassessed": 20.871528
+    },
+    "residential": {
+      "low": 7.873778,
+      "medium": 1.232187,
+      "high": 0,
+      "unassessed": 218.101717
+    },
+    "secondary": {
+      "low": 6.861527,
+      "medium": 0.692846,
+      "high": 0,
+      "unassessed": 39.164235
+    },
+    "service": {
+      "low": 1.359749,
+      "medium": 0.14698,
+      "high": 0,
+      "unassessed": 31.454573
+    },
+    "steps": {
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "unassessed": 0.600647
+    },
+    "tertiary": {
+      "low": 2.108973,
+      "medium": 1.385918,
+      "high": 0.531909,
+      "unassessed": 62.529194
+    },
+    "track": {
+      "low": 44.970592,
+      "medium": 9.373585,
+      "high": 0,
+      "unassessed": 316.408466
+    },
+    "unclassified": {
+      "low": 33.8703,
+      "medium": 8.845837,
+      "high": 1.01508,
+      "unassessed": 368.873508
+    }
+  }
+}
