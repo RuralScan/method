@@ -1,10 +1,19 @@
 # Rural Scan methodology
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25051850.svg)](https://doi.org/10.5281/zenodo.25051850)
+
 Rural Scan scopes where nature-based solutions could fit rural landscapes, which climate risks matter, and how people, production systems and development priorities overlap those opportunities.
 
 It supports early investment scoping. It does not replace feasibility studies, engineering design, ecosystem-service modelling or full cost-benefit analysis.
 
 **Status: draft technical reference.** This repository contains an incomplete definition baseline, not a runnable application or a complete analytical release. Scientific limitations and unresolved dependencies are listed in the [baseline reference](data-model/baseline.md).
+
+## Citation and archive
+
+[All versions on Zenodo](https://doi.org/10.5281/zenodo.25051850) · [Archived release v0.31.1](https://doi.org/10.5281/zenodo.25051851) · [RuralScan Zenodo collection](https://zenodo.org/communities/ruralscan/)
+
+The DOI badge identifies this repository across all archived versions. For reproducibility,
+cite the specific version you used; the default branch may contain changes made after that release.
 
 ## Start here
 
