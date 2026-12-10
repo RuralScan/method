@@ -27,3 +27,13 @@ Import the stylesheet into your document and apply a table ID to a label. Use no
 ```
 
 For plotted series, place the table ID and unit in the legend or direct labels. Distinguish overlapping series by line style or marker shape. For maps, label scored, excluded and unknown areas separately and include the spatial resolution. A caption for counts should identify the release, counted unit and whether categories overlap.
+
+## Flood exposure integration preview
+
+[Open the standalone preview](flood-exposure.html) for Opportunity space infrastructure exposure and optional Hotspot priority. This is a review artifact, not the deployed seven-stage visual methodology or an executable analytical release.
+
+Controls demonstrate the 10 December 2026 source-role policy: JRC globally, World Bank revised June 2021 for Haiti, and Google historical wetness as unscored supporting evidence. Switching context preserves the requested event: Haiti RP20 explicitly remains unavailable until a supported event or JRC alternative is chosen. Raw-depth inspection uses invented samples only; no department totals are attributed to an opportunity footprint.
+
+The optional priority starts off. Requesting it keeps scoring unavailable until comparable hazard/inventory coverage, a denominator, an accepted aggregation rule and duplicate-concern handling are established. Source comparison and Google never add weights. No runtime binding or deployment is included.
+
+Serve the repository locally (`python3 -m http.server 8894 --bind 127.0.0.1`) and open `/design/flood-exposure.html`. Run presentation-state checks with `node --test design/flood-exposure.test.cjs`. Review source/event transitions, evidence toggles and the disabled scoring gate in a browser. The related method policy is being reviewed separately; versioned methodology-reference files are unchanged.
