@@ -1,0 +1,17 @@
+# REVIEW DRAFT: see ../README.md before use.
+cff-version: "1.2.0"
+message: "If you use this resource, please cite the specific released version."
+title: "RuralScan methodology: a draft technical reference for nature-based solutions in rural landscapes"
+authors:
+  - family-names: "Steward"
+    given-names: "Peter Richard"
+  - family-names: "Joshi"
+    given-names: "Namita"
+  - family-names: "Youngberg"
+    given-names: "Brayden"
+  - family-names: "Agudelo"
+    given-names: "Diego Fernando"
+abstract: "RuralScan supports early investment scoping for nature-based solutions in rural landscapes. This repository contains methodology concepts, data-model and schema definitions, analytical configuration, recipe guidance and reference documentation. The baseline is a draft with unresolved scientific and implementation dependencies. It does not replace site-level feasibility studies, engineering design, ecosystem-service modelling or full cost-benefit analysis. Evidence workflows and spatial implementation are maintained separately in RuralScan/evidence and RuralScan/runtime."
+repository-code: "https://github.com/RuralScan/method"
+keywords: ["RuralScan", "nature-based solutions", "rural landscapes", "climate adaptation", "investment scoping"]
+license: "MIT"
