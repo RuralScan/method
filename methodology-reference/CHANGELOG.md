@@ -6,6 +6,11 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.31.1] - 2026-12-10
+
+- Add machine-readable citation metadata and connect versioned source archives to the RuralScan Zenodo community.
+- Preserve the draft methodology status, existing scientific decisions, analytical rules and evidence-edition pins.
+
 ## [0.31.0] - 2026-12-09
 
 - Make pending suitability overrides readable in the dashboard with rule summaries, exact continuous functions, separate exclusions and explicit outstanding approvals.
