@@ -1,5 +1,7 @@
 # Infrastructure exposure: retained Bank scoping request
 
+[Artibonite road exposure worked example](roads-rp20-artibonite/README.md) reports mapped length by river depth and unresolved coverage.
+
 [10 December flood–infrastructure review](2026-12-10-flood-infrastructure-review.md) compares published methods and datasets and proposes exposure measures for the Haiti pilot. Diego owns runtime integration.
 
 
