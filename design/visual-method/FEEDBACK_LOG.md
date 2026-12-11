@@ -100,3 +100,10 @@ Shared maps now show schematic watercourses/lakes, coastal sea and neighbouring 
 Follow-up to #173. Both panels now use one read-only snapshot of the nine approved classification meanings, native units, endpoints, directionality, source logic and missing-data states. Sierra Leone uses the pinned FY2027 LIC poverty cuts and JRC RP20. Haiti remains an explicit rule-context example with LMC cuts and World Bank RP25. No verified observations are supplied; results remain Not assessed, and combined pilot carbon remains Unassessed. Synthetic 0–100 map controls are retained in a closed disclosure and never treated as approved native-unit rules.
 
 Also retains Pete's requested Figure 4.1 opportunity-space outline and protected-area wording. Outline uses the shared selection, remains visible above administrative fills and follows selected classes.
+
+
+## 11 December 2026 — final walkthrough: native-unit mock-up classes
+
+Supersedes the earlier closed synthetic-control approach: C.5, Sections 3.2–3.4 and the project-risk flood view now classify invented native-unit values against the approved decision snapshot. Exact endpoints, missing/unscored states, IPC Phase 5 and Aqueduct scarcity flags are preserved. Soil and woody carbon have separate illustrative maps; combined carbon remains unassessed. Generic 0–100 controls are hidden and ignored by this display adapter. Exports identify the native rule snapshot and retain old settings only as legacy metadata.
+
+Removed unsupported future-hazard comparisons, stale Haiti-only comparison copy and active infrastructure-ranking wording. All seven stages were browser-walked, including practice switching and native legends. No real observations, evidence synthesis, numerical infrastructure ranking or analytical runtime were released. Follow-up review: PR #179.

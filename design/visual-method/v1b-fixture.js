@@ -144,7 +144,9 @@
     c.suitClass2050 = ok ? cls(c.suit2050, sb) : c.suitClass;   // same envelope breaks: the envelope moves
     c.needClass = cls(c.need, nb);
     c.fireClass = c.fire >= fb[1] ? 'high' : c.fire >= fb[0] ? 'moderate' : 'low';
-    c.floodClass = c.flood >= lb[1] ? 'high' : c.flood >= lb[0] ? 'moderate' : 'low';
+    var nativeFlood = window.NativeOpportunityDisplay;
+    var floodBand = nativeFlood ? nativeFlood.classify('flood', nativeFlood.observation('flood', c)) : null;
+    c.floodClass = nativeFlood ? (floodBand === null ? 'unknown' : ['very_little','low','moderate','high'][floodBand]) : hcls(c.flood, lb);
     c.indQ = {};   // national fifth, 0 (least affected) .. 4 (most affected)
     IND_KEYS.forEach(function (k) { var q = IND_Q[k], v = c.ind[k]; c.indQ[k] = v >= q[3] ? 4 : v >= q[2] ? 3 : v >= q[1] ? 2 : v >= q[0] ? 1 : 0; });
     c.lh = {}; c.lh2050 = {};

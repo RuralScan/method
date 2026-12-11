@@ -51,7 +51,7 @@
       }).join('');
       mount.innerHTML='<h3>Could this practice help—and how?</h3><p>Existing T3/T6 evidence for practices selected in the control bar. Unlike the fictional exposure figures, these are recorded synthesis findings with source evidence. Ratings describe their stated outcomes, not protection of roads or facilities.</p>'+
         cards+'<p><b>Connection to exposed assets remains unestablished.</b> Scoping can flag a candidate mechanism. Feasibility must establish the spatial pathway, event severity, design and scale before estimating protection, avoided damage or service continuity.</p>'+
-        '<p><b>Ranking interpretation:</b> Section 5 weights exposed need only. Mitigation ratings are not multipliers and do not change those scores. A high exposure rank can coexist with missing, adverse or uncertain mitigation evidence.</p>'+
+        '<p><b>Ranking interpretation:</b> Optional infrastructure priority remains unscored pending comparable coverage, inventory denominators and aggregation rules. Mitigation ratings do not change rankings or establish asset protection.</p>'+
         (mount.dataset.infrastructureEvidence==='opportunity'?'<a href="05-hotspots.html?tab=2#service-priority">Compare exposure priority alongside this evidence in 5.2</a>':'<a href="03-opportunity.html?tab=5#infra-mechanism">Review hazard and evidence in 3.5</a>')+
         '<p class="sub"><a href="infrastructure-evidence.json">Download generated evidence snapshot</a> · CSV-derived review snapshot; not a live evidence service.</p>';
     });

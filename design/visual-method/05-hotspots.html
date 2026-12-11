@@ -189,6 +189,9 @@
 <script src="v1b-versions.js?v=20261126-alignment"></script>
 <script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
+<script src="../opportunity-classification-rules.js"></script>
+<script src="../opportunity-classification-panel.js"></script>
+<script src="../native-opportunity-display.js"></script>
 <script src="v1b-fixture.js"></script>
 <script src="v1b-priority-preview.js"></script>
 <script src="v1b-road-example.js"></script>
@@ -283,9 +286,9 @@
 
   /* ---- 5.2 priorities and weights ---- */
   var GROUPS = [
-    ['Climate hazard', 'weighted', [['drought', 'Drought hazard', 'rainfall deficit index', 'soil moisture deficit, SPEI', 'low'], ['flood', 'Flood hazard', '1-in-100-year depth', '', 'low'], ['heat', 'Heat stress', 'heat index anomaly', 'night-time temperature', 'low'], ['water', 'Water stress', 'demand over supply', '', 'medium']]],
-    ['NbS response', 'weighted', [['erosion', 'Soil-erosion risk', 'modelled soil loss', 'slope length, rainfall erosivity', 'low'], ['carbon', 'Carbon sequestration potential', 'tonnes CO₂ per ha per year', '', 'low'], ['biod', 'Biodiversity priority', 'key areas and intactness', 'KBA overlap, habitat intactness', 'medium']]],
-    ['People and production', 'weighted', [['poverty', 'Rural poverty', 'headcount below the poverty line', '', 'high'], ['food', 'Food insecurity', 'share in crisis phase or worse', '', 'high'], ['gap', 'Production gap', 'shortfall against attainable yield', 'yield gap, NPP gap', 'high'], ['dep', 'Agricultural dependency', 'share of livelihoods from farming', '', 'medium']]],
+    ['Climate hazard', 'weighted', [['drought', 'Drought hazard', 'FAO ASIS drought frequency (% years)', 'soil moisture deficit, SPEI', 'low'], ['flood', 'Flood hazard', 'JRC/CEMS RP20 depth (m)', '', 'low'], ['heat', 'Heat stress', 'days/year with Tmax >35°C', 'night-time temperature', 'low'], ['water', 'Water stress', 'demand over supply', '', 'medium']]],
+    ['NbS response', 'weighted', [['erosion', 'Soil-erosion risk', 'modelled soil loss', 'slope length, rainfall erosivity', 'low'], ['carbon', 'Carbon loss · combined score unassessed', 'separate soil / woody loss (t C/ha)', '', 'low'], ['biod', 'Biodiversity priority', 'key areas and intactness', 'KBA overlap, habitat intactness', 'medium']]],
+    ['People and production', 'weighted', [['poverty', 'Rural poverty', 'headcount below the poverty line', '', 'high'], ['food', 'Food insecurity', 'IPC acute area phase', '', 'high'], ['gap', 'Production gap', 'shortfall against attainable yield', 'yield gap, NPP gap', 'high'], ['dep', 'Agricultural dependency', 'share of livelihoods from farming', '', 'medium']]],
     ['Equity and inclusion', 'flag', [['gii', 'Gender inequality', 'national index', '', 'high'], ['iplc', 'Indigenous peoples’ and local communities’ lands', 'mapped community lands', '', 'high']]],
     ['Context', 'descriptor', [['pop', 'Rural population density', 'people per km²', '', 'high'], ['mkt', 'Market access', 'travel time to market', '', 'low'], ['farm', 'Farm size', 'smallholder areas', '', 'medium'], ['prod', 'Production value', 'gross value of crops', '', 'high']]]
   ];
@@ -386,7 +389,7 @@
     var lines = top ? [
       'Rural poverty is an illustrative concern (example value 54 %), with user weight ' + W.poverty + ' in the ' + PNAME[preset].toLowerCase() + ' preset.',
       pct(d.share) + ' of the district is in the opportunity space, mostly at Very high suitability.',
-      'Drought hazard is moderate to high under baseline climate and rises by 2050 (Stage 03, Table 3.3).',
+      'Stage 03 uses illustrative native-unit hazard values and C.5 classes. No future hazard projection is connected.',
       fmt(d.overlap * HA) + ' ha of hotspot cells, with about ' + fmt(r3(d.hotspotResidents)) + ' residents (fictional) — reach is meaningful.',
       pct(d.shareAny) + ' of its opportunity space carries a High fire or flood flag (Stage 04); flagged places are kept and shown.'
     ] : [

@@ -103,3 +103,12 @@ The archived v2.2.1 visual-method surface is copied into this method-owned revie
 [Electrical sites and components](visual-method/03-opportunity.html?tab=5#electrical-mockup) demonstrates reporting categories and uncertainty states only. Real Artibonite diagnostic results were removed from the visual methodology at Pete’s request. No actual asset counts, record IDs or department results appear in this panel.
 
 Electrical sites and generators/components now have illustrative per-cell maps, legends and count summaries alongside roads, schools and other assets. All values are invented mock-up records, not an actual inventory. Both categories share opportunity-space selection and depth filters; site/component counts remain separate.
+
+
+## Final native-unit walkthrough — 11 December 2026
+
+C.5 and the integrated visual methodology now share `opportunity-classification-rules.js` and `native-opportunity-display.js`. The latter classifies **invented native-unit observations**, not source data. Sections 3.2–3.4 and project-risk flood classes use exact approved endpoints. Soil and woody carbon stay separate; no combined pilot score is produced. IPC Phase 5, Aqueduct special scarcity, incomplete observations, shallow unclassified flood and missing coverage retain distinct meanings.
+
+The old 0–100 settings no longer control these maps. Source-reference country switching does not turn the Sierra Leone geometry into Haiti observations. Future hazard projections and actual source coverage remain unassessed; infrastructure scoring remains held. Exposed asset-count colour breaks in 3.5 remain illustrative display bins, distinct from the approved flood-depth classes.
+
+Validation: `node --test design/*test.cjs`; browser walkthrough of all seven stages, C.5, 3.4 and 3.5; practice switching and shared boundaries. Review PR #179; no merge or publication.
