@@ -29,15 +29,16 @@ function classify(key,o){
 const examples={drought:[0,1,4,5,8,9,15,25,42],flood:[0,0.05,0.09,0.5,1,2,3,5],erosion:[0,0.5,1,2,3,4,5,8,12],heat:[0,7,14,21,28,40,60],poverty:[0,20,40.86,55,67.17333333333333,80,95],food:[1,2,3,4,5],water:[0,1,2,3,4,-1],carbon_soil:[0,0.6,1.2,2.4,3.6,5,8],carbon_woody:[0,0.7,1.41,3,5.17,7,10],biod:[0,8,15,30,55,80]};
 function observation(key,c,period){
  const rawKey=key.startsWith('carbon_')?'carbon':key;
- const n=Math.abs((c.i*17+c.j*31)%101)/100;
+ const hash=Math.imul(c.i+17,374761393)^Math.imul(c.j+31,668265263);
+ const n=((Math.imul(hash^(hash>>>13),1274126177)>>>0)%1001)/1000;
  const raw=Number.isFinite(c.ind?.[rawKey])?c.ind[rawKey]:n;
  // A reproducible display sample, never a conversion of a scientific raster.
- const u=Math.max(0,Math.min(.999,(raw+.35)*.65+n*.35));
+ const u=Math.max(0,Math.min(.999,(raw+.3)*1.2+n*.08));
  const a=examples[key]||[0],v=a[Math.floor(u*a.length)];
  const missing=!!c.unknown||Math.abs(c.i*13+c.j*7)%29===0;
  const o={value:v,missing,country:'SLE',complete:true,applicable:true,eligible:true,assessedDry:v===0,scarcity:v===-1};
  if(key==='drought')o.value=v/42*100;
- if(key==='biod'){o.bii=100-v;o.distance=[8,5,1.5,0.5,0][Math.abs(c.i+c.j)%5];o.inside=o.distance===0;o.kbaComplete=!missing;}
+ if(key==='biod'){o.bii=100-v;o.distance=[8,5,1.5,0.5,0][Math.min(4,Math.floor((Number.isFinite(c.ind?.water)?Math.max(0,Math.min(.999,c.ind.water+.5)):n)*5))];o.inside=o.distance===0;o.kbaComplete=!missing;}
  if(key==='food')o.critical_phase_5=v===5;
  // No invented climate projection: baseline native-unit examples remain fixed across suitability scenarios.
  return o;

@@ -585,7 +585,7 @@ body.classification-open{padding-right:440px}
     if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
     event.preventDefault();opener=link;
     var url=new URL(link.href),state=V1BUI.state;
-    url.searchParams.set('panel','classes');url.searchParams.set('climate',state.climate);
+    url.searchParams.set('panel','classes');url.searchParams.set('climate',state.climate);url.searchParams.set('practice',state.practices[0]);
     url.searchParams.set('classes',Object.keys(state.classes).filter(function(k){return state.classes[k];}).join(','));
     frame.src=url.href;panel.hidden=false;document.body.classList.add('classification-open');close.focus();
   });
@@ -596,7 +596,7 @@ body.classification-open{padding-right:440px}
     doc.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel();});
     doc.addEventListener('click',function(e){var a=e.target.closest('a[href^="03-opportunity.html"]');if(a){e.preventDefault();var tab=new URL(a.href).searchParams.get('tab');document.getElementById('tab-'+tab).click();closePanel();}});
   });
-  V1BUI.onControls(function(state){if(panel.hidden)return;var url=new URL(frame.src);url.searchParams.set('climate',state.climate);url.searchParams.set('classes',Object.keys(state.classes).filter(function(k){return state.classes[k];}).join(','));frame.src=url.href;});
+  V1BUI.onControls(function(state){if(panel.hidden)return;var url=new URL(frame.src);url.searchParams.set('climate',state.climate);url.searchParams.set('practice',state.practices[0]);url.searchParams.set('classes',Object.keys(state.classes).filter(function(k){return state.classes[k];}).join(','));frame.src=url.href;});
 })();
 </script>
 <script src="v1b-infrastructure-evidence.js"></script>

@@ -413,6 +413,7 @@
   if (/[?&]reset=1/.test(window.location.search)) STATE = { practices: ['agro_f1'], classes: { vh: 1, h: 1, m: 0, l: 0 }, view: 'cells', climate: 'base', hot: 'high' };
   (function () {   // URL overrides for review links / screenshots (not saved)
     var q = new URLSearchParams(window.location.search);
+    if (/^(agro_f1|riparian|anr)$/.test(q.get('practice') || '')) STATE.activePractice=q.get('practice');
     if (/^(cells|adm2|adm3)$/.test(q.get('view') || '')) STATE.view = q.get('view');
     if (/^(base|ssp)$/.test(q.get('climate') || '')) STATE.climate = q.get('climate');
     if (/^(high|vh)$/.test(q.get('hot') || '')) STATE.hot = q.get('hot');
@@ -568,7 +569,7 @@
   var chromeReady = false;
   function chrome(current, opts) {
     var top = document.getElementById('chrome');
-    BAR_OPTS = Object.assign({},opts||{},{multiPractice:current===1 || current===6});
+    BAR_OPTS = Object.assign({multiPractice:current===1 || current===6},opts||{});
     if (top) top.innerHTML = stageBar(current);
     renderBar();
     if (chromeReady) return;
