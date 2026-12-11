@@ -1,5 +1,8 @@
 # Infrastructure exposure: retained Bank scoping request
 
+**Pilot closed for scoping, 11 December 2026:** [completed Artibonite results and handoff](2026-12-11-pilot-closeout.md) · [machine-readable packet](artibonite-pilot-20261211/pilot.json) · [output contract](../../data-model/infrastructure-exposure.md). Further inventory acquisition is deferred at Pete's instruction; uncertainty flags and optional-scoring holds remain. Historical dated notes below are not current completion status.
+
+
 **Current source roles, 10 December 2026:** [JRC globally, World Bank for Haiti, Google as supporting historical evidence](2026-12-10-flood-dataset-policy.md). This supersedes older JRC-only source recommendations below, with the 11 December approval of World Bank RP25 for Haiti and JRC RP20 globally. Both event labels remain visible; they are not equivalent return periods. See the policy for corrected blank-cell labels, optional-priority eligibility and Stage 03/05 integration. Older dated audit statements remain historical.
 
 [Artibonite road exposure worked example](roads-rp20-artibonite/README.md) reports mapped length by river depth and unresolved coverage.

@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuralScan closed infrastructure pilot output, version 1.0.0",
+  "description": "Descriptive department diagnostic. Numerical priority is deliberately prohibited in this edition. This is an output contract, not runtime activation or a frozen-table migration.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "ruralscan.infrastructure-exposure.v1"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "pilot_status": {
+      "const": "closed_for_scoping"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string"
+        },
+        "geometry_scope": {
+          "const": "department_diagnostic"
+        },
+        "opportunity_mask_applied": {
+          "const": false
+        },
+        "boundary_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "country",
+        "area",
+        "geometry_scope",
+        "opportunity_mask_applied",
+        "boundary_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "hazard": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "return_period_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "native_resolution_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth_unit": {
+          "const": "m"
+        },
+        "blank_interpretation": {
+          "const": "outside_mapped_flood_footprint_interpretation_unresolved"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "edition",
+        "return_period_years",
+        "native_resolution_m",
+        "depth_unit",
+        "blank_interpretation",
+        "source_url"
+      ],
+      "additionalProperties": false
+    },
+    "inventory_status": {
+      "const": "mapped_incomplete_or_unknown"
+    },
+    "priority": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "const": false
+        },
+        "status": {
+          "const": "held"
+        },
+        "score": {
+          "type": "null"
+        },
+        "holds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "enabled",
+        "status",
+        "score",
+        "holds"
+      ],
+      "additionalProperties": false
+    },
+    "summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_type": {
+            "type": "string"
+          },
+          "reporting_group": {
+            "enum": [
+              "route",
+              "separate_inventory",
+              "site",
+              "component_or_generator_record",
+              "held_identity_record"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "records",
+              "km"
+            ]
+          },
+          "mapped_quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "positive_quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "blank_only_quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "positive_with_blank_quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "confirmed_dry_quantity": {
+            "type": "null"
+          },
+          "assessed_domain_exposure_pct": {
+            "type": "null"
+          },
+          "priority_score": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "asset_type",
+          "reporting_group",
+          "unit",
+          "mapped_quantity",
+          "positive_quantity",
+          "blank_only_quantity",
+          "positive_with_blank_quantity",
+          "confirmed_dry_quantity",
+          "assessed_domain_exposure_pct",
+          "priority_score"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "electrical_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "asset_type": {
+            "enum": [
+              "substation",
+              "plant",
+              "generator",
+              "transformer",
+              "mounted_or_other_transformer"
+            ]
+          },
+          "reporting_group": {
+            "enum": [
+              "site",
+              "component_or_generator_record",
+              "held_identity_record"
+            ]
+          },
+          "geometry_type": {
+            "enum": [
+              "Point",
+              "Polygon",
+              "MultiPolygon"
+            ]
+          },
+          "positive_depth_overlap": {
+            "type": "boolean"
+          },
+          "blank_overlap": {
+            "type": "boolean"
+          },
+          "valid_zero_overlap": {
+            "type": "boolean"
+          },
+          "depth_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "depth_statistic": {
+            "enum": [
+              "containing_cell",
+              "maximum_positive_intersection"
+            ]
+          },
+          "deepest_positive_band": {
+            "enum": [
+              null,
+              "positive_below_0.09m",
+              "0.09_to_lt1m",
+              "1_to_lt3m",
+              "ge3m"
+            ]
+          },
+          "area_by_class_m2": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "parent_record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "child_record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "identity_review_status": {
+            "type": "string"
+          },
+          "review_note": {
+            "type": "string"
+          },
+          "position_verified": {
+            "type": "boolean"
+          },
+          "operation_verified": {
+            "type": "boolean"
+          },
+          "capacity_verified": {
+            "type": "boolean"
+          },
+          "priority_score": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "record_id",
+          "asset_type",
+          "reporting_group",
+          "geometry_type",
+          "positive_depth_overlap",
+          "blank_overlap",
+          "valid_zero_overlap",
+          "depth_m",
+          "depth_statistic",
+          "deepest_positive_band",
+          "area_by_class_m2",
+          "parent_record_ids",
+          "child_record_ids",
+          "flags",
+          "identity_review_status",
+          "review_note",
+          "position_verified",
+          "operation_verified",
+          "capacity_verified",
+          "priority_score"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "runtime_activated": {
+      "const": false
+    },
+    "source_policy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "contract_version",
+    "run_id",
+    "pilot_status",
+    "scope",
+    "hazard",
+    "inventory_status",
+    "priority",
+    "summaries",
+    "electrical_records",
+    "provenance",
+    "runtime_activated",
+    "source_policy"
+  ],
+  "additionalProperties": false
+}

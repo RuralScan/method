@@ -4,6 +4,8 @@ slug: m4-hotspots
 summary: Rank candidate areas by declared development priorities and explain the weights, drivers and sensitivity of the shortlist.
 sources:
   - method:priority/README.md
+  - method:priority/infrastructure/2026-12-10-flood-dataset-policy.md
+  - method:data-model/infrastructure-exposure.md
   - method:data-model/priority-contract.json
   - method:methodology-reference/reviews/critic-assessment-2026-11-24.md
   - methodology/modules/M4_hotspots.md
@@ -19,6 +21,10 @@ sources:
 ## Question this module answers
 
 Module 4 (M4) asks where the project team's development priorities concentrate within the opportunity space. M1 identifies candidate areas; M3 describes their conditions; M4 combines selected priorities into a ranking for closer investigation. The result reflects the chosen priorities and weights, not a prediction of investment returns. [src: methodology/modules/M4_hotspots.md §2] [src: method:handbook/implement-a-scan.md §3. Build the scoping brief]
+
+## Optional infrastructure priority
+
+Mapped flood exposure can describe an additional infrastructure concern, but enters ranking only with comparable inventory/hazard coverage, a stated denominator and accepted aggregation. Keep routes, sites and components in their own units and prevent double-counting the core flooding concern. The closed Artibonite pilot remains descriptive: its numerical priority score is null, not zero. Google historical wetness supplies supporting evidence only. [src: method:priority/infrastructure/2026-12-10-flood-dataset-policy.md] [src: method:data-model/infrastructure-exposure.md]
 
 ## Inputs
 

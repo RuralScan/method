@@ -1,0 +1,383 @@
+{
+  "inventory": {
+    "input_sha256": {
+      "local-cache/opportunity-classification-20261125/buildings-national-20261202/hti_buildings.gdb.zip": "c91b8714f235d993b600713e72088aebd3a70527fc551a8ffb862ffb1a82b9cb",
+      "local-cache/opportunity-classification-20261125/facilities-haiti-20261127/departments.geojson": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_free_1.cpg": "146d6789ffe033a5297c1ad046e6a62ee35319b86b021444f05b6ea2aa8a1f4a",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_free_1.dbf": "ec1eb8b5d101c2e981f337a840511f0d97c3d9c19c01af20c8b37b9ef00d4d4b",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_free_1.prj": "ffc9162903c37f0867d1e7f36c20036a165f7aa555dda24c1ae0ee4328d2977f",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_free_1.shp": "f3d521f9bf5a1dcb3b8365cb493e36293c55661a74aaed34d0f6917e518a4775",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_free_1.shx": "f9ca20b6110da6a4d220d94f9d536d28d93f399ad031ab65cbba5857e8d08c56",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_a_free_1.cpg": "146d6789ffe033a5297c1ad046e6a62ee35319b86b021444f05b6ea2aa8a1f4a",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_a_free_1.dbf": "21d56e4f187a0ac74422ea533c4463a6dc0e4c0984308832ece00fcfa9d37aa7",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_a_free_1.prj": "ffc9162903c37f0867d1e7f36c20036a165f7aa555dda24c1ae0ee4328d2977f",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_a_free_1.shp": "ac6e04277753e840cf16123241d6c1153d55466719625d173b8a5e773776879b",
+      "local-cache/opportunity-classification-20261125/facility-binding-20261126/gis_osm_pois_a_free_1.shx": "50122abb9db911b81ac16dfa616a7f95e29a05c91bd9a024c240dcd0ea181951"
+    },
+    "building_spatial_filter_candidates": 920797,
+    "mapped_counts": {
+      "building": 640168,
+      "hospital": 203,
+      "school": 634,
+      "clinic": 12,
+      "doctors": 18
+    },
+    "building_overlap_pairs": 105370,
+    "building_overlap_flagged_records": 171938,
+    "facility_identity_candidate_pairs": 109,
+    "facility_identity_flagged_records": 134,
+    "facility_geometry_counts": {
+      "Point": 737,
+      "Polygon": 130
+    },
+    "records_pickle_sha256": "c345b8d646c0e812c2b438a3ca2baf89254989ded7168580e8bb007c9497e145",
+    "geometry_crs": "EPSG:32618",
+    "scope": "Exact Artibonite department; no rural or suitability mask"
+  },
+  "scenarios": {
+    "RP25": {
+      "assets": {
+        "building": {
+          "mapped_records": 640168,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 455823,
+            "depth_0.09_to_lt1m": 111919,
+            "depth_1_to_lt3m": 67168,
+            "depth_ge3m": 5258
+          },
+          "positive_depth_records": 184345,
+          "outside_mapped_flood_footprint_records": 455823,
+          "positive_depth_with_portions_outside_mapped_footprint": 43516,
+          "records_with_identity_flags": 171938,
+          "positive_depth_records_with_identity_flags": 64117,
+          "point_records": 0
+        },
+        "school": {
+          "mapped_records": 634,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 358,
+            "depth_0.09_to_lt1m": 170,
+            "depth_1_to_lt3m": 104,
+            "depth_ge3m": 2
+          },
+          "positive_depth_records": 276,
+          "outside_mapped_flood_footprint_records": 358,
+          "positive_depth_with_portions_outside_mapped_footprint": 21,
+          "records_with_identity_flags": 106,
+          "positive_depth_records_with_identity_flags": 54,
+          "point_records": 528
+        },
+        "hospital": {
+          "mapped_records": 203,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 152,
+            "depth_0.09_to_lt1m": 25,
+            "depth_1_to_lt3m": 25,
+            "depth_ge3m": 1
+          },
+          "positive_depth_records": 51,
+          "outside_mapped_flood_footprint_records": 152,
+          "positive_depth_with_portions_outside_mapped_footprint": 3,
+          "records_with_identity_flags": 23,
+          "positive_depth_records_with_identity_flags": 4,
+          "point_records": 180
+        },
+        "clinic": {
+          "mapped_records": 12,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 9,
+            "depth_0.09_to_lt1m": 2,
+            "depth_1_to_lt3m": 1,
+            "depth_ge3m": 0
+          },
+          "positive_depth_records": 3,
+          "outside_mapped_flood_footprint_records": 9,
+          "positive_depth_with_portions_outside_mapped_footprint": 0,
+          "records_with_identity_flags": 2,
+          "positive_depth_records_with_identity_flags": 0,
+          "point_records": 11
+        },
+        "doctors": {
+          "mapped_records": 18,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 6,
+            "depth_0.09_to_lt1m": 10,
+            "depth_1_to_lt3m": 2,
+            "depth_ge3m": 0
+          },
+          "positive_depth_records": 12,
+          "outside_mapped_flood_footprint_records": 6,
+          "positive_depth_with_portions_outside_mapped_footprint": 0,
+          "records_with_identity_flags": 3,
+          "positive_depth_records_with_identity_flags": 2,
+          "point_records": 18
+        },
+        "building_confidence_ge_0_75_sensitivity": {
+          "mapped_records": 379063,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 265266,
+            "depth_0.09_to_lt1m": 69346,
+            "depth_1_to_lt3m": 41559,
+            "depth_ge3m": 2892
+          },
+          "positive_depth_records": 113797,
+          "outside_mapped_flood_footprint_records": 265266,
+          "positive_depth_with_portions_outside_mapped_footprint": 29754,
+          "records_with_identity_flags": 98701,
+          "positive_depth_records_with_identity_flags": 38655,
+          "point_records": 0
+        }
+      },
+      "hazard_input": {
+        "url": "https://datacatalogfiles.worldbank.org/ddh-published/0048128/3/DR0062969/Haiti_Flood_Hazard_Map_25yr_10m_res_Revised_June_2021.tif",
+        "headers_before": {
+          "Date": "Thu, 10 Dec 2026 12:10:13 GMT",
+          "Content-Type": "image/tiff",
+          "Content-Length": "3470602146",
+          "Connection": "close",
+          "Last-Modified": "Tue, 22 Apr 2025 13:41:51 GMT",
+          "ETag": "\"0x8DD81A37036DF2A\"",
+          "Vary": "Origin",
+          "x-ms-request-id": "cb17070a-101e-0070-4499-88903d000000",
+          "x-ms-version": "2023-11-03",
+          "x-ms-version-id": "2025-04-22T13:41:51.8775082Z",
+          "x-ms-is-current-version": "true",
+          "x-ms-creation-time": "Tue, 22 Apr 2025 13:41:51 GMT",
+          "x-ms-lease-status": "unlocked",
+          "x-ms-lease-state": "available",
+          "x-ms-blob-type": "BlockBlob",
+          "x-ms-server-encrypted": "true",
+          "x-ms-access-tier": "Hot",
+          "x-ms-access-tier-inferred": "true",
+          "x-azure-ref": "20261210T121013Z-17dc6496bb7nk5dchC1JNBuu8c00000002rg000000000701",
+          "Cache-Control": "public, max-age=1800",
+          "x-fd-int-roxy-purgeid": "0",
+          "X-Cache": "TCP_HIT",
+          "Accept-Ranges": "bytes"
+        },
+        "headers_after": {
+          "Date": "Thu, 10 Dec 2026 12:18:30 GMT",
+          "Content-Type": "image/tiff",
+          "Content-Length": "3470602146",
+          "Connection": "close",
+          "Last-Modified": "Tue, 22 Apr 2025 13:41:51 GMT",
+          "ETag": "\"0x8DD81A37036DF2A\"",
+          "Vary": "Origin",
+          "x-ms-request-id": "75a04b95-d01e-008b-4275-882da7000000",
+          "x-ms-version": "2023-11-03",
+          "x-ms-version-id": "2025-04-22T13:41:51.8775082Z",
+          "x-ms-is-current-version": "true",
+          "x-ms-creation-time": "Tue, 22 Apr 2025 13:41:51 GMT",
+          "x-ms-lease-status": "unlocked",
+          "x-ms-lease-state": "available",
+          "x-ms-blob-type": "BlockBlob",
+          "x-ms-server-encrypted": "true",
+          "x-ms-access-tier": "Hot",
+          "x-ms-access-tier-inferred": "true",
+          "x-azure-ref": "20261210T121830Z-17dc6496bb7c4rfdhC1JNBxvcs00000009400000000032un",
+          "Cache-Control": "public, max-age=1800",
+          "x-fd-int-roxy-purgeid": "0",
+          "X-Cache": "TCP_HIT",
+          "Accept-Ranges": "bytes"
+        },
+        "sha256": "596eceef2b2e883900ae76c3d3989f2db3bc873625626319ab3a48163b0c6185",
+        "path": "local-cache/artibonite-ground-assets-wb-20261210/wb_rp25.tif",
+        "requested_bounds_epsg32618": [
+          695313.5027958327,
+          2087166.0642906781,
+          794264.1146010368,
+          2192824.654794432
+        ]
+      },
+      "native_raster_shape": [
+        10567,
+        9896
+      ],
+      "read_window_zero_cells": 0,
+      "read_window_nonmissing_cells": 16192049,
+      "read_window_minimum_nonmissing_depth_m": 0.20000001788139343,
+      "independent_mixed_polygon_checks": 62239,
+      "max_relative_polygon_partition_residual": 1.5920007544176966e-10,
+      "max_independent_area_difference_m2": 8.045276445045602e-09,
+      "private_record_results_sha256": "bc4eb6363e8d1badfc0bb86623197fe247d4c8704d2728639321b40d8ecaec9d"
+    },
+    "RP100": {
+      "assets": {
+        "building": {
+          "mapped_records": 640168,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 427064,
+            "depth_0.09_to_lt1m": 107910,
+            "depth_1_to_lt3m": 94698,
+            "depth_ge3m": 10496
+          },
+          "positive_depth_records": 213104,
+          "outside_mapped_flood_footprint_records": 427064,
+          "positive_depth_with_portions_outside_mapped_footprint": 43084,
+          "records_with_identity_flags": 171938,
+          "positive_depth_records_with_identity_flags": 73573,
+          "point_records": 0
+        },
+        "school": {
+          "mapped_records": 634,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 316,
+            "depth_0.09_to_lt1m": 175,
+            "depth_1_to_lt3m": 138,
+            "depth_ge3m": 5
+          },
+          "positive_depth_records": 318,
+          "outside_mapped_flood_footprint_records": 316,
+          "positive_depth_with_portions_outside_mapped_footprint": 18,
+          "records_with_identity_flags": 106,
+          "positive_depth_records_with_identity_flags": 56,
+          "point_records": 528
+        },
+        "hospital": {
+          "mapped_records": 203,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 140,
+            "depth_0.09_to_lt1m": 27,
+            "depth_1_to_lt3m": 34,
+            "depth_ge3m": 2
+          },
+          "positive_depth_records": 63,
+          "outside_mapped_flood_footprint_records": 140,
+          "positive_depth_with_portions_outside_mapped_footprint": 4,
+          "records_with_identity_flags": 23,
+          "positive_depth_records_with_identity_flags": 4,
+          "point_records": 180
+        },
+        "clinic": {
+          "mapped_records": 12,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 7,
+            "depth_0.09_to_lt1m": 3,
+            "depth_1_to_lt3m": 2,
+            "depth_ge3m": 0
+          },
+          "positive_depth_records": 5,
+          "outside_mapped_flood_footprint_records": 7,
+          "positive_depth_with_portions_outside_mapped_footprint": 0,
+          "records_with_identity_flags": 2,
+          "positive_depth_records_with_identity_flags": 0,
+          "point_records": 11
+        },
+        "doctors": {
+          "mapped_records": 18,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 5,
+            "depth_0.09_to_lt1m": 8,
+            "depth_1_to_lt3m": 5,
+            "depth_ge3m": 0
+          },
+          "positive_depth_records": 13,
+          "outside_mapped_flood_footprint_records": 5,
+          "positive_depth_with_portions_outside_mapped_footprint": 0,
+          "records_with_identity_flags": 3,
+          "positive_depth_records_with_identity_flags": 2,
+          "point_records": 18
+        },
+        "building_confidence_ge_0_75_sensitivity": {
+          "mapped_records": 379063,
+          "deepest_resolved_band_counts": {
+            "outside_mapped_flood_footprint": 247670,
+            "depth_0.09_to_lt1m": 66965,
+            "depth_1_to_lt3m": 58322,
+            "depth_ge3m": 6106
+          },
+          "positive_depth_records": 131393,
+          "outside_mapped_flood_footprint_records": 247670,
+          "positive_depth_with_portions_outside_mapped_footprint": 29362,
+          "records_with_identity_flags": 98701,
+          "positive_depth_records_with_identity_flags": 44239,
+          "point_records": 0
+        }
+      },
+      "hazard_input": {
+        "url": "https://datacatalogfiles.worldbank.org/ddh-published/0048128/3/DR0065498/Haiti_Flood_Hazard_Map_100yr_10m_res_Revised_June_2021%20%281%29.tif",
+        "headers_before": {
+          "Date": "Thu, 10 Dec 2026 12:10:13 GMT",
+          "Content-Type": "image/tiff",
+          "Content-Length": "3470602146",
+          "Connection": "close",
+          "Last-Modified": "Tue, 22 Apr 2025 13:41:55 GMT",
+          "ETag": "\"0x8DD81A3728C87E4\"",
+          "Vary": "Origin",
+          "x-ms-request-id": "b392e41d-901e-0041-1d99-88712e000000",
+          "x-ms-version": "2023-11-03",
+          "x-ms-version-id": "2025-04-22T13:41:55.7943268Z",
+          "x-ms-is-current-version": "true",
+          "x-ms-creation-time": "Tue, 22 Apr 2025 13:41:55 GMT",
+          "x-ms-lease-status": "unlocked",
+          "x-ms-lease-state": "available",
+          "x-ms-blob-type": "BlockBlob",
+          "x-ms-server-encrypted": "true",
+          "x-ms-access-tier": "Hot",
+          "x-ms-access-tier-inferred": "true",
+          "x-azure-ref": "20261210T121013Z-17dc6496bb7qn9zdhC1JNBx50800000009u000000000ruqn",
+          "Cache-Control": "public, max-age=1800",
+          "x-fd-int-roxy-purgeid": "0",
+          "X-Cache": "TCP_HIT",
+          "X-Cache-Info": "L1_T2",
+          "Accept-Ranges": "bytes"
+        },
+        "headers_after": {
+          "Date": "Thu, 10 Dec 2026 12:18:24 GMT",
+          "Content-Type": "image/tiff",
+          "Content-Length": "3470602146",
+          "Connection": "close",
+          "Last-Modified": "Tue, 22 Apr 2025 13:41:55 GMT",
+          "ETag": "\"0x8DD81A3728C87E4\"",
+          "Vary": "Origin",
+          "x-ms-request-id": "b392e41d-901e-0041-1d99-88712e000000",
+          "x-ms-version": "2023-11-03",
+          "x-ms-version-id": "2025-04-22T13:41:55.7943268Z",
+          "x-ms-is-current-version": "true",
+          "x-ms-creation-time": "Tue, 22 Apr 2025 13:41:55 GMT",
+          "x-ms-lease-status": "unlocked",
+          "x-ms-lease-state": "available",
+          "x-ms-blob-type": "BlockBlob",
+          "x-ms-server-encrypted": "true",
+          "x-ms-access-tier": "Hot",
+          "x-ms-access-tier-inferred": "true",
+          "x-azure-ref": "20261210T121824Z-17dc6496bb7hzhpbhC1JNB8ass00000004kg00000000n327",
+          "Cache-Control": "public, max-age=1800",
+          "x-fd-int-roxy-purgeid": "0",
+          "X-Cache": "TCP_HIT",
+          "Accept-Ranges": "bytes"
+        },
+        "sha256": "f93926a408037005945ca85601029be9f538f35e12fcaf1d338389e06908f6f6",
+        "path": "local-cache/artibonite-ground-assets-wb-20261210/wb_rp100.tif",
+        "requested_bounds_epsg32618": [
+          695313.5027958327,
+          2087166.0642906781,
+          794264.1146010368,
+          2192824.654794432
+        ]
+      },
+      "native_raster_shape": [
+        10567,
+        9896
+      ],
+      "read_window_zero_cells": 0,
+      "read_window_nonmissing_cells": 17789935,
+      "read_window_minimum_nonmissing_depth_m": 0.2000001072883606,
+      "independent_mixed_polygon_checks": 64586,
+      "max_relative_polygon_partition_residual": 1.1562351811613002e-10,
+      "max_independent_area_difference_m2": 1.2575924301927444e-08,
+      "private_record_results_sha256": "e4c5ea51dfc5aae3516298ee34fd30a2a4a860148b135053ef73c1f5d2e301e8"
+    }
+  },
+  "confirmed_dry_records": null,
+  "exposure_percentage_over_assessed_wet_and_dry_domain": null,
+  "scope": "Full Artibonite department, mapped source records; exact polygon clip, no rural/suitability mask",
+  "counting": "Points use containing cell. Polygons require positive-area overlap; count once in deepest resolved band, retaining partial-outside-footprint flag. Edge-only contact excluded. Separate inventories are not added together.",
+  "blank_cell_interpretation": {
+    "version": "2026-12-10-correction",
+    "verified": "NoData -32767; no published positive depth",
+    "physical_meaning": "unresolved: dry/shallow suppression versus outside model not distinguished",
+    "label": "Outside mapped flood footprint \u2014 coverage interpretation unresolved",
+    "note_path": "local-audit/wb-haiti-blank-cells-20261210/README.md"
+  }
+}

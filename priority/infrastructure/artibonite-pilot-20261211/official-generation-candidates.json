@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Gona\u00efves",
+    "latitude_as_published": 19.45,
+    "longitude_as_published": -72.7,
+    "pdf_page": 322,
+    "kind": "thermal_existing",
+    "installed_mw_as_reported": 13.6,
+    "available_mw_as_reported": 2.7,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "way/106695820",
+        "name": null,
+        "category": "plant",
+        "distance_to_geometry_m": 7934.360394084656
+      },
+      {
+        "osm_id": "node/1126706590",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 10519.217326847984
+      },
+      {
+        "osm_id": "way/49003235",
+        "name": "Centrale de Drouet",
+        "category": "plant",
+        "distance_to_geometry_m": 35352.34019372604
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  },
+  {
+    "name": "Saint-Marc 1",
+    "latitude_as_published": 19.12,
+    "longitude_as_published": -72.7,
+    "pdf_page": 322,
+    "kind": "thermal_existing",
+    "installed_mw_as_reported": 7.78,
+    "available_mw_as_reported": 3.35,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "node/14400179004",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 676.0661783545943
+      },
+      {
+        "osm_id": "node/1686008272",
+        "name": "Bureau EDH Saint - Marc",
+        "category": "generator",
+        "distance_to_geometry_m": 1229.8207500364888
+      },
+      {
+        "osm_id": "node/1695449375",
+        "name": "Centrale ELECTRICIDeCS",
+        "category": "generator",
+        "distance_to_geometry_m": 5519.041297234161
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  },
+  {
+    "name": "Saint-Marc 2",
+    "latitude_as_published": 19.12,
+    "longitude_as_published": -72.7,
+    "pdf_page": 322,
+    "kind": "thermal_existing",
+    "installed_mw_as_reported": 7.2,
+    "available_mw_as_reported": 0,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "node/14400179004",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 676.0661783545943
+      },
+      {
+        "osm_id": "node/1686008272",
+        "name": "Bureau EDH Saint - Marc",
+        "category": "generator",
+        "distance_to_geometry_m": 1229.8207500364888
+      },
+      {
+        "osm_id": "node/1695449375",
+        "name": "Centrale ELECTRICIDeCS",
+        "category": "generator",
+        "distance_to_geometry_m": 5519.041297234161
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  },
+  {
+    "name": "Marchand",
+    "latitude_as_published": 19.28,
+    "longitude_as_published": -72.51,
+    "pdf_page": 322,
+    "kind": "thermal_existing",
+    "installed_mw_as_reported": 1,
+    "available_mw_as_reported": 0.8,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "way/49003235",
+        "name": "Centrale de Drouet",
+        "category": "plant",
+        "distance_to_geometry_m": 17191.722539933624
+      },
+      {
+        "osm_id": "node/2285222991",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 17202.050768261746
+      },
+      {
+        "osm_id": "node/2542389996",
+        "name": "Plantule",
+        "category": "generator",
+        "distance_to_geometry_m": 22393.842987961645
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  },
+  {
+    "name": "Deluge-Lanzac_(existing)",
+    "latitude_as_published": 18.98,
+    "longitude_as_published": -72.706,
+    "pdf_page": 329,
+    "kind": "hydro_existing",
+    "installed_mw_as_reported": null,
+    "available_mw_as_reported": null,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "way/155851978",
+        "name": "Central Hydro-Electrique de Degence",
+        "category": "generator",
+        "distance_to_geometry_m": 63.271643624840706
+      },
+      {
+        "osm_id": "node/2152332443",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 3109.3351677483693
+      },
+      {
+        "osm_id": "node/1695449375",
+        "name": "Centrale ELECTRICIDeCS",
+        "category": "generator",
+        "distance_to_geometry_m": 13194.929772881296
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  },
+  {
+    "name": "Drouet_(existing)",
+    "latitude_as_published": 19.147,
+    "longitude_as_published": -72.594,
+    "pdf_page": 330,
+    "kind": "hydro_existing",
+    "installed_mw_as_reported": null,
+    "available_mw_as_reported": null,
+    "nearest_generation_candidates": [
+      {
+        "osm_id": "way/49003235",
+        "name": "Centrale de Drouet",
+        "category": "plant",
+        "distance_to_geometry_m": 20.855416406181188
+      },
+      {
+        "osm_id": "node/2285222991",
+        "name": null,
+        "category": "generator",
+        "distance_to_geometry_m": 29.034928987301935
+      },
+      {
+        "osm_id": "node/1695449375",
+        "name": "Centrale ELECTRICIDeCS",
+        "category": "generator",
+        "distance_to_geometry_m": 9228.418618834621
+      }
+    ],
+    "match_status": "candidate_only_no_automatic_match",
+    "flood_assessment": "held_coordinate_precision_and_identity",
+    "date_note": "In sector plan dated August 2026 and announced by ANARSE in October 2026; thermal table uses 2025 modelling context, not a verified December 2026 operational census. Hydro rows mix existing and future projects; only explicitly existing rows selected."
+  }
+]

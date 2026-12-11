@@ -1,0 +1,62 @@
+{
+  "power-wb.json": {
+    "original_audit": "artibonite-power-wb-20261210/results.json",
+    "original_sha256": "e1db34f95b524615dfe2f227ecc53b3912d35d44bd317300ef3c67fddb65e689",
+    "archived_sha256": "f51930ab4739ff7ea1dea908f1281414b4987878c081a80ae639a2565200d2fe",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "ground-assets-wb.json": {
+    "original_audit": "artibonite-ground-assets-wb-20261210/results.json",
+    "original_sha256": "aa7417d6a114f7dc8e5f08c4597b3006b00c01fdc2ed73b3c0893d67d9c44fac",
+    "archived_sha256": "82337d8e2e33df615e152b02d9abc5fc94454b928ec9339cc53ae21965d3878b",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "rp100-comparison.json": {
+    "original_audit": "artibonite-rp100-model-comparison-20261210/results.json",
+    "original_sha256": "376eb3a329ac6e43bd10506f68c4449d88cfd93e15a0fb52043cb6e80a7a72fe",
+    "archived_sha256": "ada0fa9300484be59c98807add0b9cd261d57dffec97d317aa0f8ba11e818162",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "google-history.json": {
+    "original_audit": "artibonite-google-history-20261210/results.json",
+    "original_sha256": "39beb5789ecfd3485caa08670ed9963ae1d223aa8910e6552e1c89fcf4a9e13e",
+    "archived_sha256": "39beb5789ecfd3485caa08670ed9963ae1d223aa8910e6552e1c89fcf4a9e13e",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "electrical-wb25.json": {
+    "original_audit": "artibonite-electrical-wb25-20261211/results.json",
+    "original_sha256": "b43dd8a6bbcaca186416378900a92f7e260cebfcf51033812d6387141dee32f6",
+    "archived_sha256": "b43dd8a6bbcaca186416378900a92f7e260cebfcf51033812d6387141dee32f6",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "electrical-verification.json": {
+    "original_audit": "artibonite-electrical-wb25-20261211/verification.json",
+    "original_sha256": "276d9a79499c811e88855fee5eb38de1f47f9d165f14216157319faf04420c62",
+    "archived_sha256": "276d9a79499c811e88855fee5eb38de1f47f9d165f14216157319faf04420c62",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "electrical-inventory.json": {
+    "original_audit": "haiti-electrical-sites-20261211/results.json",
+    "original_sha256": "4a0a5c5455fa552c3225d9a6977a48dfe16cd9021d24bb4430282adc06fb22fc",
+    "archived_sha256": "4a0a5c5455fa552c3225d9a6977a48dfe16cd9021d24bb4430282adc06fb22fc",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "electrical-review.json": {
+    "original_audit": "artibonite-electrical-review-20261211/asset-review.json",
+    "original_sha256": "f436b721470595f2e6451f8bf540de82329dae7deb277d511d596a2d84e22f65",
+    "archived_sha256": "f436b721470595f2e6451f8bf540de82329dae7deb277d511d596a2d84e22f65",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "official-generation-candidates.json": {
+    "original_audit": "artibonite-electrical-review-20261211/official-generation-candidates.json",
+    "original_sha256": "b9ac966ad2bd75f2ab19efbd25ad7b2ec7b55453098d1ec14804afc207177ae0",
+    "archived_sha256": "b9ac966ad2bd75f2ab19efbd25ad7b2ec7b55453098d1ec14804afc207177ae0",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  },
+  "official-source-acquisition.json": {
+    "original_audit": "artibonite-electrical-review-20261211/sources/acquisition.json",
+    "original_sha256": "85d293afd9173f60958e6548de6833c1f06e61ad9837a93c3b4a02ce91ec057d",
+    "archived_sha256": "85d293afd9173f60958e6548de6833c1f06e61ad9837a93c3b4a02ce91ec057d",
+    "transformation": "Workstation paths replaced by local-cache/ and local-audit/; analytical values unchanged."
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "scope": "Full Artibonite, Google historical wet-frequency polygons 1999\u20132020; not RP100 or live forecasts",
+  "coverage": "Entire department within one delivered tile; no missing delivery tiles. Per-observation validity mask and removed-water mask not supplied.",
+  "source": {
+    "objects_listed": 1626,
+    "selected": [
+      {
+        "kind": "storage#object",
+        "id": "flood-forecasting/inundation_history/data/inundation_history_18.518_-73.465_21.774_-70.431.geojson/1738155346622104",
+        "selfLink": "https://www.googleapis.com/storage/v1/b/flood-forecasting/o/inundation_history%2Fdata%2Finundation_history_18.518_-73.465_21.774_-70.431.geojson",
+        "mediaLink": "https://storage.googleapis.com/download/storage/v1/b/flood-forecasting/o/inundation_history%2Fdata%2Finundation_history_18.518_-73.465_21.774_-70.431.geojson?generation=1738155346622104&alt=media",
+        "name": "inundation_history/data/inundation_history_18.518_-73.465_21.774_-70.431.geojson",
+        "bucket": "flood-forecasting",
+        "generation": "1738155346622104",
+        "metageneration": "1",
+        "contentType": "application/geo+json",
+        "storageClass": "STANDARD",
+        "size": "659454",
+        "md5Hash": "ienMfFr4gDOMhyOkjzWG4w==",
+        "crc32c": "/Gqbmw==",
+        "etag": "CJjt/5/9mosDEAE=",
+        "timeCreated": "2025-01-29T12:55:46.667Z",
+        "updated": "2025-01-29T12:55:46.667Z",
+        "timeStorageClassUpdated": "2025-01-29T12:55:46.667Z",
+        "timeFinalized": "2025-01-29T12:55:46.667Z",
+        "sha256": "1aaf77c99bc98ca22b48fc4cb1b57fab56645de568e52ae115ed6e17d0857579"
+      }
+    ]
+  },
+  "source_readme_sha256": "0f10ad719f94941dc225eb8b04ebeaac07f9eac82a9e70d20c2922770be3e0a5",
+  "inventory_sha256": "c345b8d646c0e812c2b438a3ca2baf89254989ded7168580e8bb007c9497e145",
+  "rp100_comparison_sha256": "376eb3a329ac6e43bd10506f68c4449d88cfd93e15a0fb52043cb6e80a7a72fe",
+  "private_asset_results_sha256": "4fc80ca61dee6a429120207e40becaa910004d79910acee9c9d7cec3139fd51b",
+  "threshold_semantics": {
+    "Low_risk": "wet >=0.5% of time",
+    "Medium_risk": "wet >=1% of time",
+    "High_risk": "wet >=5% of time"
+  },
+  "nesting_outside_low_m2": {
+    "Medium_risk": 7459577.811765637,
+    "High_risk": 2295135.610055868
+  },
+  "assets": {
+    "building": {
+      "records": 640168,
+      "threshold_polygon_overlap": {
+        "Low_risk": 162497,
+        "Medium_risk": 72896,
+        "High_risk": 4112
+      },
+      "any_history_polygon_overlap": 164471,
+      "no_published_history_polygon_overlap": 475697,
+      "rp100_groups": {
+        "both": {
+          "records": 17267,
+          "google_any_published_history_overlap": 14311,
+          "no_google_polygon_overlap": 2956
+        },
+        "world_bank_only": {
+          "records": 195837,
+          "google_any_published_history_overlap": 68352,
+          "no_google_polygon_overlap": 127485
+        },
+        "jrc_only": {
+          "records": 10507,
+          "google_any_published_history_overlap": 9685,
+          "no_google_polygon_overlap": 822
+        },
+        "neither": {
+          "records": 416557,
+          "google_any_published_history_overlap": 72123,
+          "no_google_polygon_overlap": 344434
+        }
+      },
+      "identity_flagged_history_overlap": 58480
+    },
+    "school": {
+      "records": 634,
+      "threshold_polygon_overlap": {
+        "Low_risk": 297,
+        "Medium_risk": 106,
+        "High_risk": 3
+      },
+      "any_history_polygon_overlap": 297,
+      "no_published_history_polygon_overlap": 337,
+      "rp100_groups": {
+        "both": {
+          "records": 9,
+          "google_any_published_history_overlap": 9,
+          "no_google_polygon_overlap": 0
+        },
+        "world_bank_only": {
+          "records": 309,
+          "google_any_published_history_overlap": 155,
+          "no_google_polygon_overlap": 154
+        },
+        "jrc_only": {
+          "records": 11,
+          "google_any_published_history_overlap": 11,
+          "no_google_polygon_overlap": 0
+        },
+        "neither": {
+          "records": 305,
+          "google_any_published_history_overlap": 122,
+          "no_google_polygon_overlap": 183
+        }
+      },
+      "identity_flagged_history_overlap": 36
+    },
+    "hospital": {
+      "records": 203,
+      "threshold_polygon_overlap": {
+        "Low_risk": 74,
+        "Medium_risk": 38,
+        "High_risk": 4
+      },
+      "any_history_polygon_overlap": 74,
+      "no_published_history_polygon_overlap": 129,
+      "rp100_groups": {
+        "both": {
+          "records": 3,
+          "google_any_published_history_overlap": 2,
+          "no_google_polygon_overlap": 1
+        },
+        "world_bank_only": {
+          "records": 60,
+          "google_any_published_history_overlap": 34,
+          "no_google_polygon_overlap": 26
+        },
+        "jrc_only": {
+          "records": 6,
+          "google_any_published_history_overlap": 6,
+          "no_google_polygon_overlap": 0
+        },
+        "neither": {
+          "records": 134,
+          "google_any_published_history_overlap": 32,
+          "no_google_polygon_overlap": 102
+        }
+      },
+      "identity_flagged_history_overlap": 7
+    },
+    "clinic": {
+      "records": 12,
+      "threshold_polygon_overlap": {
+        "Low_risk": 5,
+        "Medium_risk": 0,
+        "High_risk": 0
+      },
+      "any_history_polygon_overlap": 5,
+      "no_published_history_polygon_overlap": 7,
+      "rp100_groups": {
+        "both": {
+          "records": 0,
+          "google_any_published_history_overlap": 0,
+          "no_google_polygon_overlap": 0
+        },
+        "world_bank_only": {
+          "records": 5,
+          "google_any_published_history_overlap": 2,
+          "no_google_polygon_overlap": 3
+        },
+        "jrc_only": {
+          "records": 0,
+          "google_any_published_history_overlap": 0,
+          "no_google_polygon_overlap": 0
+        },
+        "neither": {
+          "records": 7,
+          "google_any_published_history_overlap": 3,
+          "no_google_polygon_overlap": 4
+        }
+      },
+      "identity_flagged_history_overlap": 1
+    },
+    "doctors": {
+      "records": 18,
+      "threshold_polygon_overlap": {
+        "Low_risk": 14,
+        "Medium_risk": 7,
+        "High_risk": 0
+      },
+      "any_history_polygon_overlap": 14,
+      "no_published_history_polygon_overlap": 4,
+      "rp100_groups": {
+        "both": {
+          "records": 0,
+          "google_any_published_history_overlap": 0,
+          "no_google_polygon_overlap": 0
+        },
+        "world_bank_only": {
+          "records": 13,
+          "google_any_published_history_overlap": 10,
+          "no_google_polygon_overlap": 3
+        },
+        "jrc_only": {
+          "records": 0,
+          "google_any_published_history_overlap": 0,
+          "no_google_polygon_overlap": 0
+        },
+        "neither": {
+          "records": 5,
+          "google_any_published_history_overlap": 4,
+          "no_google_polygon_overlap": 1
+        }
+      },
+      "identity_flagged_history_overlap": 0
+    },
+    "building_confidence_ge_0_75": {
+      "records": 379063,
+      "threshold_polygon_overlap": {
+        "Low_risk": 97654,
+        "Medium_risk": 43811,
+        "High_risk": 2120
+      },
+      "any_history_polygon_overlap": 98894,
+      "no_published_history_polygon_overlap": 280169,
+      "rp100_groups": {
+        "both": {
+          "records": 10315,
+          "google_any_published_history_overlap": 8515,
+          "no_google_polygon_overlap": 1800
+        },
+        "world_bank_only": {
+          "records": 121078,
+          "google_any_published_history_overlap": 42748,
+          "no_google_polygon_overlap": 78330
+        },
+        "jrc_only": {
+          "records": 5926,
+          "google_any_published_history_overlap": 5433,
+          "no_google_polygon_overlap": 493
+        },
+        "neither": {
+          "records": 241744,
+          "google_any_published_history_overlap": 42198,
+          "no_google_polygon_overlap": 199546
+        }
+      },
+      "identity_flagged_history_overlap": 34633
+    }
+  },
+  "power": {
+    "mapped_km": 6.556253033672884,
+    "mapped_ways": 20,
+    "threshold_overlap_km": {
+      "Low_risk": 4.374222241465354,
+      "Medium_risk": 1.2754695572452752,
+      "High_risk": 0.0
+    },
+    "any_history_overlap_km": 4.374222241465354,
+    "no_history_polygon_overlap_km": 2.1820307922075304
+  },
+  "outside_interpretation": "Below published wet-frequency threshold or excluded constant water; no claim of dry/safe. Source gives no per-observation validity mask.",
+  "method": "Positive-area footprint overlap and point containment; projected polygon edges densified <=0.0001 degrees; geodesic route lengths. Thresholds reported separately, never summed. Existing identity flags retained."
+}

@@ -178,3 +178,7 @@ for flag in ('runtime_ready', 'automatic_merge', 'inventory_completeness_establi
 assert verification['full_inventory_replay_exact'] and verification['national_overlap_queue_replay_exact'] and verification['cross_route_replay_exact']
 assert receipt['zip_crc_and_member_hashes_verified'] is True
 print(f'PASS: {len(manifest)} national-building hashes, full source/department/threshold totals, source-route comparison and exact replay receipts; no automatic source swap or merge.')
+
+# Additive closed-pilot output contract; never activates runtime or priority scoring.
+import runpy
+runpy.run_path(str(ROOT / 'verify_pilot.py'), run_name='__main__')

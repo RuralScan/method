@@ -1,0 +1,6 @@
+selection_id,context,role,source,return_period_years,status,runtime_binding_status,note
+flood_global,global,primary_hazard,JRC/CEMS,20,selected_for_pilot,not_activated,Use raw depth and preserve auxiliary exclusions
+flood_haiti,HTI,primary_hazard,World Bank Haiti revised June 2021,25,selected_for_pilot,not_activated,Country override; not equivalent to RP20; blank semantics unresolved
+flood_history,where_delivered,supporting_evidence,Google inundation history 1999-2020,,supporting_only,not_activated,No extra score; not live Flood Hub
+electric_sites_haiti,HTI,mapped_inventory,OSM Geofabrik snapshot 2026-12-10,,provisional_fallback,not_activated,Separate sites/components/held identities; real completeness unknown
+edh_haiti,HTI,authoritative_replacement,,,deferred_pilot_gap,requires_acquisition,Dated EDH maps and official generation candidates found; full surveyed GIS not acquired

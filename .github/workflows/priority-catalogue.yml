@@ -2,10 +2,10 @@ name: Priority classification catalogue
 on:
   pull_request:
     branches: [main]
-    paths: ['decisions/**', 'priority/**', 'data-model/configuration/**', 'data-model/priority-contract.json', '.github/workflows/priority-catalogue.yml']
+    paths: ['decisions/**', 'priority/**', 'data-model/configuration/**', 'data-model/priority-contract.json', 'data-model/infrastructure-exposure*', '.github/workflows/priority-catalogue.yml']
   push:
     branches: [main]
-    paths: ['decisions/**', 'priority/**', 'data-model/configuration/**', 'data-model/priority-contract.json', '.github/workflows/priority-catalogue.yml']
+    paths: ['decisions/**', 'priority/**', 'data-model/configuration/**', 'data-model/priority-contract.json', 'data-model/infrastructure-exposure*', '.github/workflows/priority-catalogue.yml']
 permissions:
   contents: read
 jobs:
