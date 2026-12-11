@@ -1,0 +1,12 @@
+{
+  "screens": [
+    {
+      "file": "m0-setup.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m0-setup.html#inputs",
+      "captured_date": "2026-12-11",
+      "displayed_methodology_version": "0.34.0",
+      "sha256": "40d004a33b4a9725c447b08ad538a50210a01ca8ac26ffb5623fc6a80cf87a84",
+      "description": "Browser screenshot of the published M0 input table and section navigation; visual navigation cue, not analytical data."
+    }
+  ]
+}
