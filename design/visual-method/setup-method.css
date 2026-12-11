@@ -1,0 +1,10 @@
+/* A visual route from Setup choices to their written method. */
+.setup-method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; margin: 0 0 32px; padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--r); }
+.setup-method h2 { font-family: var(--f-display); font-size: var(--t28); margin: 0 0 12px; }
+.setup-method figure { margin: 0; min-width: 0; }
+.setup-method img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r); }
+.setup-method figcaption { margin-top: 8px; color: var(--ink-2); font-size: var(--t13); }
+.setup-method figcaption span { display: block; margin-top: 3px; }
+.setup-method-primary { font-weight: 600; }
+.setup-method a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) { .setup-method { grid-template-columns: 1fr; gap: 16px; padding: 18px; } }
