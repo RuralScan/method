@@ -135,3 +135,7 @@ body[data-methodology-workspace] .tab-nav::before { content:'Evidence tools'; fl
 .hazard-result { column-gap: 1.5rem; }
 
 #hazard-panel .dr-filters label { min-width: 0; max-width: 100%; }
+
+/* Crop only blank vertical logo margins; keep original assets intact. */
+.site-footer .partner-mark { height: 72px; }
+.site-footer .partner-mark img { width: 190px; height: auto; max-height: none; flex: none; }

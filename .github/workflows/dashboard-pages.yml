@@ -38,7 +38,7 @@ jobs:
         id: reference_source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: e6fd2e1ff6a28800907b6903709ad57bd5486dfb
+          ref: d00b94aa5b15e8d459736c332a73fbcf6ec82747
           path: reference-src
           fetch-depth: 0
           persist-credentials: false
@@ -53,13 +53,13 @@ jobs:
           root = Path('site/wireframe')
           page = root / 'flood-exposure.html'
           text = page.read_text()
-          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/e6fd2e1ff6a28800907b6903709ad57bd5486dfb/design/README.md"')
+          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/d00b94aa5b15e8d459736c332a73fbcf6ec82747/design/README.md"')
           text = text.replace('Standalone visual integration preview: no runtime binding, source geometry, inventory, deployment or scientific scoring release.', 'Published visual integration preview: no runtime binding, source geometry, inventory or scientific scoring release.')
           page.write_text(text)
           assert 'id="opportunity"' in text and 'id="hotspots"' in text
           assert 'World Bank RP25' in text and 'JRC RP20' in text
           assert 'src="flood-exposure.js"' in text
-          manifest = {'source_revision': 'e6fd2e1ff6a28800907b6903709ad57bd5486dfb',
+          manifest = {'source_revision': 'd00b94aa5b15e8d459736c332a73fbcf6ec82747',
                       'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (page, root / 'flood-exposure.js')}}
           (root / 'publication.json').write_text(json.dumps(manifest, indent=2) + '\n')
@@ -148,7 +148,8 @@ jobs:
           const view = require("./site/reference/override-review.js");
           const model = view.validate(JSON.parse(fs.readFileSync("site/reference/data/t4-overrides.json", "utf8")));
           if (model.records.length !== 4) throw Error("Expected four pending specialist rules");
-          console.log("Four pending rules, no runtime activation");
+          if (view.selectWorksheets(model, "forest_restoration").length !== 3) throw Error("Expected three non-executable forest reviews");
+          console.log("Four pending candidates and three non-executable forest reviews; no runtime activation");
           JS
           test -s site/reference/ch-evidence-registry.html
           test -s site/reference/ch-combining-t4-evidence.html
