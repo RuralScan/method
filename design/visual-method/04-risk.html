@@ -19,7 +19,7 @@
 <main class="wrap">
   <section class="chapter">
     <span class="eyebrow sc">Stage 04 · Project risk</span>
-    <h1 class="question">What could harm the planting, and who could the project affect?</h1>
+    <h1 class="question">What could harm the practice, and who could the project affect?</h1>
     <p class="lede">Screen the opportunity space for hazards to the investment during the years the trees take to establish. For potential effects on people and nature, open <a href="?tab=3#tp-3">4.3 What should we flag for follow-up?</a></p>
   </section>
 
@@ -74,9 +74,9 @@
       <div>
         <h3>How to read Figure 4.1</h3>
         <ol class="notes">
-          <li><b>Risk to the investment, not to people.</b> This screen asks what could damage the planting. Risk to rural livelihoods is a need layer (Stage 03, Section 3.3, and Stage 05). The two are kept apart and never added together.</li>
-          <li><b>Young trees are the exposed asset.</b> Exposure is judged over the establishment period — five years here — when a fire or a flood can undo the planting.</li>
-          <li><b>A flag is exposure, not a loss rate.</b> It says the hazard is common here, not how much would be lost. There is no overall risk score.</li>
+          <li><b>Risk to the investment, not to people.</b> This screen asks what could damage establishment or regrowth. Risk to rural livelihoods is a need layer (Stage 03, Section 3.3, and Stage 05). The two are kept apart and never added together.</li>
+          <li><b>Establishing vegetation is the exposed asset.</b> Exposure is judged over the establishment period — five years here — when a fire or a flood can damage establishment or regrowth.</li>
+          <li><b>A flag is exposure, not a loss rate.</b> It marks a hazard-exposure class, not event frequency or expected damage. There is no overall risk score.</li>
           <li><b>Two separate questions.</b> What a practice can reduce for farmers and what can damage the practice itself are answered independently. A practice can ease flooding downstream and still be washed out as seedlings.</li>
         </ol>
       </div>
@@ -97,13 +97,13 @@
           <tr><td>Assisted natural regeneration</td><td>Practitioner guidance on fire and grazing control in fallows</td></tr></tbody></table></div>
       </details>
       <details class="acc">
-        <summary><span class="a-t"><span class="sec-n">4.1.2</span>What the hazard classes mean</span><span class="a-s">Three classes per hazard, set on the whole country.</span></summary>
+        <summary><span class="a-t"><span class="sec-n">4.1.2</span>What the hazard classes mean</span><span class="a-s">Flood follows C.5 native depth classes; fire remains an illustrative proxy.</span></summary>
         <div class="a-body"><table>
           <caption class="tabcap"><b>Table 4.2</b> · Hazard classes in Figure 4.1</caption>
           <thead><tr><th>Hazard</th><th>High</th><th>Moderate</th><th>Low</th></tr></thead>
           <tbody><tr><td>Fire</td><td>Top quarter of burned-area frequency</td><td>Next quarter</td><td>Lower half</td></tr>
-          <tr><td>Flood</td><td>Top quarter of 1-in-100-year flood depth</td><td>Next quarter</td><td>Lower half</td></tr></tbody></table>
-          <p class="sub" style="margin-top:8px">Class limits here are example quantiles of the synthetic surface.</p></div>
+          <tr><td>Flood · JRC RP20</td><td>≥3 m</td><td>≥1 to &lt;3 m (C.5 Medium)</td><td>≥0.09 to &lt;1 m</td></tr></tbody></table>
+          <p class="sub" style="margin-top:8px">Fire classes are example quantiles, not approved C.5 rules. Flood also has Very little for independently assessed dry ground; blank or shallow positive depths below 0.09 m remain unclassified. All values are invented.</p></div>
       </details>
       <details class="acc">
         <summary><span class="a-t"><span class="sec-n">4.1.3</span>Why there is no overall risk rating</span><span class="a-s">Fire and flood do different damage and call for different responses.</span></summary>
@@ -149,10 +149,10 @@
   </section>
 
   <section class="tabpanel" role="tabpanel" id="tp-4" hidden>
-    <div class="tp-head"><div><h2><span class="sec-n">4.4</span>Trade-off</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m2b-project-risk.html#applying-the-screen-to-the-opportunity-space" target="_blank" rel="noopener">Screening candidate areas ↗</a></p><p>What happens to places that are needed but risky for the planting — the task team’s call, recorded in the brief.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">4.4</span>Trade-off</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m2b-project-risk.html#applying-the-screen-to-the-opportunity-space" target="_blank" rel="noopener">Screening candidate areas ↗</a></p><p>What happens to places that are needed but risky for the practice — the task team’s call, recorded in the brief.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download CSV · unavailable in mock-up</span></div></div>
     <section class="tq" aria-labelledby="to-h">
-      <h3 id="to-h">A place can need the practice (Stage 05) and still be risky for the planting (this stage). What should happen to flagged places?</h3>
+      <h3 id="to-h">A place can need the practice (Stage 05) and still be risky for the practice (this stage). What should happen to flagged places?</h3>
       <div class="tq-opts" id="seg-flag" role="group" aria-label="What should happen to flagged places?">
         <button type="button" class="tq-opt" data-v="keep" aria-pressed="true">
           <span class="tq-svg"><svg id="tq-keep" aria-hidden="true"></svg></span>
@@ -184,6 +184,9 @@
 <script src="v1b-versions.js?v=20261126-alignment"></script>
 <script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
+<script src="../opportunity-classification-rules.js"></script>
+<script src="../opportunity-classification-panel.js"></script>
+<script src="../native-opportunity-display.js"></script>
 <script src="v1b-fixture.js"></script>
 <script>
 (function () {
@@ -206,12 +209,12 @@
       key: function (c) { return c.fireClass === 'high' ? 'fire' : c.fireClass === 'moderate' ? 'fire2' : 'sel'; },
       lg: function () { return swk('--fire', 'High') + swk('--fire-2', 'Moderate') + '<span class="sw"><i class="k-sel-sw"></i>Low</span>'; } },
     flood: { word: 'flood', hue: '--flood', share: 'shareFlood', high: function (c) { return c.floodClass === 'high'; },
-      t: 'Flood exposure across the opportunity space', s: 'Modelled flood depth at a 1-in-100-year return period, in three classes.',
-      key: function (c) { return c.floodClass === 'high' ? 'flood' : c.floodClass === 'moderate' ? 'flood2' : 'sel'; },
-      lg: function () { return swk('--flood', 'High') + swk('--flood-2', 'Moderate') + '<span class="sw"><i class="k-sel-sw"></i>Low</span>'; } },
+      t: 'Flood exposure across the opportunity space', s: 'Illustrative river-flood depth · JRC/CEMS RP20 · approved C.5 classes in metres. Not observed exposure.',
+      key: function (c) { return (function(i){return i===null?'unknown':'lhq'+[0,1,3,4][i];})(NativeOpportunityDisplay.classify('flood',NativeOpportunityDisplay.observation('flood',c))); },
+      lg: function () { var m=NativeOpportunityDisplay.build('flood',ST); return m.names.map(function(n,i){return '<span class="sw"><i style="background:color-mix(in srgb,var(--flood) '+[18,34,74,100][i]+'%,var(--paper))"></i>'+n+' ('+m.range(i)+')</span>';}).join('')+'<span class="sw">Dotted: unassessed / shallow unclassified</span>'; } },
     both: { word: 'fire or flood', hue: '--both', share: 'shareAny', high: function (c) { return c.fireClass === 'high' || c.floodClass === 'high'; },
-      t: 'Where fire and flood exposure coincide', s: 'High exposure only. Moderate and low are shown together as neither.',
-      key: function (c) { var f = c.fireClass === 'high', w = c.floodClass === 'high'; return f && w ? 'both' : f ? 'fire' : w ? 'flood' : 'sel'; },
+      t: 'Where fire and flood exposure coincide', s: 'High exposure only. Lower classes are grouped; unresolved flood cells retain their missing-data pattern.',
+      key: function (c) { if(c.floodClass==='unknown')return 'unknown'; var f = c.fireClass === 'high', w = c.floodClass === 'high'; return f && w ? 'both' : f ? 'fire' : w ? 'flood' : 'sel'; },
       lg: function () { return swk('--both', 'Both High') + swk('--fire', 'Fire High') + swk('--flood', 'Flood High') + '<span class="sw"><i class="k-sel-sw"></i>Neither</span>'; } }
   };
 
@@ -236,7 +239,7 @@
         return H.key(c);
       }, { outline: R.sel });
       M.setLabels(svg, {});
-      lg = '<div class="lg-h">' + (st.hz === 'both' ? 'High exposure' : 'Exposure') + ', opportunity space only</div><div class="lg-row">' + (st.flag === 'remove' && st.hz !== 'both' ? H.lg().replace(/^<span class="sw">.*?<\/span>/, '') : H.lg()) + '</div>' +
+      lg = '<div class="lg-h">' + (st.hz === 'both' ? 'High exposure' : 'Exposure') + ', opportunity space only</div><div class="lg-row">' + (st.flag === 'remove' && st.hz !== 'both' ? H.lg() : H.lg()) + '</div>' +
         '<div class="lg-row">' + sw('sw-out', 'Outside the opportunity space') + (st.flag === 'remove' ? '<span class="sw" style="--hz:var(' + H.hue + ')"><i class="sw-gone"></i>Set aside from the shortlist</span>' : '') + '</div>';
     } else {
       var b = bins(H.share);
@@ -263,7 +266,7 @@
     if (boundary) boundary.remove();
     lg += '<div class="lg-row">' + sw('sw-selout', 'Selected opportunity space: ' + cw) + '</div>';
     document.getElementById('lg').innerHTML = lg;
-    document.getElementById('cap').innerHTML = '<b>Figure 4.1</b> · ' + cap + ', ' + cw + ', hazard baseline 1995–2014';
+    document.getElementById('cap').innerHTML = '<b>Figure 4.1</b> · ' + cap + ', ' + cw + ', illustrative hazards; flood JRC RP20';
     document.getElementById('sc').textContent = 'Opportunity space only · ' + V1BUI.scopeText(ST) + ' · establishment period 5 years';
     var opp = T.selected * HA, fl = { fire: T.fireHigh, flood: T.floodHigh, both: T.anyHigh }[st.hz] * HA;
     document.getElementById('cons').innerHTML = st.flag === 'keep'

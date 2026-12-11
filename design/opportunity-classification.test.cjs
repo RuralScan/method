@@ -28,5 +28,5 @@ test('country context changes flood reference but never combines carbon componen
 test('C.5 and Section 3.4 use the shared renderer and separate synthetic controls',()=>{
  const c5=fs.readFileSync(__dirname+'/visual-method/00-config.html','utf8'),drawer=fs.readFileSync(__dirname+'/section-3.4-table.js','utf8');
  assert.match(c5,/OpportunityRules.mount/);assert.match(drawer,/OpportunityRules.mount/);
- assert.match(c5,/<details id="class-synthetic">/);assert.doesNotMatch(c5,/<details id="class-synthetic" open/);
+ assert.match(c5,/<div hidden id="class-synthetic" aria-hidden="true">/);assert.match(c5,/native-opportunity-display.js/);
 });

@@ -132,7 +132,7 @@
     <p class="job-note">Approved class meanings, exact native-unit boundaries and source logic from the opportunity-variable classification decisions. Unverified observations remain <b>Not assessed</b>. No generic 0–100 cutoffs are approved.</p>
     <label class="fld"><span>Variable</span><select id="class-variable"></select></label>
     <div id="class-native-rule"></div>
-    <details id="class-synthetic"><summary>Illustrative map controls · synthetic 0–100 fixture only</summary>
+    <div hidden id="class-synthetic" aria-hidden="true">
     <p class="job-note">Classify each concern as <b>None 0 · Low 0.33 · Medium 0.66 · High 1</b>. Higher scores mean more concern, not more benefit or a probability. Thresholds are the default: three cutoffs, each included in the lower raw-value interval. Real rules need native units, context and evidence; the values below are synthetic examples only.</p>
     <div class="cfg-controls"><label class="fld"><span>Direction: what does a higher value mean?</span><select id="class-direction"><option value="higher_worse">More concern</option><option value="higher_better">Less concern</option></select></label><label class="fld"><span>Classification method</span><select id="class-method"><option value="threshold">Thresholds · four concern classes</option><option value="quantile">Relative terciles · no “None” class</option></select></label><label class="fld" id="class-cuts-field"><span>Three upper-inclusive cutoffs (synthetic 0–100 index)</span><input id="class-cuts" value="0, 33.33, 66.67"></label></div>
     <div class="cfg-controls"><button type="button" class="btn" id="class-defaults">Reset illustrative thresholds</button><span class="sub">Reset selected variable only. These are not approved country defaults. Earlier 2/3/5-class settings are kept separately and are not imported as current rules.</span></div>
@@ -141,9 +141,9 @@
     <p class="cfg-note">Synthetic values are rescaled to 0–100, not poverty percentages or hazard probabilities. Terciles use the selected baseline opportunity cells as an explicit reference, with linear interpolation at (n − 1) × q. The reference values, selected practice/classes and realised cutoffs are saved; the project download adds a SHA-256 sample hash. They are reused for future comparisons and other selections. There is no justified no-problem condition for this relative example: its lowest tercile is Low, never None. Missing values remain unknown; tied values stay together. Changes update <a href="03-opportunity.html?tab=2">People and land</a> and <a href="03-opportunity.html?tab=3">Climate hazards</a>, not evidence or scientific recipes. <a href="https://ruralscan.github.io/method/reference/ch-m3-characterisation.html">Read the current classification method</a>.</p>
     <p id="class-direction-note" class="cfg-note"></p>
     <p id="class-error" class="cfg-error" role="status"></p>
-    <div class="tp-grid cfg-preview"><figure><svg id="class-map" role="img" aria-label="Classified opportunity-space variable"></svg><figcaption id="class-map-caption"></figcaption></figure><figure><svg id="class-hist" viewBox="0 0 560 250" role="img" aria-label="Variable distribution with class cut points"></svg><figcaption>Distribution of eligible selected cells · vertical lines mark class boundaries</figcaption></figure></div>
+    </div>
+    <div class="tp-grid cfg-preview"><figure><svg id="class-map" role="img" aria-label="Classified opportunity-space variable"></svg><figcaption id="class-map-caption"></figcaption></figure><figure><svg id="class-hist" viewBox="0 0 560 250" role="img" aria-label="Variable distribution with class cut points"></svg><figcaption>Illustrative cell counts by approved class; missing/unscored cells excluded</figcaption></figure></div>
     <div class="cfg-legend" id="class-legend"></div><p id="class-summary" aria-live="polite"></p>
-    </details>
   </section>
 
   <!-- C.6 -->
@@ -166,14 +166,17 @@
 <script src="v1b-versions.js?v=20261126-alignment"></script>
 <script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
-<script src="v1b-fixture.js"></script>
 <script src="../opportunity-classification-rules.js"></script>
 <script src="../opportunity-classification-panel.js"></script>
+<script src="../native-opportunity-display.js"></script>
+<script src="v1b-fixture.js"></script>
+
 <script src="v1b-classification.js?v=20261126-concern"></script>
+<script src="../native-opportunity-display.js"></script>
 <script>
 (function () {
   'use strict';
-  V1BUI.chrome(1);
+  V1BUI.chrome(1,{multiPractice:false});
   var M = V1BMap, F = FIXTURE;
   var openCfg = V1BUI.tabs(document.querySelector('.subtabs'));
   (function () {   // old anchors and card links open the right tab
@@ -438,40 +441,18 @@
     document.getElementById('class-direction').value = config.direction;
     if(config.cuts && config.cuts.length) document.getElementById('class-cuts').value = config.cuts.join(', '); else defaultCuts();
   }
-  function drawClasses(persist) {
-    OpportunityRules.mount(document.getElementById('class-native-rule'),variableSelect.value);
-    var variable = variableSelect.value, label = variableSelect.options[variableSelect.selectedIndex].text, config = persist === true ? classificationInputs() : Classification.get(variable);
-    document.getElementById('class-cuts-field').hidden = config.method !== 'threshold';
-    document.getElementById('class-reference').hidden = config.method !== 'quantile';
-    document.getElementById('class-direction-note').textContent = 'Fixture direction checked: all nine supplied indicators encode increasing pressure, loss or hazard, so higher means worse by default. Biodiversity and carbon are loss indices, not intactness or stocks. For a replacement indicator such as soil carbon or habitat intactness, check its meaning and choose higher = better. This choice reverses concern labels, map shading and affected-share summaries without moving numeric cut points.';
-    var result = Classification.build(variable, V1BUI.state, config), error = result.error;
-    document.getElementById('class-error').textContent = error || '';
-    if(error) {
-      M.paintCells(classMap,F.cells,function(c){return c.excluded ? 'excluded' : c.unknown ? 'unknown' : null;});
-      document.getElementById('class-hist').innerHTML = '';document.getElementById('class-legend').innerHTML = '';
-      document.getElementById('class-summary').textContent = 'Sections 3.2 and 3.3 retain the last valid saved classification.';
-      document.getElementById('class-map-caption').textContent = 'Classification preview unavailable';return;
-    }
-    if(config.method==='quantile')config.reference=result.reference;
-    if(!Classification.set(variable, config)) {document.getElementById('class-error').textContent = 'Invalid classification; the last valid settings remain saved.';return;}
-    var period = V1BUI.state.climate === 'ssp' ? 'ssp' : 'base', sample = new Set(result.sample);
-    M.paintCells(classMap,F.cells,function(c){if(c.excluded)return 'excluded';if(c.unknown)return 'unknown';return sample.has(c) ? result.mapKey(c,period) : null;});
-    // Color classes by the shared result so maps, histograms and legends agree.
-    var classColors = {};result.sample.forEach(function(c){classColors[result.mapKey(c,period)]=result.colors[result.classify(c,period)];});
-    Object.keys(classColors).forEach(function(key){var path=classMap.querySelector('.k-'+key);if(path)path.style.fill=classColors[key];});
-    var lo = Math.min.apply(null,[0].concat(result.values)), hi = Math.max.apply(null,[100].concat(result.values)), span = hi-lo || 1;
-    var bins = Array.from({length:20},function(){return Array(result.count).fill(0);});
-    result.sample.forEach(function(c){var value=result.value(c,period), bin=Math.max(0,Math.min(19,Math.floor((value-lo)/span*20)));bins[bin][result.classify(c,period)]++;});
-    var peak=Math.max.apply(null,bins.map(function(bin){return bin.reduce(function(sum,count){return sum+count;},0);})), html='';
-    bins.forEach(function(bin,i){var y=180;bin.forEach(function(count,cl){var h=count/(peak||1)*150;y-=h;html+='<rect x="'+(40+i*24)+'" y="'+y+'" width="23" height="'+h+'" fill="'+result.colors[cl]+'"/>';});});
-    html+='<path d="M40 20V180H520" fill="none" stroke="currentColor"/><text x="40" y="16">Cells (maximum bin: '+peak+')</text>';
-    [0,.25,.5,.75,1].forEach(function(fraction){var value=lo+span*fraction;html+='<text x="'+(40+fraction*480)+'" y="202" text-anchor="middle">'+value.toFixed(0)+'</text>';});
-    result.cuts.forEach(function(c,i){var x=40+(c-lo)/span*480;html+='<path d="M'+x+' 25V180" stroke="currentColor" stroke-dasharray="4 3"/><text x="'+x+'" y="'+(224+(i%2)*18)+'" text-anchor="middle">'+c.toFixed(1)+'</text>';});
-    document.getElementById('class-hist').innerHTML=html;
-    document.getElementById('class-map-caption').textContent=label+' · '+result.count+' classes · '+(result.method==='quantile'?'fixed baseline terciles':'explicit thresholds')+' · '+(period==='ssp'?'around 2050':'baseline');
-    var legend=document.getElementById('class-legend');legend.replaceChildren();
-    result.order.forEach(function(i){var name=result.names[i];var item=document.createElement('span');item.style.borderColor=result.colors[i];item.textContent=name+': '+result.range(i)+' · '+result.counts[i]+' cells';legend.appendChild(item);});
-    document.getElementById('class-summary').textContent=result.sample.length+' selected cells. '+(result.method==='quantile'?'Reference: '+result.reference.values.length+' saved baseline values; cutoffs '+result.cuts.map(function(x){return x.toFixed(2);}).join(', ')+'. ':'')+' Darker green = worse conditions; '+(result.direction==='higher_better'?'higher values mean better':'higher values mean worse')+'. Blank = outside selected opportunity space; hatched = excluded; dotted = no data. Baseline cut points also classify future values, including values above 100. Valid settings are saved for Sections 3.2 and 3.3.';
+  function drawClasses() {
+    var key=variableSelect.value, model=Classification.build(key,V1BUI.state);
+    OpportunityRules.mount(document.getElementById('class-native-rule'),key);
+    classMap.style.setProperty('--hz','#205b41');
+    document.getElementById('class-error').textContent='';
+    var selected=F.rollup(V1BUI.state).sel;
+    M.paintCells(classMap,F.cells,function(c){return selected(c)?model.mapKey(c):null;},{outline:selected});
+    document.getElementById('class-map-caption').textContent=OpportunityRules.rule(key).label+' · illustrative native-unit values · Sierra Leone rules (Haiti reference switch does not change these maps)';
+    document.getElementById('class-legend').innerHTML=model.order.map(function(i){return '<span style="border-color:'+model.colors[i]+'">'+model.names[i]+': '+model.range(i)+'</span>';}).join('')+'<span>Dotted: Not assessed / unscored</span>';
+    var max=Math.max.apply(null,[1].concat(model.counts));
+    document.getElementById('class-hist').innerHTML=model.counts.map(function(n,i){return '<text x="5" y="'+(35+i*50)+'">'+model.names[i]+'</text><rect x="110" y="'+(20+i*50)+'" width="'+(350*n/max)+'" height="24" fill="'+model.colors[i]+'"/><text x="480" y="'+(37+i*50)+'">'+n+'</text>';}).join('');
+    document.getElementById('class-summary').textContent=model.assessed.length+' classified illustrative cells; '+model.unknown+' Not assessed / unscored. '+model.note;
   }
   variableSelect.value = 'poverty';
   var requestedVariable = new URLSearchParams(location.search).get('variable');
@@ -516,7 +497,7 @@
     } catch(error){document.getElementById('loadmsg').textContent='Could not hash reference samples. Project not downloaded; retry on HTTPS or localhost.';return;}
 
     download('rural-nbs-scan-project.json', { kind: 'project-settings', saved: new Date().toISOString(), controls: V1BUI.state,
-      classifications: snapshot, datasetProposals: Object.keys(proposals), previewRoles: roles, clusterThreshold: document.getElementById('cluster-threshold').value, clusterSelection: clusterSelection, maskThreshold: document.getElementById('mask-limit').value, variableClasses: ['class-variable','class-method','class-cuts','class-direction'].map(function(id){return {id:id,value:document.getElementById(id).value};}), ruleEdits: VARS.filter(function (v) { return edits[v.id]; }).map(function (v) { return { variable: v.id, fn: v.fn, a: v.a, b: v.b, classes: v.classes }; }) });
+      classificationRuleSnapshot: OpportunityRuleData.method_commit, classificationMode: "approved-native-unit-mockup", legacyClassifications: snapshot, datasetProposals: Object.keys(proposals), previewRoles: roles, clusterThreshold: document.getElementById('cluster-threshold').value, clusterSelection: clusterSelection, maskThreshold: document.getElementById('mask-limit').value, variableClasses: ['class-variable'].map(function(id){return {id:id,value:document.getElementById(id).value};}), ruleEdits: VARS.filter(function (v) { return edits[v.id]; }).map(function (v) { return { variable: v.id, fn: v.fn, a: v.a, b: v.b, classes: v.classes }; }) });
   });
   document.getElementById('save-res').addEventListener('click', function () {
     var R = F.rollup(V1BUI.state);
