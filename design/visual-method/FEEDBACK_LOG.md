@@ -84,3 +84,7 @@ Pete clarified that no actual case study is needed. Removed the Artibonite diagn
 ## 2026-12-11 — Electrical maps and illustrative counts
 
 Added electrical sites and generator/component categories to the same small-multiple maps, table and infographic as other infrastructure. Both use deterministic invented per-cell record counts, the shared opportunity mask and existing depth filters. Legends and count cards say mock-up data. Sites and components remain separate, with no unique-facility sum or capacity inference. Real Artibonite results remain excluded.
+
+## 2026-12-11 — Watercourse order and coastal context
+
+Clarified that watercourses have no assigned stream-order hierarchy; line width does not encode Strahler order or discharge. Kept infrastructure category order unchanged. Replaced the erroneous all-sea background with the same ocean/coast context used in Figure 3.1, restoring Guinea and Liberia land and labels. Neighbouring coastlines remain explicitly approximate.

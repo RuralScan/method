@@ -372,7 +372,7 @@
   window.V1BMap = {
     VB_W: VB_W, VB_H: VB_H, FIT: FIT, CELL_PX: CELL_PX, PX_PER_KM: PX_PER_KM,
     project: project, invert: invert, toKm: toKm, coastDistKm: coastDistKm,
-    grid: buildGrid, districts: DISTRICTS, cities: CITIES, adm0Path: ADM0_PATH,
+    grid: buildGrid, districts: DISTRICTS, cities: CITIES, adm0Path: ADM0_PATH, oceanPath: OCEAN_PATH, neighbourCoastPath: NEIGH_COAST_PATH,
     plate: plate, paintCells: paintCells, paintDistricts: paintDistricts, setLabels: setLabels, overlay: overlay,
     bounds: { lonMin: lonMin, lonMax: lonMax, latMin: latMin, latMax: latMax },
     esc: esc
