@@ -24,6 +24,7 @@
   if (typeof document === 'undefined') return;
   const root = document.getElementById('coverage-browser');
   if (!root) return;
+  root.dataset.caption = root.querySelector('caption')?.textContent || 'Findings matching your filters';
   const form = document.getElementById('coverage-filters');
   const status = document.getElementById('coverage-status');
   const el = (tag, text) => {
@@ -31,10 +32,7 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
-  fetch('data/review-findings.json').then(response => {
-    if (!response.ok) throw new Error('Snapshot unavailable');
-    return response.json();
-  }).then(data => {
+  window.ruralScanEvidence.then(data => {
     const label = key => {
       const node = data.nodes[key];
       if (node.level === 'practice') return node.label.replaceAll('_', ' ');
@@ -51,6 +49,7 @@
       for (const name of Object.keys(defaults)) {
         const control = form.elements[name];
         const value = params.get(name) || defaults[name];
+        if(name==='node' && value && !data.nodes[value]) {const unknown=el('option','Scope unavailable in current evidence base');unknown.value=value;control.append(unknown);}
         control.value = control.tagName === 'SELECT' && ![...control.options].some(o => o.value === value) ? defaults[name] : value;
       }
     };
@@ -74,7 +73,7 @@
       else {
         const wrapper = el('div'); wrapper.className = 'tablewrap';
         const table = el('table');
-        table.append(el('caption', 'Table 1. Findings matching your filters'));
+        table.append(el('caption', root.dataset.caption || 'Findings matching your filters'));
         const head = el('thead'), tr = el('tr');
         for (const title of ['Finding and variable', 'Source', 'Recorded scope', 'Review status']) {
           const th = el('th', title); th.scope = 'col'; tr.append(th);
@@ -105,7 +104,7 @@
     addEventListener('popstate', () => { readURL(); offset = 0; render(); });
     readURL(); render();
   }).catch(() => {
-    status.textContent = 'Could not load the pinned snapshot. Reload or download the finding data below. No review decisions were changed.';
+    status.textContent = 'Current evidence unavailable. Reload or open the current evidence base below. No historical snapshot substituted.';
     form.hidden = true;
     document.querySelector('.coverage-pagination').hidden = true;
   });

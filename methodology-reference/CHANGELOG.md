@@ -6,6 +6,21 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.33.0] - 2026-12-11
+
+- Added the three pinned forest-restoration review worksheets: cold-only transfer, held moisture calibration and ecosystem safeguards. Preserved the adopted planting principle; all new proposals remain pending and non-executable.
+
+- Put suitability calculation in section 2.4 and opportunity-space interpretation, including infrastructure exposure, immediately after it in section 2.5. Add a relevant visual-method screenshot and cross-reference to every Method chapter.
+- Connect module headings and visual-method screens directly, with seven labelled screen grabs and chapter links in Section 2.
+- Show finding review, contextualisation, pending overrides and scientific acceptance explicitly in the evidence-to-application flow.
+- Distinguish stored table references from BANDS definition inputs, and show the AI/override acceptance workflow beside the data model.
+- Number tables and figures by their section or chapter, and compact the footer with text alongside the partner logos.
+- Separate practice definitions from evidence-review counts; current section 6 loads counts, finding scopes and source records from the live evidence base, with explicit loading and failure states.
+- Replace inline source paths with numbered references; add NbS background reading, practice rationale and economics-first summary sections awaiting accepted agent outputs.
+- Add team portraits, profile links, Climate Action affiliation and the Multifunctional Landscapes advisory group.
+- Expose recent methodology change notes in the version menu and correct section 7 sidebar membership.
+- Preserve analytical rules, historical evidence pins, pending relationships and separate runtime activation.
+
 ## [0.32.0] - 2026-12-11
 
 - Select JRC river-flood depth globally and World Bank flood depth for Haiti, with Google historical wetness as unscored supporting evidence.

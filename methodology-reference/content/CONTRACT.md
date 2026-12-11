@@ -24,7 +24,7 @@ sources:
 ```
 
 Markdown allowed: `##`/`###` headings, paragraphs, bullet and numbered lists, pipe tables,
-fenced code, **bold**, *italic*, `code`. Every table needs a descriptive caption: put `Table: <description>` immediately before its pipe table. The build supplies its number. No HTML. No images. No footnotes.
+fenced code, **bold**, *italic*, `code`. Every table needs a descriptive caption: put `Table: <description>` immediately before its pipe table. The build supplies a section/chapter prefix and sequential number (for example, Figure 3.1 or Table 2.3.1). Source document identifiers are preserved. No HTML. No images. No footnotes.
 
 Formulas go in fenced blocks tagged `formula`, written in plain text with Unicode
 (`×`, `Σ`, `≤`, subscripts as `w_i`). Define every symbol directly under the block.
@@ -83,8 +83,7 @@ Formulas go in fenced blocks tagged `formula`, written in plain text with Unicod
    One exception: where a route or feature is planned and not built, a chapter may link to its
    open public plan. The link text describes the plan in words; no issue number is shown.
    A second exception, for one generated page only: `help.html` names the project contacts and
-   team. That section is read at build time from the visual methodology's help page; no chapter and
-   no file in this folder names a person.
+   team. Contact details come from the pinned visual methodology; team profiles and portrait provenance are maintained in `team.json` and `assets/team/sources.json`. Chapters do not name project staff. Published authors may be named in the landing page reading list.
 6. **Voice.** British English. Precise, plain, technical. Short paragraphs. Define each term on
    first use. Prefer "the method does X because Y" to passive description. No marketing, no
    "robust", "cutting-edge", "comprehensive", "seamless". No em dashes.

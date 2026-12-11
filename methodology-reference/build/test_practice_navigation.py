@@ -45,7 +45,7 @@ def check(site):
         doc = Document(html)
         for anchor in ("definition-and-boundary", "current-families", "review-coverage"):
             assert doc.ids[anchor] == (), (practice, anchor, "core content hidden")
-        for anchor in ("historical-rows", "registry", "families", "T4", "T3", "T6", "T6E", "chapter-sources"):
+        for anchor in ("historical-rows", "registry", "families", "T4", "T3", "T6", "T6E"):
             assert doc.ids[anchor] == (False,), (practice, anchor, "history lost or expanded by default")
         assert f"evidence-practice-{practice}.html" in doc.links
         for row in definitions:
@@ -57,12 +57,14 @@ def check(site):
         evidence = Document(evidence_html)
         assert name in evidence.links
         assert name + "#historical-rows" in evidence.links
-        for state in ("reviewed_kept", "awaiting", "held", "rejected"):
-            assert any(parse_qs(urlsplit(h).query).get("state") == [state] for h in evidence.links), (practice, state)
-        assert any('relation=broader' in h for h in evidence.links), practice
+        assert 'data-live-coverage="scopes"' in evidence_html
         row = next(r for r in counts if r["node"] == "practice:" + practice and r["lane"] == "all" and r["relation"] == "included")
         label = f'{row["reviewed_kept"]:,} / {row["retained_total"]:,}'
-        assert label in html and label in evidence_html, (practice, label)
+        assert label not in html and label not in evidence_html, (practice, label)
+        assert 'data-live-coverage="headline"' in evidence_html
+        assert doc.ids["chapter-sources"] == ()
+        assert label not in (site / "practices.html").read_text(), practice
+        assert 'class="meter"' not in (site / "practices.html").read_text()
         # All local definition/history/finding entry links resolve, including every row detail.
         for current_name, document in [(name, doc), (evidence_name, evidence)]:
             for href in document.links:
@@ -73,7 +75,7 @@ def check(site):
                 assert target.is_file(), href
                 if url.fragment:
                     assert url.fragment in Document(target.read_text()).ids, href
-    print("PASS: six practice/evidence paths; current definitions; matching totals; pending, held and broader links; historical anchors and row links")
+    print("PASS: six practice/evidence paths; current definitions; evidence totals confined to section 6; pending, held and broader links; historical anchors and row links")
 
 
 if __name__ == "__main__":

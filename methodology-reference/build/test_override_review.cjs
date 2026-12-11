@@ -46,10 +46,10 @@ test('show-all resets filters even when the URL already names the catalogue',asy
   await new Promise(resolve=>setImmediate(resolve));
   nodes['[data-practice]'].value='one';nodes['[data-family]'].value='second';
   nodes['[data-family]'].listeners.change();
-  assert.match(nodes['[data-count]'].textContent,/^0 pending/);
+  assert.match(nodes['[data-count]'].textContent,/^0 typed candidates/);
   nodes['[data-reset]'].listeners.click({preventDefault(){}});
   assert.equal(nodes['[data-practice]'].value,'');assert.equal(nodes['[data-family]'].value,'');
-  assert.match(nodes['[data-count]'].textContent,/^1 pending/);
+  assert.match(nodes['[data-count]'].textContent,/^1 typed candidates/);
   assert.equal(context.location.hash,'#overrides');
 });
 test('exact equations use supplied anchors and keep the log zero boundary separate',()=>{
@@ -65,4 +65,28 @@ test('register observation supersedes old admission wording without implying fin
   assert.match(html,/no finding Keep can be inferred/);
   assert.doesNotMatch(html,/source_admission_pending/);
   assert.match(view.sourceState({source_id:'missing'},m),/status unavailable/);
+});
+
+test('forest worksheets remain non-executable and moisture has no numerical curve',()=>{
+  const cp=require('node:child_process');
+  const raw=cp.execFileSync(process.env.PYTHON || 'python3',['-c','import json,forest_review; print(json.dumps(forest_review.payload()))'],{cwd:__dirname,encoding:'utf8'});
+  const m=model();m.review_worksheets=JSON.parse(raw);view.validate(m);
+  assert.equal(view.selectWorksheets(m,'forest_restoration').length,3);
+  assert.equal(view.selectWorksheets(m,'','','forest_restoration').length,3);
+  assert.equal(view.selectWorksheets(m,'other').length,0);
+  assert.equal(view.select(m,'forest_restoration').length,0);
+  for(const r of m.review_worksheets.records){
+    const html=view.worksheetCard(r,m);
+    assert.match(html,/Not active · non-executable worksheet/);
+    assert.match(html,/Replacements<\/dt><dd>None/);
+    assert.doesNotMatch(html,/<button|<form/);
+    if(r.review_kind==='cold_component'){
+      assert.match(html,/Cold component only/);assert.equal((html.match(/<svg /g)||[]).length,2);
+      for(const curve of r.curves){for(const [x,y] of [[curve.x20,.2],[curve.x80,.8]]) assert.ok(Math.abs(curve.points.find(p=>p[0]===x)[1]-y)<1e-12);}
+    }else assert.doesNotMatch(html,/<svg /);
+    if(r.review_kind==='independent_ecosystem_gate')assert.match(html,/Planting no-conversion principle already adopted; preserved/);
+  }
+  for(const mutate of [w=>w.records[0].activate=true,w=>w.records[0].status='accepted',w=>w.records[1].relationship.score=1,w=>w.records[1].curves=[{}],w=>w.records[0].replaces=['old']]){
+    const bad=structuredClone(m);mutate(bad.review_worksheets);assert.throws(()=>view.validate(bad));
+  }
 });

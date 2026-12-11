@@ -31,6 +31,7 @@ import pages_text
 import versioning
 import override_review
 from display_captions import audit as audit_captions
+from display_captions import number_site
 
 HERE = Path(__file__).resolve().parent
 # Personal attributions must not reach public pages. Published authors in citations are fine.
@@ -164,7 +165,7 @@ def run_checks():
             params = parse_qs(parsed.query, keep_blank_values=True)
             allowed = {"node": {"", *model.nodes}, "lane": set(review_coverage.LANES),
                        "state": set(review_coverage.STATES), "relation": set(review_coverage.RELATIONS)}
-            if set(params) != set(allowed) or any(len(values) != 1 or values[0] not in allowed[key]
+            if set(params) - {"q"} != set(allowed) or len(params.get("q", [""])) != 1 or any(len(values) != 1 or values[0] not in allowed[key]
                                                   for key, values in params.items() if key in allowed):
                 invalid_coverage_links.append(f"{name}: {href}")
     check("Every coverage count links to a valid scope, lane, status and relationship",
@@ -292,10 +293,11 @@ def run_checks():
         ", ".join(wrong[:5]),
     )
 
-    # The version menu matches the deployed dashboard's: three groups, and this methodology once, selected.
+    # Keep legacy edition choices and add recent methodology change notes.
     grouped = re.compile(r'<optgroup label="([^"]+)">(.*?)</optgroup>')
     option = re.compile(r"<option value=\"([^\"]*)\"( selected)?>([^<]*)</option>")
     drafts = [(url, "", label) for url, label in core.SITE_DRAFTS]
+    history = [("editions.html#v" + v, "", "v" + v + " · " + versioning.short_date(day) + " · change notes") for v, day, _ in versioning.changelog()[0] if v != core.VERSION]
     bad = []
     for name, html in core.PAGES.items():
         menu = html.split('<select id="dashboard-version"', 1)[1].split("</select>", 1)[
@@ -305,20 +307,21 @@ def run_checks():
         total = sum(len(items) for _, items in groups)
         ok = (
             [g for g, _ in groups]
-            == [core.LIVE_GROUP, core.REFERENCE_GROUP, core.DRAFTS_GROUP]
-            and total == len(core.SITE_DRAFTS) + 2 == len(option.findall(menu))
+            == [core.LIVE_GROUP, core.REFERENCE_GROUP, "Methodology change history", core.DRAFTS_GROUP]
+            and total == len(core.SITE_DRAFTS) + len(history) + 2 == len(option.findall(menu))
             and len(groups[0][1]) == 1
             and groups[0][1][0][0].startswith(core.SITE_URL + "dashboard.html#")
             and groups[0][1][0][1] == ""
             and groups[0][1][0][2].startswith(core.LIVE_LABEL)
             and groups[1][1]
             == [(core.REFERENCE_URL, " selected", core.REFERENCE_LABEL)]
-            and groups[2][1] == drafts
+            and groups[2][1] == history
+            and groups[3][1] == drafts
         )
         if not ok:
             bad.append(name)
     check(
-        "Version menu on every page: Live, Under review and Earlier drafts as the deployed dashboard lists them, "
+        "Version menu retains legacy editions and exposes recent methodology change notes, "
         "with this methodology once and selected",
         not bad,
         ", ".join(bad[:5]),
@@ -397,7 +400,7 @@ def run_checks():
     unstamped = sorted(
         name
         for name, html in core.PAGES.items()
-        if stamp not in html or f"Evidence base v{core.EVIDENCE_BASE}" not in html
+        if stamp not in html or f"Historical evidence v{core.EVIDENCE_BASE}" not in html
     )
     check(
         "Every page states the methodology version and the evidence base",
@@ -425,7 +428,7 @@ def run_checks():
     flow_page = core.PAGES["ch-m3-characterisation.html"]
     flow = re.search(r'<ol class="priority-flow">(.*?)</ol>', flow_page, re.S)
     legend = " · ".join(f"{name.title()} {score:g}" for name, score in policy["class_scores"].items())
-    check("Section 2.8 renders six accessible workflow steps and the contract class scores",
+    check("Section 2.5 renders six accessible workflow steps and the contract class scores",
           flow is not None and flow.group(1).count('<li>') == 6 and legend in flow.group(1)
           and 'M2b investment-risk screening stays separate' in flow_page)
     check("Current T2/T5 classification definitions distinguish archived records",
@@ -458,6 +461,7 @@ def main():
     pages_text.build()
 
     overrides = override_review.build()
+    number_site(core.PAGES)
     model = review_coverage.load()
     results = run_checks()
     results.append(("Override review uses validated pending candidates and the pinned reference evaluator",
@@ -520,6 +524,7 @@ def main():
     )
 
     # Include the checks page, which is created after the main validation pass.
+    number_site(core.PAGES)
     for name, html in core.PAGES.items():
         if errors := audit_captions(html):
             raise ValueError(f"{name}: {errors}")

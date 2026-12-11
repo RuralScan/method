@@ -644,7 +644,7 @@ def build():
         + pages_coverage.headline() + pages_coverage.practice_table()
         + "<p>" + link("evidence-findings.html", "Browse all collected findings, including pending and broader evidence") + " · "
         + link("evidence-counts.html#downloads", "Download review coverage and finding IDs") + "</p>"
-        + '<h2 id="historical-edition">Historical recipe-edition data</h2>'
+        + '<details class="practice-detail"><summary>Historical recipe-edition archive and reproducible examples</summary><h2 id="historical-edition">Historical recipe-edition data</h2>'
         "<p>This section is for getting the evidence out and using it. Every rating in the method rests on "
         "findings extracted from sources. The tables below hold those findings, the sources, the rows they "
         "support and the review status of each, for one fixed edition. They are plain CSV files with a "
@@ -652,7 +652,7 @@ def build():
         "where they sit.</p>" + stats
         + f"<p>Of {len(data.EV):,} registered findings, {sum(data.retained(u) for u in data.EV):,} are retained and "
         f"{sum(not data.retained(u) for u in data.EV):,} are dropped but preserved for audit. "
-        "These historical downloads include both states. Current review-coverage counts above use a separate, later snapshot. "
+        "These historical downloads include both states. Current review counts above come from the live evidence base. "
         + link("evidence-counts.html#definitions", "Count definitions") + ".</p>"
         '<div class="grid3">'
         f'<div class="card"><h3>1. Download</h3><p>Ten tables, one edition, each with a checksum. '
@@ -794,12 +794,13 @@ def build():
         "<li><strong>A query service.</strong> There is no database endpoint. The files are small enough to query directly; "
         f"see {link('data-queries.html', 'Query the data')}.</li></ul>"
         '<h2 id="browse">Browse instead</h2><ul>'
-        f"<li>{link('sources.html', 'Sources')}: every registered source, with its findings and the rows that cite them.</li>"
-        f"<li>{link('searches.html', 'Search records')}: every recorded search with its terms and criteria.</li>"
+        f"<li>{link('edition-sources.html', 'Historical sources')}: every registered source, with its findings and the rows that cite them.</li>"
+        f"<li>{link('edition-searches.html', 'Historical search records')}: every recorded search with its terms and criteria.</li>"
         f"<li>{link('practices.html', 'Practices')}: every row, by practice and table.</li>"
         f"<li>{link('evidence-counts.html', 'Counts and definitions')}: what the registers hold, with a definition for every count.</li>"
         f"<li>{link('review.html', 'Review queues and records')}: where human review happens and how its records are kept apart.</li></ul>"
     )
+    body += "</details>"
     dataset = next(d for d in catalog["dataset"] if d["@id"] == PACKAGE_URL)
     body += (
         '<script type="application/ld+json">'
