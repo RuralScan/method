@@ -85,3 +85,9 @@ Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_1
 ### Map legibility update — 11 December
 
 Cell colours now carry infrastructure amounts without sample asset symbols or road/power traces. Every panel identifies the selected opportunity-space outline and grey land outside it. Water remains cartographic context; grey land does not mean no hazard.
+
+## Section 3.4 classification and narrative preview
+
+[Open Section 3.4](section-3.4.html) · [Methods and integration record](section-3.4-integration.md). The nine-problem selector displays approved class meanings, source choices, exact boundary notes and a source sidebar. Planted silvoarable agroforestry narratives are verbatim fields from the pinned historical T6 snapshot, explicitly not accepted under the current synthesis workflow. No effect rating or score is newly calculated. The dashboard table-generation workflow is untouched.
+
+Rebuild the presentation snapshot with `python3 design/build-section-3.4.py /absolute/path/to/evidence/publication/review-queue.json`. The output includes source hashes and the evidence checkout revision. Snapshot content is display-only, not runtime configuration; changes to approved decisions must be made by their owning workflow.
