@@ -1,10 +1,29 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {resolve, depthClass, scoringStatus} = require('./flood-exposure.js');
-test('global default preserves approved RP20', () => {
- const r=resolve('global','auto',20); assert.equal(r.key,'jrc'); assert.equal(r.event,20); assert.equal(r.supported,true);
+const {resolve, contextDefaults, scenarioLabel, depthClass, scoringStatus} = require('./flood-exposure.js');
+test('initial default is global JRC RP20', () => {
+ const state = contextDefaults();
+ const r = resolve(state.context, state.choice, state.event);
+ assert.equal(r.key, 'jrc'); assert.equal(r.event, 20); assert.equal(r.supported, true);
 });
-test('Haiti override preserves unavailable RP20, never substitutes RP25', () => {
+test('context switch global to Haiti to global applies approved event defaults', () => {
+ const scenarios = ['global', 'haiti', 'global'].map(context => {
+   const state = contextDefaults(context);
+   return resolve(state.context, state.choice, state.event);
+ });
+ assert.deepEqual(scenarios.map(r => [r.key, r.event, r.supported]), [['jrc',20,true],['wb',25,true],['jrc',20,true]]);
+});
+test('summary labels keep exact model and return period', () => {
+ for (const context of ['global','haiti']) {
+   const state = contextDefaults(context);
+   const r = resolve(context, state.choice, state.event);
+   const label = scenarioLabel(r);
+   assert.ok(label.includes(r.name));
+   assert.ok(label.includes(`RP${state.event}`));
+   assert.ok(label.includes(`${state.event}-year return period`));
+ }
+});
+test('explicit unsupported Haiti RP20 remains unavailable', () => {
  const r=resolve('haiti','auto',20); assert.equal(r.key,'wb'); assert.equal(r.event,20); assert.equal(r.supported,false);
  assert.equal(resolve('haiti','jrc',20).supported,true);
 });

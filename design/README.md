@@ -32,7 +32,7 @@ For plotted series, place the table ID and unit in the legend or direct labels. 
 
 [Open the standalone preview](flood-exposure.html) for Opportunity space infrastructure exposure and optional Hotspot priority. This is a review artifact, not the deployed seven-stage visual methodology or an executable analytical release.
 
-Controls demonstrate the 10 December 2026 source-role policy: JRC globally, World Bank revised June 2021 for Haiti, and Google historical wetness as unscored supporting evidence. Switching context preserves the requested event: Haiti RP20 explicitly remains unavailable until a supported event or JRC alternative is chosen. Raw-depth inspection uses invented samples only; no department totals are attributed to an opportunity footprint.
+Controls demonstrate the 10 December 2026 source-role policy: JRC globally, World Bank revised June 2021 for Haiti, and Google historical wetness as unscored supporting evidence. Following Pete’s 11 December decision, selecting Haiti defaults to World Bank RP25 and selecting global defaults to JRC RP20. Model and return period appear on both surfaces and the exposure summary. These defaults are not a matched-return-period country comparison. RP100 remains selectable for the matched-model example; explicit unsupported source/event combinations remain unavailable. Raw-depth inspection uses invented samples only; no department totals are attributed to an opportunity footprint.
 
 The optional priority starts off. Requesting it keeps scoring unavailable until comparable hazard/inventory coverage, a denominator, an accepted aggregation rule and duplicate-concern handling are established. Source comparison and Google never add weights. No runtime binding or deployment is included.
 
