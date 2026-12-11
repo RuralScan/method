@@ -4,6 +4,10 @@ on:
     branches: [gh-pages]
   push:
     branches: [gh-pages]
+# The standalone flood preview has its own publication lifecycle. Advancing written
+# methodology must not silently replace it with a new integrated visual-method site.
+env:
+  FLOOD_WIREFRAME_REV: edc8543b15ea3c0a83e83ae9849a429431e575c7
 permissions:
   contents: read
 concurrency:
@@ -42,24 +46,32 @@ jobs:
           path: reference-src
           fetch-depth: 0
           persist-credentials: false
+      - name: Check out the published standalone flood wireframe
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.FLOOD_WIREFRAME_REV }}
+          path: wireframe-src
+          sparse-checkout: design
+          persist-credentials: false
       - name: Publish and verify the flood wireframe
         run: |
-          node --test reference-src/design/flood-exposure.test.cjs
+          node --test wireframe-src/design/flood-exposure.test.cjs
           mkdir -p site/wireframe
-          cp reference-src/design/flood-exposure.html reference-src/design/flood-exposure.js site/wireframe/
+          cp wireframe-src/design/flood-exposure.html wireframe-src/design/flood-exposure.js site/wireframe/
           python3 - <<'PYTHON'
           from pathlib import Path
-          import hashlib, json
+          import hashlib, json, os
+          revision = os.environ["FLOOD_WIREFRAME_REV"]
           root = Path('site/wireframe')
           page = root / 'flood-exposure.html'
           text = page.read_text()
-          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/0497b1ef47d639c7e16fa06c1dcb8cae94d8b29f/design/README.md"')
+          text = text.replace('href="README.md"', f'href="https://github.com/RuralScan/method/blob/{revision}/design/README.md"')
           text = text.replace('Standalone visual integration preview: no runtime binding, source geometry, inventory, deployment or scientific scoring release.', 'Published visual integration preview: no runtime binding, source geometry, inventory or scientific scoring release.')
           page.write_text(text)
           assert 'id="opportunity"' in text and 'id="hotspots"' in text
           assert 'World Bank RP25' in text and 'JRC RP20' in text
           assert 'src="flood-exposure.js"' in text
-          manifest = {'source_revision': '0497b1ef47d639c7e16fa06c1dcb8cae94d8b29f',
+          manifest = {'source_revision': revision,
                       'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (page, root / 'flood-exposure.js')}}
           (root / 'publication.json').write_text(json.dumps(manifest, indent=2) + '\n')
