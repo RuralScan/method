@@ -219,7 +219,7 @@
         if (!R.sel(c)) return null;
         if (st.flag === 'remove' && H.high(c)) return 'gone';
         return H.key(c);
-      });
+      }, { outline: R.sel });
       M.setLabels(svg, {});
       lg = '<div class="lg-h">' + (st.hz === 'both' ? 'High exposure' : 'Exposure') + ', opportunity space only</div><div class="lg-row">' + (st.flag === 'remove' && st.hz !== 'both' ? H.lg().replace(/^<span class="sw">.*?<\/span>/, '') : H.lg()) + '</div>' +
         '<div class="lg-row">' + sw('sw-out', 'Outside the opportunity space') + (st.flag === 'remove' ? '<span class="sw" style="--hz:var(' + H.hue + ')"><i class="sw-gone"></i>Set aside from the shortlist</span>' : '') + '</div>';
@@ -230,7 +230,7 @@
       document.getElementById('t').textContent = 'Share of each district’s opportunity space flagged High for ' + H.word;
       document.getElementById('s').textContent = 'Flagged cells as a share of the district’s ' + cw + ' cells. The three largest shares are named with values.';
       cap = 'Share of each district’s opportunity space flagged High for ' + H.word + ', ' + (ST.view === 'adm3' ? 'districts — Admin 3 is not in this example' : 'districts (Admin 2)');
-      M.paintCells(svg, F.cells, function (c) { return R.sel(c) ? 'sel' : null; });
+      M.paintCells(svg, F.cells, function (c) { return R.sel(c) ? 'sel' : null; }, { outline: R.sel });
       M.paintDistricts(svg, function (n) {
         var d = R.districts[n]; if (d.selected < 20) return 'out';
         return 'b' + (Math.min(4, Math.floor(d[H.share] / b.w)) + 1);
@@ -242,6 +242,11 @@
         '</div><div class="ramp-lbl">' + b.edges.map(function (e, i) { return '<span>' + e + (i === 5 ? ' %' : '') + '</span>'; }).join('') + '</div>' +
         '<div class="lg-row">' + sw('sw-out', 'Too little opportunity space to summarise') + '</div>';
     }
+    // Keep the shared boundary above district fills, including cells set aside by the risk screen.
+    var boundary = svg.querySelector('.m-cells .k-sel-outline');
+    M.overlay(svg, boundary ? boundary.outerHTML : '');
+    if (boundary) boundary.remove();
+    lg += '<div class="lg-row">' + sw('sw-selout', 'Selected opportunity space: ' + cw) + '</div>';
     document.getElementById('lg').innerHTML = lg;
     document.getElementById('cap').innerHTML = '<b>Figure 4.1</b> · ' + cap + ', ' + cw + ', hazard baseline 1995–2014';
     document.getElementById('sc').textContent = 'Opportunity space only · ' + V1BUI.scopeText(ST) + ' · establishment period 5 years';

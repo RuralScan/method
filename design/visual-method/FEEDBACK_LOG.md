@@ -94,3 +94,9 @@ Clarified that watercourses have no assigned stream-order hierarchy; line width 
 Pete requested one active practice in stages 2–5 and 7, with multiple selection retained in Setup and comparison. Implemented independent active practice and shortlist, linked Setup checkboxes, and authored practice-specific map fixtures and narrative prompts. Historical agroforestry narratives are not reused as evidence for other practices.
 
 Shared maps now show schematic watercourses/lakes, coastal sea and neighbouring land. Optional protected-area context is illustrative, separate from legal-exclusion hatching, and does not change selection or scores. All new surface classes and responses are mock-up data, not analytical rules.
+
+## 2026-12-11 — Classification handoff in C.5 and Section 3.4
+
+Follow-up to #173. Both panels now use one read-only snapshot of the nine approved classification meanings, native units, endpoints, directionality, source logic and missing-data states. Sierra Leone uses the pinned FY2027 LIC poverty cuts and JRC RP20. Haiti remains an explicit rule-context example with LMC cuts and World Bank RP25. No verified observations are supplied; results remain Not assessed, and combined pilot carbon remains Unassessed. Synthetic 0–100 map controls are retained in a closed disclosure and never treated as approved native-unit rules.
+
+Also retains Pete's requested Figure 4.1 opportunity-space outline and protected-area wording. Outline uses the shared selection, remains visible above administrative fills and follows selected classes.

@@ -21,6 +21,7 @@ body.classification-open{padding-right:440px}
 @media(max-width:900px){body.classification-open{padding-right:0;padding-bottom:55vh}#classification-panel{top:auto;width:100%;height:55vh;border-top:1px solid var(--line)}}
 </style>
 <link rel="stylesheet" href="../flood-exposure-integrated.css">
+<link rel="stylesheet" href="../opportunity-classification-panel.css">
 </head>
 <body>
 <div id="chrome"></div>
@@ -104,7 +105,7 @@ body.classification-open{padding-right:440px}
             <tbody>
               <tr><td>Towns and cities</td><td>Built-up footprint around Freetown, Bo and Kenema</td><td>Global built-up layer</td></tr>
               <tr><td>Mangrove and wetland</td><td>Tidal and coastal wetland along the south-west shore</td><td>Global mangrove and wetland maps</td></tr>
-              <tr><td>Protected areas</td><td>Legally designated parks and reserves</td><td>World Database on Protected Areas</td></tr>
+              <tr><td>Protected areas for nature</td><td>Illustrative parks and reserves with an assumed exclusion for this practice</td><td>World Database on Protected Areas</td></tr>
             </tbody>
           </table>
         </div>
@@ -229,6 +230,8 @@ body.classification-open{padding-right:440px}
 
 <script src="v1b-classification.js?v=20261126-concern"></script>
 <script src="../section-3.4-data.js"></script>
+<script src="../opportunity-classification-rules.js"></script>
+<script src="../opportunity-classification-panel.js"></script>
 <script src="../section-3.4-table.js"></script>
 <script>
 (function () {
@@ -287,7 +290,7 @@ body.classification-open{padding-right:440px}
     var district = ST.view !== 'cells', ssp = ST.climate === 'ssp', cw = V1BUI.classWords(ST);
     var t, s, cap, lg;
     svg.classList.toggle('no-city', district);
-    var exLg = '<div class="lg-row">' + sw('sw-excl', 'Excluded by law or land cover') + sw('sw-unk', 'No data') + '</div>';
+    var exLg = '<div class="lg-row">' + sw('sw-excl', 'Protected areas for nature / other exclusions') + sw('sw-unk', 'No data') + '</div>';
     if (district && variant !== 'ind') {
       var ds = Object.keys(R.districts).map(function (k) { return R.districts[k]; });
       var b = binsFor('share', ds), top3 = ds.slice().sort(function (a, z) { return z.share - a.share; }).slice(0, 3);
