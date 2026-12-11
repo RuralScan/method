@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {exampleSummary, resolve, contextDefaults, scenarioLabel, depthClass, scoringStatus} = require('./flood-exposure.js');
+const {resolve, contextDefaults, scenarioLabel, depthClass, scoringStatus} = require('./flood-exposure.js');
 test('initial default is global JRC RP20', () => {
  const state = contextDefaults();
  const r = resolve(state.context, state.choice, state.event);
@@ -45,11 +45,39 @@ test('preview cannot produce a score, even with evidence toggles requested', () 
  assert.equal(result.eligible,false); assert.equal(result.contribution,null);
 });
 
-test('illustrative class summaries retain unresolved records and asset units', () => {
- const all = exampleSummary(['low','medium','high']);
- assert.equal(all.length,4);
- assert.deepEqual(all.map(r => [r.selected,r.unresolved,r.inventory]),Array(4).fill([3,1,4]));
- assert.equal(all[0].unit,'segments');
- for (const row of exampleSummary(['high','high','unknown'])) assert.equal(row.selected,1);
- for (const row of exampleSummary([])) { assert.equal(row.selected,0); assert.equal(row.unresolved,1); }
+const display = require('./exposure-display.js');
+test('exposure summary filters cells without treating unknown exposure as zero', () => {
+ const cells = [
+  {i:1,j:2,depth:'low'}, {i:7,j:8,depth:'medium'},
+  {i:15,j:5,depth:'high'}, {i:22,j:11,depth:'unknown'}
+ ];
+ const all = display.summary(cells,['low','medium','high']);
+ const low = display.summary(cells,['low','low']);
+ const none = display.summary(cells,[]);
+ assert.deepEqual(all.map(r=>r.unit),['km','school records','health-facility records','people','km']);
+ all.forEach((row,index)=>{
+  const round=n=>Math.round(n*10)/10;
+  assert.equal(row.selected,round(cells.slice(0,3).reduce((n,c)=>n+display.amount(c,index),0)));
+  assert.equal(row.unresolved,display.amount(cells[3],index));
+  assert.equal(low[index].selected,display.amount(cells[0],index));
+  assert.equal(none[index].selected,0);
+  assert.equal(none[index].inventory,row.inventory);
+  assert.equal(none[index].unresolved,row.unresolved);
+ });
+});
+test('cell legend includes zero separately and honours boundaries',()=>{
+ assert.deepEqual([0,1,2,3,4].map(v=>display.bin(v,[1,3])),[0,1,2,2,3]);
+});
+test('water-context fixture preserves opportunity cells and separates water, dry and flooded land',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');const context={window:{}};vm.createContext(context);
+ for(const f of ['flood-map-boundaries.js','flood-water-context.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),context);
+ const original=context.window.FLOOD_MAP_BOUNDARIES.cells;
+ const result=display.waterContextCells(original,context.window.FLOOD_WATER_CONTEXT);
+ assert.equal(result.length,original.length);
+ result.forEach((c,i)=>assert.deepEqual([c.x,c.y,c.w,c.h],[original[i].x,original[i].y,original[i].w,original[i].h]));
+ const classes=new Set(result.map(c=>c.depth));
+ for(const name of ['low','medium','high','dry','water','unknown'])assert.ok(classes.has(name),name);
+ for(const c of result.filter(c=>c.depth==='water'))assert.equal(display.amount(c,3),0);
+ const dry=display.summary(result.filter(c=>c.depth==='dry'),['low','medium','high']);
+ assert.ok(dry.some(r=>r.inventory>0));assert.ok(dry.every(r=>r.selected===0));
 });
