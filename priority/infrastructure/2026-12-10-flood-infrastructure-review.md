@@ -1,5 +1,7 @@
 # Which rural infrastructure falls within modelled river flooding?
 
+**Later decision, 10 December:** [Source-selection and presentation policy](2026-12-10-flood-dataset-policy.md) supersedes this review’s JRC-only Haiti recommendation and blanket unknown-coverage interpretation. NoData does not itself demonstrate absent modelling. Preserve the original RP20 review below as historical context.
+
 ## Recommendation for the Haiti pilot
 
 For each project screening area, report the mapped length of roads and power lines, building footprints and unique school and health facilities intersecting the approved 20-year river flood. Show the raw quantities by flood-depth band, the inventory assessed and the quantity with unknown exposure. These measures belong in the optional infrastructure overlay. Diego owns runtime integration. This note proposes the method and makes no pilot exposure estimate.
