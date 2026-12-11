@@ -32,14 +32,15 @@
   const api = {sources, contextDefaults, scenarioLabel, resolve, depthClass, scoringStatus};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
-  const $ = id => document.getElementById(id);
+  const host = document.getElementById("infrastructure-module") || document;
+  const $ = id => host.querySelector("#" + id);
   let summaryView = 'table';
   const water = window.FLOOD_WATER_CONTEXT;
-  const mapCells = display.waterContextCells(window.FLOOD_MAP_BOUNDARIES.cells,water);
+  let mapCells = display.waterContextCells(window.FLOOD_MAP_BOUNDARIES.cells,water);
   function drawFigures() {
     const geo = window.FLOOD_MAP_BOUNDARIES;
     const mode = $('map-mode').value;
-    const chosen = new Set(Array.from(document.querySelectorAll('#summary-classes input:checked')).map(el=>el.value));
+    const chosen = new Set(Array.from(host.querySelectorAll('#summary-classes input:checked')).map(el=>el.value));
     const depthColors = {low:'#b9d7e7',medium:'#579bc0',high:'#174f70'};
     const amountColors = ['#f0f2ef','#b8dac9','#52977a','#15513f'];
     $('asset-maps').innerHTML = assets.map((asset,i)=>{
@@ -57,7 +58,7 @@
   }
 
   function renderSummary() {
-    const classes = Array.from(document.querySelectorAll('#summary-classes input:checked')).map(el => el.value);
+    const classes = Array.from(host.querySelectorAll('#summary-classes input:checked')).map(el => el.value);
     const rows = display.summary(mapCells,classes);
     $('summary-status').textContent = `Selected: ${classes.length ? classes.join(' + ') : 'no depth classes'}. Illustrative amounts only; unknown exposure stays separate. Maps and summary use the same example cells.`;
     $('summary-rows').innerHTML = rows.map(row => `<tr><th scope="row">${row.name} (${row.unit})</th><td>${row.selected.toLocaleString('en-GB')}</td><td>${row.unresolved.toLocaleString('en-GB')}</td><td>${row.inventory.toLocaleString('en-GB')}</td></tr>`).join('');
@@ -73,7 +74,7 @@
     drawFigures();
     $('summary-table').hidden = summaryView !== 'table';
     $('summary-plot').hidden = summaryView !== 'plot';
-    document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === summaryView)));
+    host.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === summaryView)));
   }
   function render() {
     const context = $('context').value;
@@ -94,7 +95,7 @@
     $('unsupported').textContent = model.supported ? '' : `${model.name} has no ${model.event}-year layer. Choose a supported event (${model.events.map(x => 'RP'+x).join(', ')})${context === 'haiti' ? ' or explicitly select the JRC alternative' : ''}. No layer, exposure result or score is substituted.`;
     $('depth-demo').hidden = !model.supported || context === 'haiti';
     $('footprint-unavailable').hidden = context !== 'haiti';
-    $('inventory-note').textContent = scenarioLabel(model) + '. ' + (model.supported ? 'Opportunity footprint and inventory not connected. No exposure totals calculated.' : 'Exposure unavailable for the requested source/event.');
+    $('inventory-note').textContent = scenarioLabel(model) + '. ' + (model.supported ? 'No real inventory or hazard raster connected. Displayed totals are illustrative only.' : 'Exposure unavailable for the requested source/event.');
     $('scenario').textContent = scenarioLabel(model);
     $('comparison').disabled = !model.comparison;
     if (!model.comparison) $('comparison').checked = false;
@@ -103,7 +104,7 @@
     $('google-panel').hidden = !$('google').checked;
     $('excluded').hidden = model.key !== 'jrc';
     const scoring = scoringStatus();
-    document.querySelector('.action').disabled = !scoring.eligible;
+    host.querySelector('.action').disabled = !scoring.eligible;
     $('priority-state').textContent = $('priority').checked ? 'Requested · unscored' : 'Off · no infrastructure contribution';
     $('priority-detail').textContent = $('priority').checked ? 'Keep descriptive exposure visible. No numerical contribution or new ranking is calculated; missing coverage is not assigned zero.' : 'Optional priority is off by default. Requesting it does not bypass the eligibility checks.';
   }
@@ -116,7 +117,7 @@
   }
   $('context').addEventListener('change', applyContextDefaults);
   ['source','event','google','comparison','priority'].forEach(id => $(id).addEventListener('change',render));
-  document.querySelectorAll('[data-depth]').forEach(button => button.addEventListener('click', () => {
+  host.querySelectorAll('[data-depth]').forEach(button => button.addEventListener('click', () => {
     const value = button.dataset.depth === 'null' ? null : Number(button.dataset.depth);
     $('inspection').textContent = `Illustrative cell: ${value === null ? 'NoData' : value+' m raw depth'}. ${depthClass(value)}. ${value > 0 ? 'Positive-depth exposure observation; not a damage threshold.' : 'Do not infer dry or safe.'}`;
   }));
@@ -130,14 +131,14 @@
     const surface = ['hotspots','sources'].includes(requested) ? requested : 'opportunity';
     surfaceIds.forEach(id => { $(id).hidden = id !== surface; });
     hazardIds.forEach(id => { $(id).hidden = id !== activeHazard; });
-    document.querySelectorAll('[role="tablist"] a').forEach(tab => {
+    host.querySelectorAll('[role="tablist"] a').forEach(tab => {
       const id = tab.getAttribute('href').slice(1);
       const on = surfaceIds.includes(id) ? id === surface : id === activeHazard;
       tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
     });
   }
-  document.querySelectorAll('[role="tablist"]').forEach(list => {
+  host.querySelectorAll('[role="tablist"]').forEach(list => {
     const tabs = Array.from(list.querySelectorAll('a'));
     tabs.forEach((tab,index) => {
       const id = tab.getAttribute('href').slice(1);
@@ -148,7 +149,10 @@
       $(id).setAttribute('aria-labelledby',tab.id);
       tab.addEventListener('click', event => {
         event.preventDefault();
-        history.pushState(null,'',tab.getAttribute('href'));
+        const url = new URL(location.href);
+        if (host !== document) url.searchParams.set('tab','5');
+        url.hash = tab.getAttribute('href');
+        history.pushState(null,'',url);
         showPanelFromHash();
       });
       tab.addEventListener('keydown', event => {
@@ -165,8 +169,21 @@
   window.addEventListener('popstate',showPanelFromHash);
   showPanelFromHash();
   ['map-mode'].forEach(id=>$(id).addEventListener('change',drawFigures));
-  document.querySelectorAll('#summary-classes input').forEach(input => input.addEventListener('change', renderSummary));
-  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => { summaryView = button.dataset.view; renderSummary(); }));
-  renderSummary();
+  host.querySelectorAll('#summary-classes input').forEach(input => input.addEventListener('change', renderSummary));
+  host.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => { summaryView = button.dataset.view; renderSummary(); }));
+  if (host !== document && window.V1BUI && window.FIXTURE) {
+    V1BUI.onControls(function(state) {
+      const fixture = window.FIXTURE, map = window.V1BMap;
+      const selected = fixture.rollup(state).sel;
+      const elements = {'.m-cells':{},'.m-dfill':{}};
+      map.paintCells({_uid:'infra-shared',querySelector:key=>elements[key]},fixture.cells,c=>selected(c)?'selected':null,{outline:selected});
+      const match = elements['.m-cells'].innerHTML.match(/class="k-sel-outline" d="([^"]+)"/);
+      window.FLOOD_MAP_BOUNDARIES.outline = match ? match[1] : '';
+      const cells = fixture.cells.filter(selected).map(c=>({x:c.x,y:c.y,w:c.w,h:c.h,i:c.i,j:c.j}));
+      mapCells = display.waterContextCells(cells,water);
+      $('shared-map-scope').textContent = 'Shared map scope: ' + V1BUI.scopeText(state) + '. Same selected cells as Figures 3.1–3.3; exposure amounts remain illustrative.';
+      renderSummary();
+    });
+  } else renderSummary();
   applyContextDefaults();
 })(typeof window !== 'undefined' ? window : globalThis);

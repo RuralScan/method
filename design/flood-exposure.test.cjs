@@ -81,3 +81,21 @@ test('water-context fixture preserves opportunity cells and separates water, dry
  const dry=display.summary(result.filter(c=>c.depth==='dry'),['low','medium','high']);
  assert.ok(dry.some(r=>r.inventory>0));assert.ok(dry.every(r=>r.selected===0));
 });
+test('shared opportunity footprint remains identical through class and climate changes', () => {
+ const fs=require('node:fs'),vm=require('node:vm');
+ const context={window:{location:{search:''}},URLSearchParams,console}; vm.createContext(context);
+ for(const name of ['sle_geo.js','v1b-map.js','v1b-fixture.js']) vm.runInContext(fs.readFileSync(__dirname+'/visual-method/'+name,'utf8'),context);
+ const F=context.window.FIXTURE,M=context.window.V1BMap;
+ const sizes=[];
+ for(const state of [{classes:{vh:1,h:1},climate:'base'},{classes:{vh:1,h:1,m:1},climate:'base'},{classes:{vh:1,h:1},climate:'future'}]) {
+  const selected=F.rollup(state).sel, nodes={'.m-cells':{},'.m-dfill':{}};
+  M.paintCells({_uid:'test',querySelector:key=>nodes[key]},F.cells,c=>selected(c)?'selected':null,{outline:selected});
+  const cells=F.cells.filter(selected);
+  const shown=require('./exposure-display.js').waterContextCells(cells,{rivers:[],lakes:[]});
+  assert.deepEqual(shown.map(c=>[c.i,c.j]),cells.map(c=>[c.i,c.j]));
+  assert.match(nodes['.m-cells'].innerHTML,/k-sel-outline/);
+  sizes.push(cells.length);
+ }
+ assert.equal(sizes[0],1097);
+ assert.ok(sizes[1]>sizes[0]);
+});

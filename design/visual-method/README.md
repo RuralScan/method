@@ -1,7 +1,7 @@
 # Visual methodology integration review
 
-Baseline: CIAT/nbs_ruralscan commit `503ec1a7013923cfd1bc60c26f7ecf3781375ad8`, `docs/redesign/` and `docs/sle_geo.js`, copied read-only from the preserved 26 November visual-method checkout. Only web assets are included. Historical-version links point to their existing published URLs. The baseline version remains v2.2.1; the banner identifies the Section 3.4 integration review.
+Baseline: CIAT/nbs_ruralscan commit `503ec1a7013923cfd1bc60c26f7ecf3781375ad8`, `docs/redesign/` and `docs/sle_geo.js`, copied read-only from the preserved 26 November visual-method checkout. Only web assets are included. Historical-version links point to their existing published URLs. The baseline version remains v2.2.1; the banner identifies the Sections 3.4–3.5 integration review.
 
 Section 3.4 retains the existing table, synthetic distributions, filter/sort and maps. Additions use `../section-3.4-data.js`, `../section-3.4-table.js` and `../section-3.4-table.css`: source/boundary drawer, recorded-evidence drawer, expandable narrative row. Fictional strength/confidence/count values remain labelled separately from historical evidence narratives. No analytical data, thresholds or evidence workflow is rewritten. Other stages are baseline snapshots, not new reviewed implementations.
 
-No CIAT repository changes, merge or deployment. Current infrastructure iteration remains at [the Section 3.5 review](../flood-exposure.html#flood).
+No CIAT repository changes, merge or deployment. Latest infrastructure maps, hazard tabs, source/event controls and infographic now live in [Section 3.5](03-opportunity.html?tab=5#flood), beside 3.4. Its outline and cells use the shared fixture and live class/climate selection; no independent opportunity mask is created. The old standalone infrastructure URL redirects here. Optional priority remains a clearly gated review surface within 3.5; the archived Stage 05 page has not been rewritten.
