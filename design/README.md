@@ -91,3 +91,9 @@ Cell colours now carry infrastructure amounts without sample asset symbols or ro
 [Open Section 3.4](section-3.4.html) · [Methods and integration record](section-3.4-integration.md). The nine-problem selector displays approved class meanings, source choices, exact boundary notes and a source sidebar. Planted silvoarable agroforestry narratives are verbatim fields from the pinned historical T6 snapshot, explicitly not accepted under the current synthesis workflow. No effect rating or score is newly calculated. The dashboard table-generation workflow is untouched.
 
 Rebuild the presentation snapshot with `python3 design/build-section-3.4.py /absolute/path/to/evidence/publication/review-queue.json`. The output includes source hashes and the evidence checkout revision. Snapshot content is display-only, not runtime configuration; changes to approved decisions must be made by their owning workflow.
+
+## Integrated visual methodology review
+
+[Section 3.4 in the visual methodology](visual-method/03-opportunity.html?tab=4#tp-4) is now the primary review route. The former standalone 3.4 URL redirects here. Existing table columns, filter, sorting, thumbnail maps and C.5 example controls are preserved. Each problem opens sources and class boundaries in the existing drawer; narrative details expand underneath its row. The drawer distinguishes the applied synthetic C.5 boundaries from the approved native-unit rules.
+
+The archived v2.2.1 visual-method surface is copied into this method-owned review branch with local dependencies and navigation, leaving the retired CIAT checkout untouched. See [snapshot provenance](visual-method/README.md). This is a local/review integration, not a publication or runtime deployment. Section 3.5's latest separate review remains [here](flood-exposure.html#flood); the copied legacy stages otherwise retain their original behaviour.

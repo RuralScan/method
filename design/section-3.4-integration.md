@@ -74,3 +74,7 @@ This is a standalone integration preview, not an edit to the retired seven-stage
 | Component | Source / support / period | Low | Medium | High | Decision |
 | Soil, 0–30 cm | OpenLandMap v20250204; native 30 m; 2000–2005 minus 2020–2022 blocks | >0–1.2 | >1.2–3.6 | >3.6 | **Approved 4 December.** Magnitude-only context; temporal confidence unverified. [Analysis and methods](../priority/research/2026-12-03-soil-carbon-classification-calibration.md) |
 | Woody aboveground | ESA CCI v7 NetCDF; nominal 1 km; 2010–2020 | >0–1.41 | >1.41–5.17 | >5.17 | **Approved 4 December.** Valid positive loss with producer quality flag 1 or 2; keep quality separate. Unreliable change and unconfirmed zero/background are unassessed. [Analysis, reference and methods](../priority/research/2026-12-04-woody-carbon-numerical-calibration.md) |
+
+## Table integration completed
+
+The [integrated Section 3.4](visual-method/03-opportunity.html?tab=4#tp-4) replaces the standalone page as the review entry. Sources and exact boundaries open in the existing side drawer. Practice mechanisms and conditions expand beneath the corresponding table row; existing table columns, filtering and sorting remain. The drawer displays both the actual synthetic C.5 settings and approved method boundaries with explicit distinctions. This review-copy integration leaves the retired repository and Brayden’s workflow untouched.
