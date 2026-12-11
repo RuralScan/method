@@ -1,0 +1,14 @@
+/* A visual route from walkthrough choices to their written method. */
+.stage-method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; margin: 0 0 32px; padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--r); }
+.stage-method h2 { font-family: var(--f-display); font-size: var(--t28); margin: 0 0 12px; }
+.stage-method figure { margin: 0; min-width: 0; }
+.stage-method img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r); }
+.stage-method figcaption { margin-top: 8px; color: var(--ink-2); font-size: var(--t13); }
+.stage-method figcaption span { display: block; margin-top: 3px; }
+.stage-method-primary { font-weight: 600; }
+.stage-method a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) { .stage-method { grid-template-columns: 1fr; gap: 16px; padding: 18px; } }
+
+.stage-method-links { margin: 12px 0; padding-left: 20px; }
+.stage-method-links li { margin: 4px 0; }
+.stage-method-inline { font-size: var(--t14); line-height: 1.5; margin: 8px 0 12px; }

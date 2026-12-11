@@ -7,6 +7,83 @@
       "displayed_methodology_version": "0.34.0",
       "sha256": "40d004a33b4a9725c447b08ad538a50210a01ca8ac26ffb5623fc6a80cf87a84",
       "description": "Browser screenshot of the published M0 input table and section navigation; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "opportunity.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m3-characterisation.html",
+      "title": "M3: Opportunity space and infrastructure exposure",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 567,
+      "captured_date": "2026-12-11",
+      "sha256": "7ddd209603c407b545573f1fceca199b5101df40a5a729c3812326504c240fbe",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "practices.jpg",
+      "url": "https://ruralscan.github.io/method/reference/practices.html",
+      "title": "Practices",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1440,
+      "height": 820,
+      "captured_date": "2026-12-11",
+      "sha256": "5547389855ec2062ddf9510d215354295865e36e7a2f631397bd11e6a6e324ac",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "project-risk.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m2b-project-risk.html",
+      "title": "M2b: Project disaster risk screen",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 410,
+      "captured_date": "2026-12-11",
+      "sha256": "376742bcc73e056dca2c6a26bbce7ef681522ea8084f4ced0bb6fa55aaf8b36f",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "hotspots.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m4-hotspots.html",
+      "title": "M4: Priority hotspots",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 439,
+      "captured_date": "2026-12-11",
+      "sha256": "16d0ee35b87f83f4d697787959eb423f8fd67a4403da67ee6d2913a04f30dc37",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "comparison.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m5-scorecard.html",
+      "title": "M5: NbS scorecard and response",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 412,
+      "captured_date": "2026-12-11",
+      "sha256": "848d0fecd332096ab5bf44e02d2553616f8df7908b82a2219e1de135f0898c49",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "next-steps.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-m6-handoff.html",
+      "title": "M6: Implementation hand-off",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 410,
+      "captured_date": "2026-12-11",
+      "sha256": "656b9c35ec0accf42e05d5d47e3c460c7015619b9eb62405cd4d11889625b354",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
+    },
+    {
+      "file": "datasets.jpg",
+      "url": "https://ruralscan.github.io/method/reference/ch-farming-systems-and-data.html",
+      "title": "Farming systems, contexts and data",
+      "displayed_methodology_version": "0.34.0",
+      "width": 1180,
+      "height": 439,
+      "captured_date": "2026-12-11",
+      "sha256": "57e7948955b08b723afac5a2e388c13468904daee5bc8d542f9ea793dcd71618",
+      "description": "Browser screenshot of the published chapter; visual navigation cue, not analytical data."
     }
   ]
 }
