@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {resolve, contextDefaults, scenarioLabel, depthClass, scoringStatus} = require('./flood-exposure.js');
+const {exampleSummary, resolve, contextDefaults, scenarioLabel, depthClass, scoringStatus} = require('./flood-exposure.js');
 test('initial default is global JRC RP20', () => {
  const state = contextDefaults();
  const r = resolve(state.context, state.choice, state.event);
@@ -43,4 +43,13 @@ test('depth boundaries preserve positive shallow and unknown states', () => {
 test('preview cannot produce a score, even with evidence toggles requested', () => {
  const result=scoringStatus({priority:true,google:true,comparison:true});
  assert.equal(result.eligible,false); assert.equal(result.contribution,null);
+});
+
+test('illustrative class summaries retain unresolved records and asset units', () => {
+ const all = exampleSummary(['low','medium','high']);
+ assert.equal(all.length,4);
+ assert.deepEqual(all.map(r => [r.selected,r.unresolved,r.inventory]),Array(4).fill([3,1,4]));
+ assert.equal(all[0].unit,'segments');
+ for (const row of exampleSummary(['high','high','unknown'])) assert.equal(row.selected,1);
+ for (const row of exampleSummary([])) { assert.equal(row.selected,0); assert.equal(row.unresolved,1); }
 });

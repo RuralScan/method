@@ -37,3 +37,9 @@ Controls demonstrate the 10 December 2026 source-role policy: JRC globally, Worl
 The optional priority starts off. Requesting it keeps scoring unavailable until comparable hazard/inventory coverage, a denominator, an accepted aggregation rule and duplicate-concern handling are established. Source comparison and Google never add weights. No runtime binding or deployment is included.
 
 Serve the repository locally (`python3 -m http.server 8894 --bind 127.0.0.1`) and open `/design/flood-exposure.html`. Run presentation-state checks with `node --test design/flood-exposure.test.cjs`. Review source/event transitions, evidence toggles and the disabled scoring gate in a browser. The related method policy is being reviewed separately; versioned methodology-reference files are unchanged.
+
+### Section 3.5 layout review · 11 December 2026
+
+The preview now follows Sections 3.2–3.4 of the existing visual methodology: numbered teal heading, flat styling and shared typography, compact controls, four aligned infrastructure map panels, shared legend, opportunity outline, figure caption, depth-class selection and Table/Plot summary. Supporting interpretation and source details sit below the figures in expandable notes.
+
+The four panels use deliberately non-geographic authored fixtures: one asset symbol or road segment per Low/Medium/High class, plus one unresolved record. The table and plot summarize these fixtures only. Road segments are not kilometres, populated-area records are not people, and the sample layout does not change with source/event. Actual source geometry and opportunity-footprint results remain unconnected. Context/event labels and scoring holds remain intact. This changes the review preview, not the published seven-stage site.
