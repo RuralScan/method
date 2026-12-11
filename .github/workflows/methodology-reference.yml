@@ -65,7 +65,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import re
           text = open("methodology-reference/build/core.py").read()
-          for key, name in (("evidence", "EVIDENCE_OPERATING"), ("site", "SITE_REV")):
+          for key, name in (("evidence", "EVIDENCE_OPERATING"), ("site", "SITE_REV"), ("overrides", "OVERRIDE_REVIEW_REV")):
               print(f"{key}=" + re.search(rf'^{name} = "([0-9a-f]{{40}})"', text, re.M).group(1))
           PY
       - name: Fetch the published site at its pinned revision
@@ -78,6 +78,13 @@ jobs:
           repository: RuralScan/evidence
           ref: ${{ steps.pins.outputs.evidence }}
           path: _deps/evidence
+          persist-credentials: false
+      - name: Check out the pending override review revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: RuralScan/evidence
+          ref: ${{ steps.pins.outputs.overrides }}
+          path: _deps/override-evidence
           persist-credentials: false
       - name: Check out the runtime repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -107,6 +114,7 @@ jobs:
         run: |
           {
             echo "RURALSCAN_EVIDENCE=$GITHUB_WORKSPACE/_deps/evidence"
+            echo "RURALSCAN_OVERRIDE_EVIDENCE=$GITHUB_WORKSPACE/_deps/override-evidence"
             echo "RURALSCAN_RUNTIME=$GITHUB_WORKSPACE/_deps/runtime"
             echo "RURALSCAN_CIAT=$RUNNER_TEMP/producer.git"
           } >> "$GITHUB_ENV"

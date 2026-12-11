@@ -42,6 +42,7 @@ Formulas go in fenced blocks tagged `formula`, written in plain text with Unicod
   For the runtime repository (published main branch): `[src: runtime:docs/DESIGN.md §Boundary]`.
   For the producer repository at the revision where its evidence records became read-only (later
   than `P`; use only for the retirement itself and what it left in place): `[src: retired:AGENTS.md §…]`.
+- Pending override review citation: `[src: override-review:<path> §<heading>]` uses the separately pinned, inactive candidate revision; it does not advance operating procedures or scientific acceptance.
 - Pinned rule table, rendered from the file at `P` so numbers are never retyped:
   `{{csv:schema/lookups/design_weights.csv}}` on its own line. Optional filters:
   `{{csv:schema/lookups/effect_locus.csv|cols=nbs_id,suitability_family_id,locus}}`,

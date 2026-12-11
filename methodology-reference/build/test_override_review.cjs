@@ -41,7 +41,7 @@ test('show-all resets filters even when the URL already names the catalogue',asy
   const element=()=>({value:'',listeners:{},addEventListener(event,fn){this.listeners[event]=fn;},set innerHTML(value){this.html=value;this.value='';},get innerHTML(){return this.html;}});
   for(const key of ['[data-practice]','[data-family]','[data-count]','[data-cards]','[data-reset]'])nodes[key]=element();
   const root={dataset:{source:'data/t4-overrides.json'},querySelector:key=>nodes[key],closest:()=>({dataset:{captionScope:'3.11'},querySelectorAll:()=>[]}),querySelectorAll:()=>[]};
-  const context={URL,module:{exports:{}},location:{hash:'#overrides'},history:{replaceState(a,b,h){context.location.hash=h;}},fetch:async()=>({ok:true,json:async()=>model()}),document:{baseURI:'https://example.org/',readyState:'complete',querySelectorAll:()=>[root]},window:{addEventListener(){}}};
+  const context={URL,AbortSignal,module:{exports:{}},location:{hash:'#overrides'},history:{replaceState(a,b,h){context.location.hash=h;}},fetch:async()=>({ok:true,json:async()=>model()}),document:{baseURI:'https://example.org/',readyState:'complete',querySelectorAll:()=>[root]},window:{addEventListener(){}}};
   vm.runInNewContext(fs.readFileSync(require.resolve('./override-review.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   nodes['[data-practice]'].value='one';nodes['[data-family]'].value='second';
@@ -67,7 +67,7 @@ test('register observation supersedes old admission wording without implying fin
   assert.match(view.sourceState({source_id:'missing'},m),/status unavailable/);
 });
 
-test('forest worksheets remain non-executable and moisture has no numerical curve',()=>{
+test('historical forest worksheets preserve their original non-executable moisture hold',()=>{
   const cp=require('node:child_process');
   const raw=cp.execFileSync(process.env.PYTHON || 'python3',['-c','import json,forest_review; print(json.dumps(forest_review.payload()))'],{cwd:__dirname,encoding:'utf8'});
   const m=model();m.review_worksheets=JSON.parse(raw);view.validate(m);
@@ -89,4 +89,32 @@ test('forest worksheets remain non-executable and moisture has no numerical curv
   for(const mutate of [w=>w.records[0].activate=true,w=>w.records[0].status='accepted',w=>w.records[1].relationship.score=1,w=>w.records[1].curves=[{}],w=>w.records[0].replaces=['old']]){
     const bad=structuredClone(m);mutate(bad.review_worksheets);assert.throws(()=>view.validate(bad));
   }
+});
+
+
+test('live source registration and finding decisions never approve a relationship',()=>{
+  const m=model();m.records[0].candidate.evidence_refs=[{source_id:'paper'},{source_id:'absent'}];
+  const q={registers:{SRC_source_register:[{source_id:'paper',extraction_status:'pending'}],EV_evidence_register:[{source_id:'paper',evidence_id:'e1'},{source_id:'paper',evidence_id:'e2'}]},evidence_hierarchy:{findings:{e1:{review_status:'reviewed_kept'},e2:{review_status:'held'}}}};
+  const status=view.currentSourceStatus(q,m);
+  assert.deepEqual(status.paper,{registered:true,extraction_status:'pending',finding_count:2,review_states:{reviewed_kept:1,held:1}});
+  assert.equal(status.absent.registered,false);
+  assert.equal(m.records[0].candidate.status,'pending');assert.equal(m.records[0].candidate.activate,false);
+  q.evidence_hierarchy.findings.e1.review_status='approved';
+  assert.throws(()=>view.currentSourceStatus(q,m),/Invalid finding status/);
+});
+
+test('new forest display shows convention, admission gap and independent safeguards',()=>{
+  const m=model(), item=m.records[0];
+  item.candidate.id='forest';item.candidate.profile={inputs:{ai:{unit:'ratio'}},scope:[{nbs_id:'forest_restoration',family_id:'native',subpractice_ids:[]}],score:{kind:'log_logistic',input:'ai',x20:.05,x80:.2}};
+  m.forest_review={candidate_id:'forest',choices:[],base_url:'https://example.org/review/'};
+  m.registration_review={url:'https://github.com/RuralScan/evidence/pull/189',audit_url:'https://example.org/admission',source_ids:['paper'],prepared_status:'Source-registration PR #189 prepared; verified PDFs acquired; claim review pending. Not merged at preparation.'};
+  const html=view.forestConvention(item,m);
+  assert.match(html,/AI² \/ \(AI² \+ 0.01\)/);
+  for(const text of ['not fitted restoration success','not empirically calibrate','minimum(moisture support','Unknown baseline remains unresolved','Known water refuges are conditional and unscored','claim review pending','context-only','conditional native-restoration','not confidence intervals'])assert.ok(html.includes(text),text);
+  assert.match(html,/href="https:\/\/github.com\/RuralScan\/evidence\/pull\/189"/);
+  assert.equal(view.select(m,'','','forest_restoration').length,1);
+  m.review_worksheets={records:[{id:'old',scope:[{nbs_id:'forest_restoration'}]},{id:'gate',scope:[{nbs_id:'forest_restoration'}]}]};
+  m.historical_worksheet_ids=['old'];
+  assert.deepEqual(view.selectWorksheets(m,'','','forest_restoration').map(r=>r.id),['gate']);
+  assert.deepEqual(view.selectWorksheets(m,'','','old').map(r=>r.id),['old']);
 });

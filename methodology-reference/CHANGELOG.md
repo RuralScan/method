@@ -6,6 +6,13 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.34.0] - 2026-12-11
+
+- Show the proposed forest/woodland moisture and cold convention from the original and append-only candidate catalogues, with exact functions, source evidence, mechanism, analyst choices and sensitivity alternatives.
+- Preserve earlier forest worksheets as history and the adopted planting safeguard; keep all new relationships pending and inactive.
+- Refresh source registration and finding status from the current evidence publication without treating registration as claim admission or numerical approval.
+- Version changed display assets so returning browsers receive the updated review cards and team/footer styles.
+
 ## [0.33.1] - 2026-12-11
 
 - Close the Artibonite infrastructure pilot with a versioned descriptive output contract, source-pinned results and asset uncertainty review. Keep electrical sites/components separate from routes, defer further inventory acquisition, and preserve optional-priority and runtime-activation holds.
