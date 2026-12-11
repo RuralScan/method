@@ -6,6 +6,10 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.34.1] - 2026-12-11
+
+- Explain why an override may be needed through a hypothetical agroforestry/rainfall example, distinguishing climate ratios from suitability scores and preserving context-first review and pending status.
+
 ## [0.34.0] - 2026-12-11
 
 - Show the proposed forest/woodland moisture and cold convention from the original and append-only candidate catalogues, with exact functions, source evidence, mechanism, analyst choices and sensitivity alternatives.
