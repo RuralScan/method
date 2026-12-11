@@ -35,5 +35,5 @@ test('findings and historical links remain separate',()=>{
 test('root bookmarks preserve candidate identity and dashboard loads shared reference assets',()=>{
   assert.equal(destination('https://ruralscan.github.io/method/#overrides/tree-climate'),'https://ruralscan.github.io/method/dashboard.html#overrides/tree-climate');
   const html=fs.readFileSync(path.join(__dirname,'../dashboard.html'),'utf8');
-  for(const s of ['reference/override-review.css?v=2','reference/override-review.js?v=2','data-source="reference/data/t4-overrides.json?v=2"','data-query-view="overrides"','reference/ch-t4-overrides.html','class="override-entry" href="#overrides"','body[data-records][data-query-view="overrides"] #dashboard-content #tab-interrogator.active'])assert.ok(html.includes(s),s);
+  for(const s of ['reference/override-review.css?v=3','reference/override-review.js?v=3','data-source="reference/data/t4-overrides.json?v=3"','data-query-view="overrides"','reference/ch-t4-overrides.html','class="override-entry" href="#overrides"','body[data-records][data-query-view="overrides"] #dashboard-content #tab-interrogator.active'])assert.ok(html.includes(s),s);
 });
