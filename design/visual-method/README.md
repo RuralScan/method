@@ -17,3 +17,9 @@ The default rule context is Sierra Leone (FY2027 LIC poverty reference, JRC RP20
 ## Setup links to the written method
 
 Setup has a linked M0 screenshot and direct chapter/anchor links beside scope, practice, geography, dataset and rule choices. Method links open a new tab; no mock-up state or analytical approval is transferred. The existing M0 chapter links back to the published visual Setup. Screenshot provenance is in `assets/method-reference/sources.json`. This source change belongs to the integrated visual-method review; it does not switch the separately pinned standalone flood publication or deploy the integrated site.
+
+## Method links across the walkthrough
+
+Stages 2–7 and Technical configuration extend Setup's screenshot-and-link pattern with shared `stage-method.css`. Each page links its main methods chapters and adds contextual links inside the relevant tabs. Opportunity space distinguishes M1 suitability, M3 characterisation and M2 livelihood risk; Project risk retains M2b's separate investment-risk screen. Priorities link M4 weighting and M3 overlap checks; Comparison links M5, effect synthesis and economic limits; Next steps links M6 and country-application reporting. Configuration links dataset fitness, response approval, exclusions, correlation, classifications and the application record.
+
+The screenshots are dated navigation cues with checksums in `assets/method-reference/sources.json`; links open current published chapters. They do not mirror analytical data, transfer mock-up settings or activate rules. Existing figure numbers and illustrative controls are retained. This remains source review, with publication handled separately.

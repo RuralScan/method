@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="v1b.css">
 <link rel="stylesheet" href="review-mode.css">
+<link rel="stylesheet" href="stage-method.css">
 </head>
 <body>
 <div id="chrome"></div>
@@ -21,6 +22,20 @@
     <h1 class="question">Where does the opportunity meet the project’s priorities?</h1>
     <p class="lede">Overlay the need layers chosen for the project’s objectives on the opportunity space. <b>You take away a hotspot shortlist</b>, by cell and by district. The default view is simple; the sections below show how it is built.</p>
   </section>
+
+  <aside class="stage-method" aria-labelledby="stage-method-title">
+    <div>
+      <p class="sc">Visual Priority hotspots ↔ written method</p>
+      <h2 id="stage-method-title">The method behind Priority hotspots</h2>
+      <p>M4 combines declared priorities inside the opportunity footprint. M2 supplies livelihood climate risk and M3 prepares problem classes and checks overlapping indicators.</p>
+      <ul class="stage-method-links"><li><a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html" target="_blank" rel="noopener">2.9 · Priority hotspots ↗</a></li><li><a href="https://ruralscan.github.io/method/reference/ch-m2-climate-risk.html" target="_blank" rel="noopener">2.7 · Climate risk to livelihoods ↗</a></li><li><a href="https://ruralscan.github.io/method/reference/ch-m3-characterisation.html#from-opportunity-space-to-priority" target="_blank" rel="noopener">2.5 · From opportunity space to priority ↗</a></li></ul>
+      <p class="hint">Method links open in a new tab so you keep this walkthrough open. Illustrative screens do not approve evidence, activate rules or validate a scan.</p>
+    </div>
+    <figure>
+      <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html" target="_blank" rel="noopener" aria-label="Open M4: Priority hotspots in the methodology (new tab)"><img src="assets/method-reference/hotspots.jpg" width="1180" height="439" loading="lazy" alt="Written methodology: M4: Priority hotspots, with chapter navigation and topics."></a>
+      <figcaption>Method reference · M4: Priority hotspots. <a href="assets/method-reference/hotspots.jpg" target="_blank" rel="noopener">Enlarge screenshot ↗</a><span>Methodology v0.34.0, captured 11 December 2026; links open the current chapter.</span></figcaption>
+    </figure>
+  </aside>
 
   <div class="ctlrow">
     <div class="seg" id="seg-v" role="group" aria-label="Plate variant">
@@ -55,7 +70,7 @@
 
   <!-- 5.1 -->
   <section class="tabpanel" role="tabpanel" id="tp-1">
-    <div class="tp-head"><div><h2><span class="sec-n">5.1</span>Hotspot map</h2><p>Where the opportunity space and high need coincide, with the priorities set in Stage 01.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">5.1</span>Hotspot map</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html#reading-a-hotspot" target="_blank" rel="noopener">Reading a hotspot ↗</a></p><p>Where the opportunity space and high need coincide, with the priorities set in Stage 01.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download PNG · unavailable in mock-up</span><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download CSV · unavailable in mock-up</span></div></div>
     <div class="prio" style="margin-top:0">
       <span class="p-k">Selected priorities</span>
@@ -88,7 +103,7 @@
 
   <!-- 5.2 -->
   <section class="tabpanel" role="tabpanel" id="tp-2" hidden>
-    <div class="tp-head"><div><h2><span class="sec-n">5.2</span>Priorities and weights</h2><p>Which need layers enter the hotspot score and how much each counts — an example preset to start from.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">5.2</span>Priorities and weights</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html#2-record-user-priorities" target="_blank" rel="noopener">User priorities and weights ↗</a></p><p>Which need layers enter the hotspot score and how much each counts — an example preset to start from.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download CSV · unavailable in mock-up</span></div></div>
     <div class="wctl">
       <div class="fld"><span>Objectives (tick two or three)</span>
@@ -114,7 +129,7 @@
 
   <!-- 5.3 -->
   <section class="tabpanel" role="tabpanel" id="tp-3" hidden>
-    <div class="tp-head"><div><h2><span class="sec-n">5.3</span>How the score is built</h2><p>Six steps from the opportunity mask to a user-weighted score.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">5.3</span>How the score is built</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m3-characterisation.html#3-check-overlap-and-correlations-before-weighting" target="_blank" rel="noopener">Overlap and correlation checks ↗</a> · <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html#3-sum-and-normalise-once" target="_blank" rel="noopener">How scores are combined ↗</a></p><p>Six steps from the opportunity mask to a user-weighted score.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download PNG · unavailable in mock-up</span></div></div>
     <svg id="flow" viewBox="0 0 1200 420" role="img" aria-label="Opportunity mask, classify concerns, check overlap, choose representatives, user weights, normalised sum"></svg>
     <ol class="flow-notes">
@@ -141,7 +156,7 @@
 
   <!-- 5.4 -->
   <section class="tabpanel" role="tabpanel" id="tp-4" hidden>
-    <div class="tp-head"><div><h2><span class="sec-n">5.4</span>District ranking</h2><p>Which districts hold the most hotspot area, and why. Select a row to read its narrative.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">5.4</span>District ranking</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html#5-test-the-shortlist" target="_blank" rel="noopener">Sensitivity of the shortlist ↗</a></p><p>Which districts hold the most hotspot area, and why. Select a row to read its narrative.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download CSV · unavailable in mock-up</span></div></div>
     <div class="tabwrap" id="road-comparison"><table class="qt"><caption>Haiti example · infrastructure exposure and department ranks</caption>
       <thead><tr><th>Department</th><th>Indicator / road sections</th><th>Exposed / assessed</th><th>Base score</th><th>Selected score</th><th>Base → selected rank</th></tr></thead>
@@ -157,7 +172,7 @@
 
   <!-- 5.5 -->
   <section class="tabpanel" role="tabpanel" id="tp-5" hidden>
-    <div class="tp-head"><div><h2><span class="sec-n">5.5</span>Hotspot fingerprint</h2><p>What the hotspot cells are made of: area, suitability, farming systems, people and production.</p></div>
+    <div class="tp-head"><div><h2><span class="sec-n">5.5</span>Hotspot fingerprint</h2><p class="stage-method-inline"><b>Read the method:</b> <a href="https://ruralscan.github.io/method/reference/ch-m4-hotspots.html#reading-a-hotspot" target="_blank" rel="noopener">Drivers behind each hotspot ↗</a></p><p>What the hotspot cells are made of: area, suitability, farming systems, people and production.</p></div>
       <div class="dl-pair"><span class="export-unavailable" aria-disabled="true" title="Not available in this mock-up">Download CSV · unavailable in mock-up</span></div></div>
     <div class="fld" style="margin-bottom:14px"><span>Selected hotspot classes</span>
       <div class="seg seg-sm" id="seg-hot5" role="group" aria-label="Selected hotspot classes"><button type="button" data-v="high" aria-pressed="true">High+</button><button type="button" data-v="vh" aria-pressed="false">Very high</button></div></div>
