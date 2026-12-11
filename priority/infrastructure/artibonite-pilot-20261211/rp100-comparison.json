@@ -1,0 +1,343 @@
+{
+  "scope": "Full Artibonite, RP100 versus RP100; pinned ground assets and power inventory",
+  "assets": {
+    "building": {
+      "mapped_records": 640168,
+      "raw_published_footprints": {
+        "both": 17267,
+        "world_bank_only": 195837,
+        "jrc_only": 10507,
+        "neither": 416557
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 10385,
+        "world_bank_only": 196441,
+        "jrc_only": 2278,
+        "neither": 417526,
+        "fully_excluded_by_jrc_flags": 13538
+      },
+      "jrc_water_flag_touched": 15421,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          416557,
+          101665,
+          84087,
+          10085
+        ],
+        [
+          2809,
+          3269,
+          7383,
+          235
+        ],
+        [
+          7653,
+          2969,
+          3144,
+          142
+        ],
+        [
+          45,
+          7,
+          84,
+          34
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "neither": 95834,
+        "world_bank_only": 68828,
+        "both": 4745,
+        "jrc_only": 2531
+      }
+    },
+    "school": {
+      "mapped_records": 634,
+      "raw_published_footprints": {
+        "both": 9,
+        "world_bank_only": 309,
+        "jrc_only": 11,
+        "neither": 305
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 5,
+        "world_bank_only": 310,
+        "jrc_only": 4,
+        "neither": 305,
+        "fully_excluded_by_jrc_flags": 10
+      },
+      "jrc_water_flag_touched": 11,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          305,
+          167,
+          137,
+          5
+        ],
+        [
+          7,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "world_bank_only": 52,
+        "neither": 47,
+        "jrc_only": 3,
+        "both": 4
+      }
+    },
+    "hospital": {
+      "mapped_records": 203,
+      "raw_published_footprints": {
+        "both": 3,
+        "world_bank_only": 60,
+        "jrc_only": 6,
+        "neither": 134
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 2,
+        "world_bank_only": 60,
+        "jrc_only": 0,
+        "neither": 134,
+        "fully_excluded_by_jrc_flags": 7
+      },
+      "jrc_water_flag_touched": 7,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          134,
+          26,
+          32,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "neither": 19,
+        "world_bank_only": 4
+      }
+    },
+    "clinic": {
+      "mapped_records": 12,
+      "raw_published_footprints": {
+        "both": 0,
+        "world_bank_only": 5,
+        "jrc_only": 0,
+        "neither": 7
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 0,
+        "world_bank_only": 5,
+        "jrc_only": 0,
+        "neither": 7,
+        "fully_excluded_by_jrc_flags": 0
+      },
+      "jrc_water_flag_touched": 0,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          7,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "neither": 2
+      }
+    },
+    "doctors": {
+      "mapped_records": 18,
+      "raw_published_footprints": {
+        "both": 0,
+        "world_bank_only": 13,
+        "jrc_only": 0,
+        "neither": 5
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 0,
+        "world_bank_only": 13,
+        "jrc_only": 0,
+        "neither": 5,
+        "fully_excluded_by_jrc_flags": 0
+      },
+      "jrc_water_flag_touched": 0,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          5,
+          8,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "neither": 1,
+        "world_bank_only": 2
+      }
+    },
+    "building_confidence_ge_0_75_sensitivity": {
+      "mapped_records": 379063,
+      "raw_published_footprints": {
+        "both": 10315,
+        "world_bank_only": 121078,
+        "jrc_only": 5926,
+        "neither": 241744
+      },
+      "common_jrc_exclusion_geography": {
+        "both": 6526,
+        "world_bank_only": 121505,
+        "jrc_only": 1333,
+        "neither": 242362,
+        "fully_excluded_by_jrc_flags": 7337
+      },
+      "jrc_water_flag_touched": 8590,
+      "jrc_spurious_flag_touched": 0,
+      "raw_depth_band_matrix_rows_jrc_columns_wb_0none_1low_2medium_3high": [
+        [
+          241744,
+          63341,
+          51859,
+          5878
+        ],
+        [
+          1613,
+          1953,
+          4551,
+          125
+        ],
+        [
+          4292,
+          1667,
+          1851,
+          82
+        ],
+        [
+          21,
+          4,
+          61,
+          21
+        ]
+      ],
+      "identity_flagged_raw_groups": {
+        "neither": 53109,
+        "world_bank_only": 41511,
+        "both": 2728,
+        "jrc_only": 1353
+      }
+    }
+  },
+  "inputs": {
+    "jrc_rp100": {
+      "path": "local-cache/artibonite-flood-coverage-20261210/jrc_rp100.tif",
+      "sha256": "52b6e282802c38e05892e0546fe4917c4b3dad3c59694eb527a3065c8e2a15c2"
+    },
+    "water": {
+      "path": "local-cache/haiti-power-rp20-20261210/tiles/ID57_N20_W80_permanent_water.tif",
+      "sha256": "2e20871ef1dea549ffeecd974d5a423113ca32326b741d25e617d657f246ccf2"
+    },
+    "spurious": {
+      "path": "local-cache/haiti-power-rp20-20261210/tiles/ID57_N20_W80_spurious_depth_areas.tif",
+      "sha256": "12a7af910a9bda401525a67d8d8decf5b5d8b9d214645d486dd0df6e8631f9c9"
+    },
+    "wb_rp100": {
+      "path": "local-cache/artibonite-ground-assets-wb-20261210/wb_rp100.tif",
+      "sha256": "f93926a408037005945ca85601029be9f538f35e12fcaf1d338389e06908f6f6",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0048128/3/DR0065498/Haiti_Flood_Hazard_Map_100yr_10m_res_Revised_June_2021%20%281%29.tif"
+    }
+  },
+  "inventory_sha256": "c345b8d646c0e812c2b438a3ca2baf89254989ded7168580e8bb007c9497e145",
+  "record_comparison_sha256": "4169357f4e58ba9696a8cd478641139798bee554291f04d071c4c3dc462a2463",
+  "independent_jrc_mixed_polygon_checks": 3582,
+  "max_independent_area_partition_difference_m2": 0.0006681889460651291,
+  "counting_note": "Both means the same source record overlaps each published footprint, possibly on different parts. These are not counts of spatially coincident flooded pixels. Neither does not mean dry. Raw JRC positives include its auxiliary-flagged areas; common-mask sensitivity excludes identical flag geography from both models, retaining wholly excluded records separately. Depth-band maxima are per record, not pointwise depth differences.",
+  "power": {
+    "mapped_ways": 20,
+    "mapped_km": 6.556253033684205,
+    "raw_published_footprints_km": {
+      "both": 0.0,
+      "world_bank_only": 3.9528664418404995,
+      "jrc_only": 0.0,
+      "neither": 2.603386591843679
+    },
+    "common_jrc_exclusion_geography_km": {
+      "both": 0.0,
+      "world_bank_only": 3.9528664418404995,
+      "jrc_only": 0.0,
+      "neither": 2.603386591843679,
+      "excluded_by_jrc_flags": 0.0
+    },
+    "power_sha256": "bf6a91f7de8426488ba0878c7446059c554bd46ec1a92a858b9a7692615c430f",
+    "length_reconciliation_residual_m": -2.5757174171303632e-11,
+    "joint_grid_segments": 7093,
+    "method": "Densify geographic route to <=0.00001 degrees, split at both native grids using linear interpolation on each short segment; classify interval midpoints and measure WGS84 geodesic lengths. WB marginal checked against prior independent polygon intersection."
+  }
+}

@@ -6,6 +6,10 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.33.1] - 2026-12-11
+
+- Close the Artibonite infrastructure pilot with a versioned descriptive output contract, source-pinned results and asset uncertainty review. Keep electrical sites/components separate from routes, defer further inventory acquisition, and preserve optional-priority and runtime-activation holds.
+
 ## [0.33.0] - 2026-12-11
 
 - Added the three pinned forest-restoration review worksheets: cold-only transfer, held moisture calibration and ecosystem safeguards. Preserved the adopted planting principle; all new proposals remain pending and non-executable.

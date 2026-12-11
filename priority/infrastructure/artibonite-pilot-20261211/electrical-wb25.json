@@ -1,0 +1,816 @@
+{
+  "scenario": "World Bank Haiti 25-year flood, June 2021 revised raster, native 10 m cells",
+  "return_period_years": 25,
+  "scope": "Artibonite mapped electrical candidates, no rural or suitability mask",
+  "input_sha256": {
+    "inventory_geojson": "97b216009e77383332b3cc8c20210cb270809b4e5566d8b266dc192881993abb",
+    "inventory_results": "4a0a5c5455fa552c3225d9a6977a48dfe16cd9021d24bb4430282adc06fb22fc",
+    "hazard": "596eceef2b2e883900ae76c3d3989f2db3bc873625626319ab3a48163b0c6185",
+    "boundary": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812"
+  },
+  "hazard_source": "https://datacatalogfiles.worldbank.org/ddh-published/0048128/3/DR0062969/Haiti_Flood_Hazard_Map_25yr_10m_res_Revised_June_2021.tif",
+  "versions": {
+    "rasterio": "1.5.0",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2",
+    "numpy": "2.4.6"
+  },
+  "blank_meaning": "No published positive depth; dry/shallow suppression versus outside model unresolved. Not confirmed dry.",
+  "capacity_weighting": false,
+  "independent_site_total": null,
+  "summaries": {
+    "generator": {
+      "mapped_records": 8,
+      "positive_depth_records": 3,
+      "blank_only_records": 5,
+      "positive_depth_and_blank_records": 0,
+      "held_identity_records": 1
+    },
+    "mounted_or_other_transformer": {
+      "mapped_records": 2,
+      "positive_depth_records": 1,
+      "blank_only_records": 1,
+      "positive_depth_and_blank_records": 0,
+      "held_identity_records": 0
+    },
+    "plant": {
+      "mapped_records": 2,
+      "positive_depth_records": 1,
+      "blank_only_records": 1,
+      "positive_depth_and_blank_records": 0,
+      "held_identity_records": 0
+    },
+    "substation": {
+      "mapped_records": 5,
+      "positive_depth_records": 4,
+      "blank_only_records": 1,
+      "positive_depth_and_blank_records": 1,
+      "held_identity_records": 0
+    },
+    "transformer": {
+      "mapped_records": 1,
+      "positive_depth_records": 1,
+      "blank_only_records": 0,
+      "positive_depth_and_blank_records": 0,
+      "held_identity_records": 0
+    }
+  },
+  "records": [
+    {
+      "id": "node/621909885",
+      "name": null,
+      "category": "substation",
+      "reporting_group": "site",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.4218158721923828,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "source_fixme: location approximate"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "fixme": "location approximate",
+        "power": "substation",
+        "source": "MINUSTAH GIS and UN Cartographic Section"
+      }
+    },
+    {
+      "id": "node/1126706590",
+      "name": null,
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "source_dates_do_not_verify_current_condition"
+      ],
+      "source_date_tags": {
+        "geometry_source_date": "25-01-11"
+      },
+      "source_tags": {
+        "attribute_source_type": "field_mission",
+        "geometry_source_date": "25-01-11",
+        "geometry_source_type": "gps",
+        "power": "generator",
+        "source": "hot_cosmha_iom"
+      }
+    },
+    {
+      "id": "node/1227254934",
+      "name": null,
+      "category": "transformer",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "1_to_lt3m",
+      "point_depth_or_polygon_max_positive_depth_m": 1.2359237670898438,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [
+        "way/106695820"
+      ],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "component_within_parent_site"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "power": "transformer",
+        "source": "hot_cosmha_iom"
+      }
+    },
+    {
+      "id": "node/1686008272",
+      "name": "Bureau EDH Saint - Marc",
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.7619471549987793,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "multiple_unverified_output_tags",
+        "source_dates_do_not_verify_current_condition"
+      ],
+      "source_date_tags": {
+        "source_date": "28/03/2012"
+      },
+      "source_tags": {
+        "cosmha": "yes",
+        "generator:output:battery_charging": "yes",
+        "generator:output:cold_air": "yes",
+        "generator:output:cold_water": "yes",
+        "generator:output:compressed_air": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:hot_air": "yes",
+        "generator:output:hot_water": "yes",
+        "generator:output:steam": "yes",
+        "generator:output:vacuum": "yes",
+        "generator:source": "gasoline",
+        "name": "Bureau EDH Saint - Marc",
+        "operator_type": "government",
+        "power": "generator",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source_date": "28/03/2012",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes",
+        "source_type_walking_paper": "yes"
+      }
+    },
+    {
+      "id": "node/1695449375",
+      "name": "Centrale ELECTRICIDeCS",
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "generator_source_method_conflict"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "generator:method": "gasification",
+        "generator:output:battery_charging": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:steam": "yes",
+        "generator:source": "diesel",
+        "name": "Centrale ELECTRICIDeCS",
+        "operator": "CIDeCS",
+        "operator_type": "community",
+        "power": "generator",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source": "Bing With Offset"
+      }
+    },
+    {
+      "id": "node/1698284554",
+      "name": null,
+      "category": "substation",
+      "reporting_group": "site",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.5932159423828125,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "source_dates_do_not_verify_current_condition"
+      ],
+      "source_date_tags": {
+        "source:date": "2012-03-30"
+      },
+      "source_tags": {
+        "cosmha": "yes",
+        "operator": "E D H",
+        "operator_type": "government",
+        "power": "substation",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source": "bing with offset",
+        "source:date": "2012-03-30",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes",
+        "source_type_walking_paper": "yes"
+      }
+    },
+    {
+      "id": "node/2152332443",
+      "name": null,
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "generator:method": "combustion",
+        "generator:output:battery_charging": "yes",
+        "generator:output:electricity": "yes",
+        "generator:source": "diesel",
+        "power": "generator"
+      }
+    },
+    {
+      "id": "node/2285222991",
+      "name": null,
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [
+        "way/49003235"
+      ],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "source_dates_do_not_verify_current_condition",
+        "component_within_parent_site"
+      ],
+      "source_date_tags": {
+        "start_date": "1980"
+      },
+      "source_tags": {
+        "generator:method": "run-of-the-river",
+        "generator:output:electricity": "3 MW",
+        "generator:source": "hydro",
+        "operator": "EDH",
+        "power": "generator",
+        "start_date": "1980"
+      }
+    },
+    {
+      "id": "node/2542389996",
+      "name": "Plantule",
+      "category": "generator",
+      "reporting_group": "held_identity_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.247344970703125,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "electricity_identity_unresolved_solar_thermal"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "generator:method": "thermal",
+        "generator:source": "solar",
+        "generator:type": "solar_thermal_collector",
+        "name": "Plantule",
+        "power": "generator"
+      }
+    },
+    {
+      "id": "node/4519232890",
+      "name": null,
+      "category": "mounted_or_other_transformer",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "pole_mounted_not_ground_equipment"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "power": "pole",
+        "transformer": "distribution"
+      }
+    },
+    {
+      "id": "node/4534476636",
+      "name": null,
+      "category": "mounted_or_other_transformer",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.5561208724975586,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "pole_mounted_not_ground_equipment"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "power": "pole",
+        "transformer": "distribution"
+      }
+    },
+    {
+      "id": "node/10560291417",
+      "name": "Point de distribution Negriel",
+      "category": "substation",
+      "reporting_group": "site",
+      "geometry_type": "Point",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "1_to_lt3m",
+      "point_depth_or_polygon_max_positive_depth_m": 1.3494186401367188,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "equipment_location: underground"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "gas_insulated": "yes",
+        "location": "underground",
+        "name": "Point de distribution Negriel",
+        "power": "substation",
+        "substation": "distribution"
+      }
+    },
+    {
+      "id": "node/14400179004",
+      "name": null,
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Point",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": null,
+      "clipped_footprint_area_m2": null,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "id": "way/49003235",
+      "name": "Centrale de Drouet",
+      "category": "plant",
+      "reporting_group": "site",
+      "geometry_type": "Polygon",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": {
+        "blank_coverage_interpretation_unresolved": 762.3260816001072,
+        "positive_below_0.09m": 0.0,
+        "0.09_to_lt1m": 0.0,
+        "1_to_lt3m": 0.0,
+        "ge3m": 0.0,
+        "valid_zero": 0.0,
+        "other_invalid_value": 0.0
+      },
+      "clipped_footprint_area_m2": 762.3260816009624,
+      "parents": [],
+      "children": [
+        "node/2285222991"
+      ],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "source_dates_do_not_verify_current_condition"
+      ],
+      "source_date_tags": {
+        "start_date": "1980"
+      },
+      "source_tags": {
+        "building": "yes",
+        "name": "Centrale de Drouet",
+        "operator": "EDH",
+        "plant:method": "water-storage",
+        "plant:output:electricity": "yes",
+        "plant:source": "hydro",
+        "power": "plant",
+        "source": "https://canaldeprovence.com/references/renovation-de-la-centrale-hydroelectrique-de-drouet/",
+        "start_date": "1980"
+      }
+    },
+    {
+      "id": "way/106695820",
+      "name": null,
+      "category": "plant",
+      "reporting_group": "site",
+      "geometry_type": "Polygon",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "1_to_lt3m",
+      "point_depth_or_polygon_max_positive_depth_m": 1.7167129516601562,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": {
+        "blank_coverage_interpretation_unresolved": 0.0,
+        "positive_below_0.09m": 0.0,
+        "0.09_to_lt1m": 0.0,
+        "1_to_lt3m": 1424.4616110439797,
+        "ge3m": 0.0,
+        "valid_zero": 0.0,
+        "other_invalid_value": 0.0
+      },
+      "clipped_footprint_area_m2": 1424.4616110458073,
+      "parents": [],
+      "children": [
+        "node/1227254934"
+      ],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "addr:city": "1re section pont tamarin belanger",
+        "amenity": "centrale_\u00e9lectrique_de_belanger",
+        "building": "industrial",
+        "building:material": "concrete",
+        "landuse": "industrial",
+        "power": "plant",
+        "source": "hot_cosmha_iom"
+      }
+    },
+    {
+      "id": "way/148503553",
+      "name": "ED'H",
+      "category": "substation",
+      "reporting_group": "site",
+      "geometry_type": "Polygon",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "0.09_to_lt1m",
+      "point_depth_or_polygon_max_positive_depth_m": 0.2910032272338867,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": {
+        "blank_coverage_interpretation_unresolved": 179.21571053086961,
+        "positive_below_0.09m": 0.0,
+        "0.09_to_lt1m": 268.07027555237573,
+        "1_to_lt3m": 0.0,
+        "ge3m": 0.0,
+        "valid_zero": 0.0,
+        "other_invalid_value": 0.0
+      },
+      "clipped_footprint_area_m2": 447.28598608508173,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "equipment_location: indoor"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "addr:street": "Rue Savanha",
+        "building": "yes",
+        "building:material": "concrete",
+        "building:roof": "metal",
+        "building_status": "medium",
+        "cosmha": "yes",
+        "location": "indoor",
+        "name": "ED'H",
+        "operator_type": "government",
+        "power": "substation",
+        "project": "OTI_HRI_COSMHA_STM020"
+      }
+    },
+    {
+      "id": "way/155851978",
+      "name": "Central Hydro-Electrique de Degence",
+      "category": "generator",
+      "reporting_group": "component_or_generator_record",
+      "geometry_type": "Polygon",
+      "positive_depth_overlap": true,
+      "deepest_positive_band": "ge3m",
+      "point_depth_or_polygon_max_positive_depth_m": 3.0710296630859375,
+      "has_blank_overlap": false,
+      "has_valid_zero_overlap": false,
+      "status": "positive_depth_overlap",
+      "area_by_class_m2": {
+        "blank_coverage_interpretation_unresolved": 0.0,
+        "positive_below_0.09m": 0.0,
+        "0.09_to_lt1m": 0.0,
+        "1_to_lt3m": 0.0,
+        "ge3m": 2.8749636254729234,
+        "valid_zero": 0.0,
+        "other_invalid_value": 0.0
+      },
+      "clipped_footprint_area_m2": 2.8749636254729234,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "multiple_unverified_output_tags",
+        "source_dates_do_not_verify_current_condition"
+      ],
+      "source_date_tags": {
+        "source_date": "19-03-2012"
+      },
+      "source_tags": {
+        "addr:street": "Route de piatre",
+        "building": "industrial",
+        "building:levels": "1",
+        "building:material": "concrete",
+        "building:roof": "metal",
+        "building_status": "good",
+        "cosmha": "yes",
+        "generator:method": "run-of-the-river",
+        "generator:output:battery_charging": "yes",
+        "generator:output:cold_air": "yes",
+        "generator:output:cold_water": "yes",
+        "generator:output:compressed_air": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:hot_air": "yes",
+        "generator:output:hot_water": "yes",
+        "generator:output:steam": "yes",
+        "generator:output:vacuum": "yes",
+        "generator:source": "hydro",
+        "name": "Central Hydro-Electrique de Degence",
+        "operator": "EDH",
+        "operator_type": "government",
+        "place:area_alternate": "Degence",
+        "power": "generator",
+        "source": "Bing  with offse",
+        "source_date": "19-03-2012",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes"
+      }
+    },
+    {
+      "id": "way/374223411",
+      "name": "Sky Lihgt Gas",
+      "category": "substation",
+      "reporting_group": "site",
+      "geometry_type": "Polygon",
+      "positive_depth_overlap": false,
+      "deepest_positive_band": null,
+      "point_depth_or_polygon_max_positive_depth_m": null,
+      "has_blank_overlap": true,
+      "has_valid_zero_overlap": false,
+      "status": "outside_mapped_flood_footprint_interpretation_unresolved",
+      "area_by_class_m2": {
+        "blank_coverage_interpretation_unresolved": 657.6779021381963,
+        "positive_below_0.09m": 0.0,
+        "0.09_to_lt1m": 0.0,
+        "1_to_lt3m": 0.0,
+        "ge3m": 0.0,
+        "valid_zero": 0.0,
+        "other_invalid_value": 0.0
+      },
+      "clipped_footprint_area_m2": 657.6779021400536,
+      "parents": [],
+      "children": [],
+      "flags": [
+        "inventory_completeness_unknown",
+        "current_operation_unverified",
+        "capacity_not_verified",
+        "substation_apartment_tag_conflict"
+      ],
+      "source_date_tags": {},
+      "source_tags": {
+        "addr:city": "Ville de Saint-Michel de l'Attalaye",
+        "addr:street": "Rue Guerrier",
+        "building": "apartments",
+        "name": "Sky Lihgt Gas",
+        "power": "substation",
+        "source": "RISSMA-H",
+        "substation": "distribution"
+      }
+    }
+  ],
+  "verification": {
+    "checked_records": 18,
+    "checks": [
+      {
+        "id": "node/621909885",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/1126706590",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/1227254934",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/1686008272",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/1695449375",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/1698284554",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/2152332443",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/2285222991",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/2542389996",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/4519232890",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/4534476636",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/10560291417",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "node/14400179004",
+        "check": "point sample agrees with indexed cell"
+      },
+      {
+        "id": "way/49003235",
+        "check": "cell intersections agree with merged zones",
+        "max_area_difference_m2": 8.55379767017439e-10,
+        "partition_residual_m2": 8.552660801797174e-10
+      },
+      {
+        "id": "way/106695820",
+        "check": "cell intersections agree with merged zones",
+        "max_area_difference_m2": 1.8276296032126993e-09,
+        "partition_residual_m2": 1.8276296032126993e-09
+      },
+      {
+        "id": "way/148503553",
+        "check": "cell intersections agree with merged zones",
+        "max_area_difference_m2": 2.0567085812217556e-09,
+        "partition_residual_m2": 1.8363834897172637e-09
+      },
+      {
+        "id": "way/155851978",
+        "check": "cell intersections agree with merged zones",
+        "max_area_difference_m2": 0.0,
+        "partition_residual_m2": 0.0
+      },
+      {
+        "id": "way/374223411",
+        "check": "cell intersections agree with merged zones",
+        "max_area_difference_m2": 1.857301867858041e-09,
+        "partition_residual_m2": 1.857301867858041e-09
+      }
+    ]
+  }
+}

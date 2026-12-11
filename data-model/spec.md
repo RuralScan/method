@@ -1,5 +1,8 @@
 # Schema spec — field-level reference
 
+**Infrastructure pilot output:** the [versioned descriptive contract](infrastructure-exposure.md) and [JSON Schema](infrastructure-exposure.schema.json) preserve source/context, asset hierarchy, units, blank-cell semantics and scoring holds. This additive output contract does not migrate the frozen T0–T7 column manifest.
+
+
 **Edition:** cite this file's full RuralScan/method Git commit, not the historical
 v0.4.1 label alone. This is a living reference in the v0.4.x lineage: it includes
 the v0.4.2 conflict outcome and later additive evidence-classification changes.

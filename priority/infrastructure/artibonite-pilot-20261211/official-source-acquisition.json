@@ -1,0 +1,84 @@
+[
+  {
+    "file": "artibonite-2018.pdf",
+    "url": "https://anarse.gouv.ht/wp-content/uploads/2018/05/Reseaux_artibonite.pdf",
+    "bytes": 1937302,
+    "sha256": "af56dff817ab67d7a75fad15cd936479415e8d908f0dec49d093f05492ce62a8",
+    "headers": {
+      "Connection": "close",
+      "Content-Type": "application/pdf",
+      "Last-Modified": "Mon, 07 May 2018 23:15:01 GMT",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "1937302",
+      "Date": "Fri, 11 Dec 2026 11:35:45 GMT",
+      "Server": "LiteSpeed",
+      "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+    }
+  },
+  {
+    "file": "sector-plan-2026.pdf",
+    "url": "https://anarse.gouv.ht/wp-content/uploads/2026/10/Plan%20de%20De%CC%81veloppement%20du%20Secteur%20E%CC%81lectrique%20en%20Hai%CC%88ti.pdf",
+    "bytes": 30689071,
+    "sha256": "147483ad21412d456a8ce076a018ba01b370c255595882a5a79b613f01e6db3d",
+    "headers": {
+      "Connection": "close",
+      "Content-Type": "application/pdf",
+      "Last-Modified": "Fri, 30 Oct 2026 13:04:06 GMT",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "30689071",
+      "Date": "Fri, 11 Dec 2026 11:35:45 GMT",
+      "Server": "LiteSpeed",
+      "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+    }
+  },
+  {
+    "file": "saint-marc-plan.pdf",
+    "url": "https://www.bukante.net/downloads/PFCSaintMarc.pdf",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "file": "gis-masterplan.html",
+    "url": "https://anarse.gouv.ht/advancing-anarses-mission-for-sustainable-energy-access-the-haiti-gis-rural-electrification-masterplan/",
+    "bytes": 128293,
+    "sha256": "2dd8484d092159f7a37c60dc00796c745cddfb2625aa395a9531549de6bc3ebc",
+    "headers": {
+      "Connection": "close",
+      "X-Powered-By": "PHP/8.4.28",
+      "set-cookie": "wordpress_google_apps_login=824598944fd95871f9e7ccd79be7dddd; path=/; secure; HttpOnly",
+      "Vary": "accept, content-type",
+      "Content-Type": "text/html; charset=UTF-8",
+      "X-Pingback": "https://anarse.gouv.ht/xmlrpc.php",
+      "Permissions-Policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+      "Link": "<https://anarse.gouv.ht/wp-json/>; rel=\"https://api.w.org/\"",
+      "Transfer-Encoding": "chunked",
+      "Date": "Fri, 11 Dec 2026 11:35:51 GMT",
+      "Server": "LiteSpeed",
+      "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+    }
+  },
+  {
+    "file": "six-deliverables.html",
+    "url": "https://anarse.gouv.ht/haiti-energy-project-six-livrables-techniques-pour-appuyer-la-planification-et-la-regulation-du-secteur-energetique/",
+    "bytes": 119112,
+    "sha256": "8b93e7f8e8df2761b5f175fc7d2b1fdb1637306e67eabffc1e8da3b737f27f2e",
+    "headers": {
+      "Connection": "close",
+      "X-Powered-By": "PHP/8.4.28",
+      "set-cookie": "wordpress_google_apps_login=076e5dd1dd628692c4eca55aadb2160a; path=/; secure; HttpOnly",
+      "Vary": "accept, content-type",
+      "Content-Type": "text/html; charset=UTF-8",
+      "X-Pingback": "https://anarse.gouv.ht/xmlrpc.php",
+      "Permissions-Policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+      "Link": "<https://anarse.gouv.ht/wp-json/>; rel=\"https://api.w.org/\"",
+      "Transfer-Encoding": "chunked",
+      "Date": "Fri, 11 Dec 2026 11:35:52 GMT",
+      "Server": "LiteSpeed",
+      "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000"
+    }
+  },
+  {
+    "file": "edh-home.html",
+    "url": "https://edh.gouv.ht/",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]

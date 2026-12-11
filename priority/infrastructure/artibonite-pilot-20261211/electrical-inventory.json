@@ -1,0 +1,860 @@
+{
+  "source": {
+    "url": "https://download.geofabrik.de/central-america/haiti-and-domrep-261210.osm.pbf",
+    "retrieved_utc": "2026-12-11T10:27:18.228887+00:00",
+    "size_bytes": 88912104,
+    "md5": "295eaad4ee3bb03232cd7ef826a837e8",
+    "sha256": "c7029b483f8ab587295b34cbd7bdf91d51fd001a3d4501fe1151fd6b1ad52ebd",
+    "headers": {
+      "Date": "Fri, 11 Dec 2026 00:05:09 GMT",
+      "Server": "Apache",
+      "Last-Modified": "Thu, 10 Dec 2026 23:45:17 GMT",
+      "ETag": "\"54cb0e8-662502af5c423\"",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "88912104",
+      "Cache-Control": "max-age=63072000, public",
+      "Content-Type": "application/octet-stream",
+      "Age": "37118",
+      "Cache-Status": "download-proxy13;hit;detail=match",
+      "Via": "1.1 download-proxy13 (squid/6.14)",
+      "Connection": "close"
+    },
+    "acquisition_note": "Independent public Geofabrik bulk route used after Overpass denied queries; no further requests to denied endpoint."
+  },
+  "boundary_sha256": "18251fc8ec3512ae47bbcf18261022ab488060c9ab98603aba59f00f785f8812",
+  "versions": {
+    "osmium": "4.4.0",
+    "shapely": "2.1.2"
+  },
+  "bulk_selected_objects_before_haiti_clip": 1004,
+  "haiti_records": 154,
+  "by_category": {
+    "generator": {
+      "count": 38,
+      "geometry_types": {
+        "Point": 26,
+        "MultiPolygon": 12
+      },
+      "departments": {
+        "Centre": 1,
+        "Nord-Ouest": 1,
+        "Artibonite": 8,
+        "Ouest": 6,
+        "Sud": 8,
+        "Nord": 7,
+        "Nord-Est": 4,
+        "Grande-Anse": 3
+      },
+      "tag_presence": {
+        "description": 3,
+        "generator:method": 16,
+        "generator:output:electricity": 16,
+        "generator:source": 26,
+        "name": 15,
+        "power": 38,
+        "highway": 2,
+        "attribute_source_type": 1,
+        "geometry_source_date": 1,
+        "geometry_source_type": 1,
+        "source": 19,
+        "date": 1,
+        "IOM:project": 1,
+        "addr:street": 2,
+        "short_name": 2,
+        "generator:output:battery_charging": 6,
+        "cosmha": 2,
+        "generator:output:cold_air": 2,
+        "generator:output:cold_water": 2,
+        "generator:output:compressed_air": 2,
+        "generator:output:hot_air": 2,
+        "generator:output:hot_water": 2,
+        "generator:output:steam": 3,
+        "generator:output:vacuum": 2,
+        "operator_type": 3,
+        "project": 2,
+        "source_date": 2,
+        "source_type_GPS": 2,
+        "source_type_imagery": 2,
+        "source_type_survey": 2,
+        "source_type_walking_paper": 1,
+        "operator": 7,
+        "addr:country": 1,
+        "amenity": 1,
+        "health_facility:bed": 1,
+        "health_facility:type": 1,
+        "level": 1,
+        "paho:commune": 1,
+        "paho:commune_id": 1,
+        "paho:department": 1,
+        "paho:district_id": 1,
+        "paho:id": 1,
+        "paho:region_id": 1,
+        "paho:type": 1,
+        "pcode": 1,
+        "phone": 1,
+        "room:type": 1,
+        "source:health_facility": 1,
+        "office": 1,
+        "operator:type": 4,
+        "start_date": 1,
+        "generator:type": 3,
+        "building": 5,
+        "name:en": 1,
+        "FIXME": 2,
+        "building:levels": 4,
+        "building:material": 4,
+        "building_status": 4,
+        "colour": 1,
+        "contact:website": 3,
+        "power_supply": 3,
+        "website": 3,
+        "building:roof": 1,
+        "place:area_alternate": 1
+      },
+      "capacity_values": [
+        {
+          "id": "node/615013280",
+          "values": {
+            "generator:output:electricity": "54 MW"
+          }
+        },
+        {
+          "id": "node/1244927738",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/1576891747",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/1681702223",
+          "values": {
+            "generator:output:battery_charging": "yes"
+          }
+        },
+        {
+          "id": "node/1686008272",
+          "values": {
+            "generator:output:battery_charging": "yes",
+            "generator:output:cold_air": "yes",
+            "generator:output:cold_water": "yes",
+            "generator:output:compressed_air": "yes",
+            "generator:output:electricity": "yes",
+            "generator:output:hot_air": "yes",
+            "generator:output:hot_water": "yes",
+            "generator:output:steam": "yes",
+            "generator:output:vacuum": "yes"
+          }
+        },
+        {
+          "id": "node/1695449375",
+          "values": {
+            "generator:output:battery_charging": "yes",
+            "generator:output:electricity": "yes",
+            "generator:output:steam": "yes"
+          }
+        },
+        {
+          "id": "node/2152332443",
+          "values": {
+            "generator:output:battery_charging": "yes",
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/2176595664",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/2214762167",
+          "values": {
+            "generator:output:battery_charging": "yes",
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/2263202045",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/2285222991",
+          "values": {
+            "generator:output:electricity": "3 MW"
+          }
+        },
+        {
+          "id": "node/2300302518",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/6653494018",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "node/14408881986",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "way/85056558",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "way/85056634",
+          "values": {
+            "generator:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "way/155851978",
+          "values": {
+            "generator:output:battery_charging": "yes",
+            "generator:output:cold_air": "yes",
+            "generator:output:cold_water": "yes",
+            "generator:output:compressed_air": "yes",
+            "generator:output:electricity": "yes",
+            "generator:output:hot_air": "yes",
+            "generator:output:hot_water": "yes",
+            "generator:output:steam": "yes",
+            "generator:output:vacuum": "yes"
+          }
+        }
+      ]
+    },
+    "mounted_or_other_transformer": {
+      "count": 33,
+      "geometry_types": {
+        "Point": 33
+      },
+      "departments": {
+        "Ouest": 31,
+        "Artibonite": 2
+      },
+      "tag_presence": {
+        "material": 1,
+        "operator": 1,
+        "power": 33,
+        "rating": 1,
+        "ref": 1,
+        "source": 13,
+        "transformer": 33,
+        "operator:type": 1
+      },
+      "capacity_values": [
+        {
+          "id": "node/2288401149",
+          "values": {
+            "rating": "37.5 kVA"
+          }
+        }
+      ]
+    },
+    "plant": {
+      "count": 8,
+      "geometry_types": {
+        "Point": 2,
+        "MultiPolygon": 6
+      },
+      "departments": {
+        "Nord": 1,
+        "Grande-Anse": 1,
+        "Nord-Ouest": 1,
+        "Artibonite": 2,
+        "Centre": 1,
+        "Nord-Est": 1,
+        "Ouest": 1
+      },
+      "tag_presence": {
+        "abandoned": 1,
+        "description": 1,
+        "generator:method": 1,
+        "generator:source": 1,
+        "generator:type": 1,
+        "operator:type": 1,
+        "plant:type": 1,
+        "power": 8,
+        "name": 2,
+        "plant:output:electricity": 4,
+        "plant:source": 4,
+        "building": 4,
+        "source": 5,
+        "operator": 1,
+        "plant:method": 3,
+        "start_date": 1,
+        "addr:city": 1,
+        "amenity": 1,
+        "building:material": 1,
+        "landuse": 1,
+        "cosmha": 1,
+        "project": 1,
+        "source_date": 1,
+        "source_type_imagery": 1
+      },
+      "capacity_values": [
+        {
+          "id": "node/4835227040",
+          "values": {
+            "plant:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "way/49003235",
+          "values": {
+            "plant:output:electricity": "yes"
+          }
+        },
+        {
+          "id": "way/162643788",
+          "values": {
+            "plant:output:electricity": "51 MW"
+          }
+        },
+        {
+          "id": "way/1501257652",
+          "values": {
+            "plant:output:electricity": "yes"
+          }
+        }
+      ]
+    },
+    "station": {
+      "count": 2,
+      "geometry_types": {
+        "Point": 1,
+        "MultiPolygon": 1
+      },
+      "departments": {
+        "Centre": 1,
+        "Nord": 1
+      },
+      "tag_presence": {
+        "cosmha_stm": 1,
+        "name": 1,
+        "power": 2,
+        "project:UNICEF_ACTED_MRR_BasArtibonite_Centre": 1,
+        "source": 2
+      },
+      "capacity_values": []
+    },
+    "substation": {
+      "count": 30,
+      "geometry_types": {
+        "Point": 9,
+        "MultiPolygon": 21
+      },
+      "departments": {
+        "Artibonite": 5,
+        "Ouest": 15,
+        "Nord-Est": 4,
+        "Nord": 4,
+        "Centre": 1,
+        "Nippes": 1
+      },
+      "tag_presence": {
+        "fixme": 1,
+        "power": 30,
+        "source": 19,
+        "Objet": 1,
+        "cosmha": 2,
+        "operator": 6,
+        "operator_type": 3,
+        "project": 2,
+        "source:date": 1,
+        "source_type_GPS": 1,
+        "source_type_imagery": 1,
+        "source_type_survey": 1,
+        "source_type_walking_paper": 1,
+        "operator:type": 5,
+        "gas_insulated": 1,
+        "location": 2,
+        "name": 7,
+        "substation": 9,
+        "access": 4,
+        "addr:country": 9,
+        "barrier": 9,
+        "area": 2,
+        "building": 8,
+        "addr:street": 4,
+        "building:material": 1,
+        "building:roof": 1,
+        "building_status": 1,
+        "construction": 1,
+        "name:en": 1,
+        "addr:city": 1,
+        "addr:housenumber": 1,
+        "damage_status": 1
+      },
+      "capacity_values": []
+    },
+    "transformer": {
+      "count": 43,
+      "geometry_types": {
+        "Point": 43
+      },
+      "departments": {
+        "Ouest": 42,
+        "Artibonite": 1
+      },
+      "tag_presence": {
+        "power": 43,
+        "source": 8
+      },
+      "capacity_values": []
+    }
+  },
+  "invalid_geometry": [],
+  "haiti_related_without_geometry": [],
+  "unlocated_bulk_candidates_country_unknown": [
+    "relation/5719974",
+    "relation/5719975",
+    "relation/5719976",
+    "relation/11123086",
+    "relation/12286727",
+    "relation/13847933",
+    "relation/15458467",
+    "relation/15458495",
+    "relation/15458604"
+  ],
+  "exact_geometry_groups": [],
+  "site_containment": [
+    {
+      "site": "way/48285344",
+      "contained": "node/617745289",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48285344",
+      "contained": "node/617745292",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48285344",
+      "contained": "node/617745298",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48397577",
+      "contained": "node/639103289",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48397577",
+      "contained": "node/639103378",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48529075",
+      "contained": "node/617745247",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48529075",
+      "contained": "node/617745248",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48868422",
+      "contained": "node/620523388",
+      "category": "transformer"
+    },
+    {
+      "site": "way/48868422",
+      "contained": "node/620523398",
+      "category": "transformer"
+    },
+    {
+      "site": "way/49003235",
+      "contained": "node/2285222991",
+      "category": "generator"
+    },
+    {
+      "site": "way/106695820",
+      "contained": "node/1227254934",
+      "category": "transformer"
+    },
+    {
+      "site": "way/162643788",
+      "contained": "node/615013280",
+      "category": "generator"
+    },
+    {
+      "site": "way/201224447",
+      "contained": "node/3846078990",
+      "category": "generator"
+    }
+  ],
+  "artibonite_records": [
+    {
+      "id": "node/621909885",
+      "category": "substation",
+      "tags": {
+        "fixme": "location approximate",
+        "power": "substation",
+        "source": "MINUSTAH GIS and UN Cartographic Section"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/1126706590",
+      "category": "generator",
+      "tags": {
+        "attribute_source_type": "field_mission",
+        "geometry_source_date": "25-01-11",
+        "geometry_source_type": "gps",
+        "power": "generator",
+        "source": "hot_cosmha_iom"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/1227254934",
+      "category": "transformer",
+      "tags": {
+        "power": "transformer",
+        "source": "hot_cosmha_iom"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/1686008272",
+      "category": "generator",
+      "tags": {
+        "cosmha": "yes",
+        "generator:output:battery_charging": "yes",
+        "generator:output:cold_air": "yes",
+        "generator:output:cold_water": "yes",
+        "generator:output:compressed_air": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:hot_air": "yes",
+        "generator:output:hot_water": "yes",
+        "generator:output:steam": "yes",
+        "generator:output:vacuum": "yes",
+        "generator:source": "gasoline",
+        "name": "Bureau EDH Saint - Marc",
+        "operator_type": "government",
+        "power": "generator",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source_date": "28/03/2012",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes",
+        "source_type_walking_paper": "yes"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/1695449375",
+      "category": "generator",
+      "tags": {
+        "generator:method": "gasification",
+        "generator:output:battery_charging": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:steam": "yes",
+        "generator:source": "diesel",
+        "name": "Centrale ELECTRICIDeCS",
+        "operator": "CIDeCS",
+        "operator_type": "community",
+        "power": "generator",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source": "Bing With Offset"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/1698284554",
+      "category": "substation",
+      "tags": {
+        "cosmha": "yes",
+        "operator": "E D H",
+        "operator_type": "government",
+        "power": "substation",
+        "project": "OTI_HRI_COSMHA_STM020",
+        "source": "bing with offset",
+        "source:date": "2012-03-30",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes",
+        "source_type_walking_paper": "yes"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/2152332443",
+      "category": "generator",
+      "tags": {
+        "generator:method": "combustion",
+        "generator:output:battery_charging": "yes",
+        "generator:output:electricity": "yes",
+        "generator:source": "diesel",
+        "power": "generator"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/2285222991",
+      "category": "generator",
+      "tags": {
+        "generator:method": "run-of-the-river",
+        "generator:output:electricity": "3 MW",
+        "generator:source": "hydro",
+        "operator": "EDH",
+        "power": "generator",
+        "start_date": "1980"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/2542389996",
+      "category": "generator",
+      "tags": {
+        "generator:method": "thermal",
+        "generator:source": "solar",
+        "generator:type": "solar_thermal_collector",
+        "name": "Plantule",
+        "power": "generator"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/4519232890",
+      "category": "mounted_or_other_transformer",
+      "tags": {
+        "power": "pole",
+        "transformer": "distribution"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/4534476636",
+      "category": "mounted_or_other_transformer",
+      "tags": {
+        "power": "pole",
+        "transformer": "distribution"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/10560291417",
+      "category": "substation",
+      "tags": {
+        "gas_insulated": "yes",
+        "location": "underground",
+        "name": "Point de distribution Negriel",
+        "power": "substation",
+        "substation": "distribution"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "node/14400179004",
+      "category": "generator",
+      "tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "Point",
+      "geometry_valid": true
+    },
+    {
+      "id": "way/49003235",
+      "category": "plant",
+      "tags": {
+        "building": "yes",
+        "name": "Centrale de Drouet",
+        "operator": "EDH",
+        "plant:method": "water-storage",
+        "plant:output:electricity": "yes",
+        "plant:source": "hydro",
+        "power": "plant",
+        "source": "https://canaldeprovence.com/references/renovation-de-la-centrale-hydroelectrique-de-drouet/",
+        "start_date": "1980"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "MultiPolygon",
+      "geometry_valid": true
+    },
+    {
+      "id": "way/106695820",
+      "category": "plant",
+      "tags": {
+        "addr:city": "1re section pont tamarin belanger",
+        "amenity": "centrale_\u00e9lectrique_de_belanger",
+        "building": "industrial",
+        "building:material": "concrete",
+        "landuse": "industrial",
+        "power": "plant",
+        "source": "hot_cosmha_iom"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "MultiPolygon",
+      "geometry_valid": true
+    },
+    {
+      "id": "way/148503553",
+      "category": "substation",
+      "tags": {
+        "addr:street": "Rue Savanha",
+        "building": "yes",
+        "building:material": "concrete",
+        "building:roof": "metal",
+        "building_status": "medium",
+        "cosmha": "yes",
+        "location": "indoor",
+        "name": "ED'H",
+        "operator_type": "government",
+        "power": "substation",
+        "project": "OTI_HRI_COSMHA_STM020"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "MultiPolygon",
+      "geometry_valid": true
+    },
+    {
+      "id": "way/155851978",
+      "category": "generator",
+      "tags": {
+        "addr:street": "Route de piatre",
+        "building": "industrial",
+        "building:levels": "1",
+        "building:material": "concrete",
+        "building:roof": "metal",
+        "building_status": "good",
+        "cosmha": "yes",
+        "generator:method": "run-of-the-river",
+        "generator:output:battery_charging": "yes",
+        "generator:output:cold_air": "yes",
+        "generator:output:cold_water": "yes",
+        "generator:output:compressed_air": "yes",
+        "generator:output:electricity": "yes",
+        "generator:output:hot_air": "yes",
+        "generator:output:hot_water": "yes",
+        "generator:output:steam": "yes",
+        "generator:output:vacuum": "yes",
+        "generator:source": "hydro",
+        "name": "Central Hydro-Electrique de Degence",
+        "operator": "EDH",
+        "operator_type": "government",
+        "place:area_alternate": "Degence",
+        "power": "generator",
+        "source": "Bing  with offse",
+        "source_date": "19-03-2012",
+        "source_type_GPS": "yes",
+        "source_type_imagery": "yes",
+        "source_type_survey": "yes"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "MultiPolygon",
+      "geometry_valid": true
+    },
+    {
+      "id": "way/374223411",
+      "category": "substation",
+      "tags": {
+        "addr:city": "Ville de Saint-Michel de l'Attalaye",
+        "addr:street": "Rue Guerrier",
+        "building": "apartments",
+        "name": "Sky Lihgt Gas",
+        "power": "substation",
+        "source": "RISSMA-H",
+        "substation": "distribution"
+      },
+      "geometry_error": null,
+      "departments": [
+        "Artibonite"
+      ],
+      "geometry_type": "MultiPolygon",
+      "geometry_valid": true
+    }
+  ]
+}

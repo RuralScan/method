@@ -5,6 +5,8 @@ summary: Define the candidate footprint, describe its people and landscape, and 
 sources:
   - method:priority/README.md
   - method:priority/infrastructure/README.md
+  - method:priority/infrastructure/2026-12-11-pilot-closeout.md
+  - method:data-model/infrastructure-exposure.md
   - method:priority/infrastructure/2026-12-10-flood-dataset-policy.md
   - methodology/modules/M1_suitability.md
   - method:priority/research/2026-11-26-biodiversity-loss-classes.md
@@ -132,6 +134,10 @@ Inspected soil-carbon and woody-biomass change products remain complementary can
 Modelled stock differences are not automatically annual emissions, and uncertainties for separate stock estimates do not establish uncertainty in their difference. Retain these qualifications before classifying or combining change. Practice-specific mitigation potential answers a different question; [[ch:m5-scorecard]] explains its use as a separate comparison. [src: method:priority/research/2026-11-26-carbon-loss-followup.md §OpenLandMap soil-carbon lead] [src: method:priority/research/2026-11-26-carbon-loss-followup.md §CTrees biomass lead]
 
 ## Infrastructure exposure and national datasets
+
+Keep electrical line kilometres, site records and generator/transformer components separate. A component inside a plant is not another independent facility. Retain held identities and approximate, indoor, underground or pole-mounted locations; flood depth at ground level does not establish equipment inundation. The Artibonite pilot preserves these flags and reports department diagnostics, not opportunity-footprint results. [src: method:priority/infrastructure/2026-12-11-pilot-closeout.md]
+
+The infrastructure output contract records source/event, scope, native units, geometry conventions, identity review and unresolved coverage. Pilot closure preserves those limitations; it does not activate a runtime binding or a numerical hotspot score. [src: method:data-model/infrastructure-exposure.md]
 
 For river flooding, the current source policy uses JRC/CEMS globally with a 20-year event (RP20), and World Bank flood depth for Haiti with a 25-year event (RP25). Show the selected source and event beside every overlay; these defaults are not a matched-event country comparison. Google historical wetness is supporting evidence, not another hazard score. [src: method:priority/infrastructure/2026-12-10-flood-dataset-policy.md §Decision and scope]
 
