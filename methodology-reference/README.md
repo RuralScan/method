@@ -16,6 +16,8 @@ is not published to Pages.
 Needs Python 3.10 or later, `uv`, and local clones of this repository, RuralScan/evidence, RuralScan/runtime
 and the producer repository. By default the build looks for them as sibling folders; set
 `RURALSCAN_EVIDENCE`, `RURALSCAN_RUNTIME`, `RURALSCAN_CIAT` or `RURALSCAN_METHOD` to point elsewhere.
+Set `RURALSCAN_OVERRIDE_EVIDENCE` to a separate evidence checkout at `OVERRIDE_REVIEW_REV`
+from `build/core.py`; the operating checkout stays at `EVIDENCE_OPERATING`.
 
 Before the first build, copy `build/people.example.txt` to `build/people.local.txt` and list the personal
 names that appear in recorded review notes. The build removes them from public pages and fails if any remain.
@@ -204,6 +206,8 @@ consolidated chapters so existing links remain usable.
 
 ## Pending override review
 
-`build/override_review.py` reads the authoritative override CSV and its generated candidate JSON at `EVIDENCE_OPERATING`. It verifies exact committed bytes and calls that revision's official validator and reference evaluator. The shared `override-review.js` view appears in the override chapter and the published dashboard. The output `data/t4-overrides.json` is a pinned review snapshot, never an accepted mapping stream. Non-pending or active candidates fail this publication path; their later publication requires an explicit lifecycle integration. No acceptance or activation control is provided.
+`build/override_review.py` reads the original override CSV plus append-only `catalogues/*/overrides.csv` additions and their generated candidate JSON at `OVERRIDE_REVIEW_REV`. The separate `RURALSCAN_OVERRIDE_EVIDENCE` checkout lets pending proposals advance without changing the operating-method pin. It verifies exact committed bytes and calls that revision's official validator and reference evaluator. The shared `override-review.js` view appears in the override chapter and the published dashboard. The output `data/t4-overrides.json` is a pinned review snapshot, never an accepted mapping stream. Non-pending or active candidates fail this publication path; their later publication requires an explicit lifecycle integration. No acceptance or activation control is provided.
+
+Source and finding status refresh from the current published evidence queue in the browser, with an observation date; unavailable refreshes explicitly retain the pinned fallback. Neither registration nor finding Keep approves a candidate. Original forest worksheets remain accessible as history, while the new combined moisture/cold proposal and independent safeguard are the current forest view.
 
 Run `python3 -m unittest discover -s build -p test_override_review.py` and `node --test build/test_override_review.cjs` in addition to the full build.

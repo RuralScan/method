@@ -29,6 +29,7 @@ METHOD = Path(
     )
 )
 EVIDENCE = Path(os.environ.get("RURALSCAN_EVIDENCE", WORKSPACE / "evidence"))
+OVERRIDE_EVIDENCE = Path(os.environ.get("RURALSCAN_OVERRIDE_EVIDENCE", EVIDENCE))
 RUNTIME = Path(os.environ.get("RURALSCAN_RUNTIME", WORKSPACE / "runtime"))
 # The producer repository (recipe tables and evidence registers at the pinned revision).
 CIAT = Path(os.environ.get("RURALSCAN_CIAT", WORKSPACE.parent / "nbs_ruralscan"))
@@ -77,12 +78,15 @@ RUNTIME_URL = f"https://github.com/RuralScan/runtime/blob/{RUNTIME_REV}/"
 # The evidence revision whose operating procedures the chapter on continuing the work describes.
 # The build must run against exactly this checkout, so that chapter's text and links agree.
 EVIDENCE_OPERATING = "75fa9d71a5746e6d8e3652c4dcb7e7e35b702175"
+# Review-only candidate publication can advance independently of the operating-method pin.
+OVERRIDE_REVIEW_REV = "b5846cbf093b6f22f58c50ebe1a6013ea4fb117a"
 # The producer revision at which its evidence records became read-only (the retirement marker).
 CIAT_RETIRED = "4d53620f7a9f0f17a42a007fa0a653e5ed55c519"
 CIAT_RETIRED_URL = f"https://github.com/CIAT/nbs_ruralscan/blob/{CIAT_RETIRED}/"
 REPO_URLS = {
     "method:": METHOD_URL,
     "evidence:": EVIDENCE_URL,
+    "override-review:": f"https://github.com/RuralScan/evidence/blob/{OVERRIDE_REVIEW_REV}/",
     "runtime:": RUNTIME_URL,
     "retired:": CIAT_RETIRED_URL,
 }
@@ -799,7 +803,7 @@ def page(
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{FONTS}" rel="stylesheet">
 <link rel="stylesheet" href="review-mode.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={VERSION}">
 <script>{THEME_SCRIPT}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
