@@ -80,3 +80,7 @@ Completed the electrical follow-up: Section 3.5 Flood now contains a separate fu
 ## 2026-12-11 — Keep electrical presentation a mock-up
 
 Pete clarified that no actual case study is needed. Removed the Artibonite diagnostic, real counts and record table from 3.5. Kept the electrical reporting categories and expandable example uncertainty states. The real diagnostic remains owned by the critical-infrastructure work; it is not part of the visual-method presentation.
+
+## 2026-12-11 — Electrical maps and illustrative counts
+
+Added electrical sites and generator/component categories to the same small-multiple maps, table and infographic as other infrastructure. Both use deterministic invented per-cell record counts, the shared opportunity mask and existing depth filters. Legends and count cards say mock-up data. Sites and components remain separate, with no unique-facility sum or capacity inference. Real Artibonite results remain excluded.

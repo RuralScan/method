@@ -6,11 +6,16 @@ const assets = [
  {name:'Schools',unit:'school records',symbol:'square',cuts:[1,3],labels:['0','1','2–3','4+'],color:'#174f46'},
  {name:'Health facilities',unit:'health-facility records',symbol:'cross',cuts:[1,2],labels:['0','1','2','3+'],color:'#174f46'},
  {name:'Population',unit:'people',symbol:'none',cuts:[100,500],labels:['0','1–100','101–500','501+'],color:'#174f46'},
- {name:'Mapped electricity routes',unit:'km',symbol:'power',cuts:[1,3],labels:['0','>0–1','>1–3','>3'],color:'#773d8e'}
+ {name:'Mapped electricity routes',unit:'km',symbol:'power',cuts:[1,3],labels:['0','>0–1','>1–3','>3'],color:'#773d8e'},
+ {name:'Electrical sites',unit:'site records',symbol:'site',cuts:[1,2],labels:['0','1','2','3+'],color:'#773d8e'},
+ {name:'Generators and components',unit:'component records',symbol:'component',cuts:[1,3],labels:['0','1','2–3','4+'],color:'#773d8e'}
 ];
 function amount(cell,index){
  if(cell.depth==='water') return 0;
  const n=Math.abs(Math.imul(cell.i+31,73856093)^Math.imul(cell.j+17,19349663)^Math.imul(index+3,83492791))>>>0;
+ // Sparse, invented electrical records for layout demonstration only.
+ if(index===5) return n%11<2?1+n%3:0;
+ if(index===6) return n%9<2?1+n%5:0;
  if(index===3) return n%5===0?0:20+(n%980);
  if(n%7>2) return 0;
  if(index===0 || index===4) return (1+n%45)/10;

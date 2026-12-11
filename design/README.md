@@ -101,3 +101,5 @@ The archived v2.2.1 visual-method surface is copied into this method-owned revie
 ### Electrical infrastructure mock-up
 
 [Electrical sites and components](visual-method/03-opportunity.html?tab=5#electrical-mockup) demonstrates reporting categories and uncertainty states only. Real Artibonite diagnostic results were removed from the visual methodology at Pete’s request. No actual asset counts, record IDs or department results appear in this panel.
+
+Electrical sites and generators/components now have illustrative per-cell maps, legends and count summaries alongside roads, schools and other assets. All values are invented mock-up records, not an actual inventory. Both categories share opportunity-space selection and depth filters; site/component counts remain separate.

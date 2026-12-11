@@ -54,7 +54,7 @@ test('exposure summary filters cells without treating unknown exposure as zero',
  const all = display.summary(cells,['low','medium','high']);
  const low = display.summary(cells,['low','low']);
  const none = display.summary(cells,[]);
- assert.deepEqual(all.map(r=>r.unit),['km','school records','health-facility records','people','km']);
+ assert.deepEqual(all.map(r=>r.unit),['km','school records','health-facility records','people','km','site records','component records']);
  all.forEach((row,index)=>{
   const round=n=>Math.round(n*10)/10;
   assert.equal(row.selected,round(cells.slice(0,3).reduce((n,c)=>n+display.amount(c,index),0)));
