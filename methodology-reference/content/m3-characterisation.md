@@ -1,10 +1,12 @@
 ---
-title: "M3: Classifying the opportunity space"
+title: "M3: Opportunity space and infrastructure exposure"
 slug: m3-characterisation
-summary: Describe people, production and environmental concerns within candidate areas without confusing context with priority or benefit.
+summary: Define the candidate footprint, describe its people and landscape, and inspect infrastructure exposure before prioritisation.
 sources:
   - method:priority/README.md
   - method:priority/infrastructure/README.md
+  - method:priority/infrastructure/2026-12-10-flood-dataset-policy.md
+  - methodology/modules/M1_suitability.md
   - method:priority/research/2026-11-26-biodiversity-loss-classes.md
   - method:priority/conservation/README.md
   - method:priority/research/2026-11-26-soil-erosion-binding.md
@@ -27,7 +29,13 @@ sources:
 
 ## Question this module answers
 
-Module 3 (M3) describes who and what lies within the opportunity space: rural people, production systems, environmental conditions and development concerns. It supplies context and eligible priority indicators to M4. It does not rank areas or estimate the benefits an intervention would cause. [src: methodology/modules/M3_characterisation.md §2]
+Module 3 (M3) describes who and what lies within the opportunity space: rural people, production systems, environmental conditions, development concerns and mapped infrastructure exposed to hazards. It supplies context and eligible priority indicators to M4. It does not rank areas or estimate the benefits an intervention would cause. [src: methodology/modules/M3_characterisation.md §2]
+
+## Define the opportunity space
+
+Start with the family-level result from [[ch:m1-suitability|How suitability is calculated]]. Record which scored locations qualify for the candidate footprint, with the selection rule and class boundaries. Keep excluded and unknown locations separate. Report the footprint in its valid unit: a candidate corridor or applicability zone is not automatically plantable area. [src: methodology/modules/M1_suitability.md §6.8 Classification & fingerprint extraction] [src: methodology/T4_generation_method.md §2.4 Spatial product type & the resolution trap]
+
+State the rule used to select candidate areas and any display-class boundaries. Relative classes describe a location's position within a reference area; they are not universal thresholds of success. Changing the area or class breaks can change a relative shortlist. Keep excluded and unknown cells visible as separate states. [src: methodology/modules/M1_suitability.md §6.8 Classification & fingerprint extraction] [src: method:handbook/implement-a-scan.md §2. Run and interpret the first pass]
 
 ## From opportunity space to priority
 
@@ -124,6 +132,12 @@ Inspected soil-carbon and woody-biomass change products remain complementary can
 Modelled stock differences are not automatically annual emissions, and uncertainties for separate stock estimates do not establish uncertainty in their difference. Retain these qualifications before classifying or combining change. Practice-specific mitigation potential answers a different question; [[ch:m5-scorecard]] explains its use as a separate comparison. [src: method:priority/research/2026-11-26-carbon-loss-followup.md §OpenLandMap soil-carbon lead] [src: method:priority/research/2026-11-26-carbon-loss-followup.md §CTrees biomass lead]
 
 ## Infrastructure exposure and national datasets
+
+For river flooding, the current source policy uses JRC/CEMS globally with a 20-year event (RP20), and World Bank flood depth for Haiti with a 25-year event (RP25). Show the selected source and event beside every overlay; these defaults are not a matched-event country comparison. Google historical wetness is supporting evidence, not another hazard score. [src: method:priority/infrastructure/2026-12-10-flood-dataset-policy.md §Decision and scope]
+
+Intersect the actual opportunity footprint, mapped inventory and selected hazard. Retain raw depth and separate assessed exposure from unresolved coverage. A blank hazard cell is not automatically dry, and an absent inventory is not zero infrastructure. The overlay describes existing exposure; it does not alter structural suitability or show that the proposed NbS would protect those assets. [src: method:priority/infrastructure/2026-12-10-flood-dataset-policy.md §Opportunity space: presentation contract]
+
+Infrastructure can be requested as an optional priority in [[ch:m4-hotspots]], subject to comparable coverage, a declared denominator, an accepted transformation and checks against double-counting core flooding. Until those conditions are met, no numerical contribution is calculated. [[ch:m2b-project-risk]] remains the separate screen for risk to the proposed investment. [src: method:priority/infrastructure/2026-12-10-flood-dataset-policy.md §Optional hotspot priority: presentation and eligibility]
 
 Roads, power lines, buildings, schools and health facilities may be overlaid with the selected hazards for desk scoping. Report mapped, assessed, potentially exposed and unassessed assets with their source dates and spatial coverage. Exposure does not establish damage, service disruption or protection by an NbS. Building footprints do not identify occupants or critical services, and mapped line length does not establish electricity-network capacity. [src: method:priority/infrastructure/README.md]
 

@@ -14,6 +14,22 @@ An override records a deliberate relationship when pooling literature claims wou
 
 The records below are pending review inputs. They do not change accepted mappings, activate a dataset binding or alter opportunity hectares. The same pinned records appear in the dashboard's Rule overrides view. Historical analytical tables and current finding reviews keep their separate editions. [src: evidence:suitability/overrides/README.md §Dashboard and methods integration]
 
+## Context evidence before a global fallback
+
+The proposed selection policy works per limiting process. First use an accepted relationship whose family, target ecosystem, establishment pathway, environmental domain, measurement definition and spatial support match the scan. Otherwise retain an accepted relationship already demonstrated to transfer across that domain. Consider an approved global fallback only after recording why neither applies. Geographic proximity alone does not establish fit; transferable slope or soil relationships do not need automatic overrides.
+
+Missing inputs, unresolved context, equally specific conflicts and scientific holds are not evidence-domain mismatch. They cannot silently trigger fallback. A more favourable fallback score is not a reason to discard applicable evidence. This precedence policy still requires method and runtime adoption; it is not a claim that a selector is implemented. Any future replacement must identify exact mapping IDs and scientific-content hashes, retain evidence and history, and pass the existing scientific acceptance route.
+
+### Forest restoration: three separate reviews
+
+[Open the forest-restoration reviews in the dashboard](https://ruralscan.github.io/method/dashboard.html#overrides/forest_restoration). The [specialist review and behavior cases](https://github.com/RuralScan/evidence/blob/b3d25f1/suitability/overrides/reviews/forest-restoration-2026-12-11/README.md) explain the proposed scope and approval evidence. These non-executable worksheets are linked explicitly below; they are not typed candidates and synthesis does not discover them automatically.
+
+- **Cold component:** pending transfer review. A high cold membership does not establish adequate water, ecological appropriateness, full climate suitability or opportunity hectares.
+- **Moisture component:** calibration held. No numerical forest curve is approved; agroforestry, farmer-managed regeneration and historical carbon-project aridity thresholds cannot be inherited automatically. Unknown moisture remains unknown combined support, while known independent exclusions remain reportable.
+- **Ecosystem safeguard:** the existing planting no-conversion principle remains adopted. Spatial binding and explicit application to regeneration are pending. The safeguard applies independently of both local and global climate rules. Natural open ecosystems must be distinguished from degraded former forest now grass-covered; appropriate forested-wetland recovery remains possible. No blanket grassland or wetland mask is adopted.
+
+Report unknown and conditional areas separately, without automatic eligible hectares or adding overlapping planting and regeneration footprints. Scientific acceptance, spatial binding, context selection and runtime integration remain distinct decisions. The worksheet records exact scope, mechanisms, source claims, analyst choices, bindings, unknown behavior and approval gaps.
+
 ## Four distinct decisions
 
 Table: Decisions between a pending rule and an active spatial calculation.

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "peter-steward",
+    "name": "Peter Steward",
+    "role": "Methodology and project coordination.",
+    "group": "alliance",
+    "profile": "https://alliancebioversityciat.org/who-we-are/peter-steward",
+    "image": "assets/team/peter-steward.jpg"
+  },
+  {
+    "id": "namita-joshi",
+    "name": "Namita Joshi",
+    "role": "Variable content, NbS responses and implementation guidance.",
+    "group": "alliance",
+    "profile": "https://alliancebioversityciat.org/who-we-are/namita-joshi",
+    "image": "assets/team/namita-joshi.jpg"
+  },
+  {
+    "id": "brayden-youngberg",
+    "name": "Brayden Youngberg",
+    "role": "Climate and project-risk methodology.",
+    "group": "alliance",
+    "profile": "https://alliancebioversityciat.org/who-we-are/brayden-youngberg",
+    "image": "assets/team/brayden-youngberg.jpg"
+  },
+  {
+    "id": "diego-agudelo",
+    "name": "Diego Agudelo",
+    "role": "Technical implementation.",
+    "group": "alliance",
+    "profile": "https://github.com/dagudelo30",
+    "image": "assets/team/diego-agudelo.jpg"
+  },
+  {
+    "id": "dinara-akhmetova",
+    "name": "Dinara Akhmetova",
+    "role": "Senior Natural Resources Management Specialist; Program Manager, NBS Invest.",
+    "group": "bank",
+    "profile": "https://www.linkedin.com/in/dinakhmetova/",
+    "image": "assets/team/dinara-akhmetova.jpg"
+  },
+  {
+    "id": "laurent-frapaise",
+    "name": "Laurent Xavier Frapaise",
+    "role": "World Bank counterpart and methodological review.",
+    "group": "bank",
+    "profile": "https://www.linkedin.com/in/laurent-frapaise/",
+    "image": "assets/team/laurent-frapaise.jpg"
+  },
+  {
+    "id": "hannes-gaisberger",
+    "name": "Hannes Gaisberger",
+    "role": "Advisory team.",
+    "group": "advisory",
+    "profile": "https://alliancebioversityciat.org/who-we-are/hannes-gaisberger",
+    "image": "assets/team/hannes-gaisberger.jpg"
+  },
+  {
+    "id": "sarah-k-jones",
+    "name": "Sarah Jones",
+    "role": "Advisory team.",
+    "group": "advisory",
+    "profile": "https://alliancebioversityciat.org/who-we-are/sarah-k-jones",
+    "image": "assets/team/sarah-k-jones.jpg"
+  },
+  {
+    "id": "chris-j-kettle",
+    "name": "Chris Kettle",
+    "role": "Advisory team.",
+    "group": "advisory",
+    "profile": "https://alliancebioversityciat.org/who-we-are/chris-j-kettle",
+    "image": "assets/team/chris-j-kettle.jpg"
+  },
+  {
+    "id": "evert-thomas",
+    "name": "Evert Thomas",
+    "role": "Advisory team.",
+    "group": "advisory",
+    "profile": "https://alliancebioversityciat.org/who-we-are/evert-thomas",
+    "image": "assets/team/evert-thomas.jpg"
+  }
+]

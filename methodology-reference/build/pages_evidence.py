@@ -134,7 +134,8 @@ def source_page(source):
             ),
         ]
     )
-    body = facts
+    body = ('<p class="callout">Historical recipe-edition source record. Current findings and official review statuses are in '
+            + link("evidence-findings.html?node=&lane=all&state=all&relation=included&q=" + sid, "the live evidence base") + '.</p>' + facts)
     if rows:
         items = "".join(
             f"<li>{link(r['file'], code(r['id']))} <small>{esc(TABLE_NAMES[r['table']])}</small></li>"
@@ -198,13 +199,13 @@ def source_page(source):
     )
     page(
         source_file(sid),
-        "evidence-base.html",
+        "editions.html",
         sid,
         body,
         crumbs=[
             ("evidence-base.html", "Evidence base"),
             ("evidence-findings.html", "Browse collected findings"),
-        ("sources.html", "Sources"),
+        ("edition-sources.html", "Historical sources"),
             ("", sid),
         ],
         lead=esc(source.get("citation") or ""),
@@ -215,8 +216,8 @@ def build():
     SIDE["evidence-base.html"] = [
         ("evidence-base.html", "Get and use the data"),
         ("evidence-findings.html", "Browse findings"),
-        ("data-guide.html", "Field guide and joins"),
-        ("data-queries.html", "Query the data"),
+
+
         ("evidence-counts.html", "Counts and definitions"),
         ("sources.html", "Sources"),
         ("searches.html", "Search records"),
@@ -495,9 +496,9 @@ def build():
         )
     )
     page(
-        "sources.html",
-        "evidence-base.html",
-        "Sources",
+        "edition-sources.html",
+        "editions.html",
+        "Historical sources",
         body,
         crumbs=[("evidence-base.html", "Evidence base"), ("", "Sources")],
         lead=f"{len(rows)} registered sources.",
@@ -577,10 +578,16 @@ def build():
         )
     )
     page(
-        "searches.html",
-        "evidence-base.html",
-        "Search records",
+        "edition-searches.html",
+        "editions.html",
+        "Historical search records",
         body,
         crumbs=[("evidence-base.html", "Evidence base"), ("", "Search records")],
         lead=f"{len(rows)} recorded searches with their protocols.",
     )
+
+    import pages_coverage
+    for filename, title, kind in [('sources.html', 'Current sources', 'sources'), ('searches.html', 'Current search records', 'searches')]:
+        body = pages_coverage.pin_note() + pages_coverage.live_table(kind, title)
+        body += '<p>' + link('edition-' + filename, 'Historical recipe-edition archive') + '</p>'
+        page(filename, 'evidence-base.html', title, body, lead='Read directly from the current evidence base. Reload to refresh.')

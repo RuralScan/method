@@ -142,3 +142,8 @@ jobs:
         run: node methodology-reference/build/test_review_coverage.cjs "$RUNNER_TEMP/reference-site"
       - name: Check practice definitions, evidence navigation and historical links
         run: python methodology-reference/build/test_practice_navigation.py "$RUNNER_TEMP/reference-site"
+
+      - name: Check live evidence counting semantics
+        run: node methodology-reference/build/test_live_coverage.cjs
+      - name: Check visual-method links, acceptance gates and caption scopes
+        run: python methodology-reference/build/test_method_connections.py "$RUNNER_TEMP/reference-site"

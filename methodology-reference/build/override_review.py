@@ -103,8 +103,10 @@ def payload(repo, revision):
 
 def build():
     import core
+    import forest_review
 
     model = payload(core.EVIDENCE, core.EVIDENCE_OPERATING)
+    model['review_worksheets'] = forest_review.payload()
     core.FILES["data/t4-overrides.json"] = json.dumps(model, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     for name in ("override-review.js", "override-review.css"):
         core.FILES[name] = Path(__file__).with_name(name).read_text()
@@ -119,10 +121,10 @@ def build():
     core.PAGES[target] = core.PAGES[target].replace(placeholder, placeholder + mount)
     # Discoverability follows actual scope, including a candidate naming several practices.
     # Keep the existing chapter as the methods home; do not create a competing catalogue.
-    practices = sorted({scope["nbs_id"] for item in model["records"] for scope in item["candidate"]["profile"]["scope"]})
+    practices = sorted({scope["nbs_id"] for item in model["records"] for scope in item["candidate"]["profile"]["scope"]} | {'forest_restoration'})
     for target in [f"practice-{practice}.html" for practice in practices] + ["ch-m1-suitability.html", "ch-suitability-synthesis.html", "ch-t4-overrides.html"]:
         note = ('<aside class="callout" aria-label="Proposed suitability rules"><p><strong>Proposed suitability rule overrides.</strong> '
-                + core.link(core.live("overrides"), "Open rules, evidence and approval status in the dashboard")
+                + core.link(core.live("overrides") + ("/forest_restoration" if target == "practice-forest_restoration.html" else ""), "Open rules, evidence and approval status in the dashboard")
                 + '. Relationships remain pending and inactive. '
                 + (core.link("ch-t4-overrides.html", "Read the override method") + '.' if target != "ch-t4-overrides.html" else '')
                 + '</p></aside>')

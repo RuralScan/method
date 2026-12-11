@@ -25,10 +25,10 @@ METHOD_CH = [
     "scoping-walkthrough",
     "m0-setup",
     "m1-suitability",
+    "m3-characterisation",
     "farming-systems-and-data",
     "m2-climate-risk",
     "m2b-project-risk",
-    "m3-characterisation",
     "m4-hotspots",
     "m5-scorecard",
     "m6-handoff",
@@ -160,12 +160,17 @@ def _locate(target):
     return CIAT_URL + target, target
 
 
-def _src(match):
+def _src(match, references):
     target = match.group(1).strip()
     section = (match.group(2) or "").strip()
     href, label = _locate(target)
-    tail = f" §{esc(section)}" if section else ""
-    return f'<cite class="src"><a href="{esc(href)}">{esc(label.split("/")[-1])}</a>{tail}</cite>'
+    key = (target, section)
+    if key not in references:
+        references.append(key)
+    number = references.index(key) + 1
+    title = label + (" §" + section if section else "")
+    return (f'<sup class="source-ref"><a href="#source-{number}" '
+            f'aria-label="Source {number}: {esc(title)}" title="{esc(title)}">[{number}]</a></sup>')
 
 
 def _wiki(match, slug):
@@ -249,6 +254,7 @@ def chapter_body(slug):
     if leftover:
         PROBLEMS.append(f"{slug}: unresolved directives {leftover[:3]}")
     inline = {}
+    references = []
 
     def keep(html):
         key = f"XXINLINE{len(inline)}XX"
@@ -257,7 +263,7 @@ def chapter_body(slug):
 
     raw = re.sub(r"\[\[([^\]]+)\]\]", lambda m: keep(_wiki(m, slug)), raw)
     raw = re.sub(
-        r"\[src:\s*([^\]§]+?)\s*(?:§\s*([^\]]+))?\]", lambda m: keep(_src(m)), raw
+        r"\[src:\s*([^\]§]+?)\s*(?:§\s*([^\]]+))?\]", lambda m: keep(_src(m, references)), raw
     )
     md = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists"],
@@ -277,13 +283,19 @@ def chapter_body(slug):
     )
     toc = [(t["id"], t["name"]) for t in md.toc_tokens if t["level"] == 2]
     sources = meta.get("sources_list") or []
-    if sources:
+    if references or sources:
         items = []
-        for s in sources:
-            items.append(
-                f'<li><a href="{esc(_locate(s)[0])}"><code>{esc(s)}</code></a></li>'
-            )
-        html += f'<h2 id="chapter-sources">Sources for this chapter</h2><ul class="sources">{"".join(items)}</ul>'
+        for number, (target, section) in enumerate(references, 1):
+            href, label = _locate(target)
+            tail = f" §{esc(section)}" if section else ""
+            items.append(f'<li id="source-{number}"><a href="{esc(href)}">{esc(label)}</a>{tail}</li>')
+        html += '<h2 id="chapter-sources">Sources for this chapter</h2>'
+        if items:
+            html += f'<ol class="sources">{"".join(items)}</ol>'
+        additional = [s for s in sources if s not in {target for target, _ in references}]
+        if additional:
+            html += '<details><summary>Additional source files</summary><ul class="sources">' + ''.join(
+                f'<li><a href="{esc(_locate(s)[0])}">{esc(s)}</a></li>' for s in additional) + '</ul></details>'
         toc.append(("chapter-sources", "Sources for this chapter"))
     return html, toc
 

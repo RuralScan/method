@@ -64,10 +64,12 @@ from core import (
     words,
 )
 from core import family_name as core_family_name
+from visual_method import stage_gallery, MODULE_SCREENS, chapter_visual, infrastructure_visual
+from nbs_reading import reading_block
 
 MODULES = [
     ("M0", "Setup and scope", "m0-setup", ["T0", "T1", "T7"]),
-    ("M1", "Suitability to opportunity space", "m1-suitability", ["T1", "T4", "T7"]),
+    ("M1", "Suitability calculation", "m1-suitability", ["T1", "T4", "T7"]),
     ("M2", "Climate risk to livelihoods", "m2-climate-risk", ["T1", "T2"]),
     ("M2b", "Project disaster risk screen", "m2b-project-risk", ["T2", "T3"]),
     ("M3", "Opportunity-space characterisation", "m3-characterisation", ["T1", "T5"]),
@@ -184,27 +186,27 @@ def live_pins():
 
 def stages_block():
     """The seven stages of the visual methodology, each with its screen and its chapter."""
-    items = "".join(
-        f"<li><strong>{esc(name)}</strong> {link(VISUAL_URL + screen, 'screen')} · "
-        f"{link(chapter_file(slug_), 'method')}</li>"
-        for screen, name, slug_ in STAGES
-    )
     return (
-        "<p>The same method is also shown as seven stages a task team would walk through, in the "
-        f"{link(VISUAL_URL + 'index.html', 'visual methodology')}: an interactive mock-up of what a full "
-        "realisation of the method could look like. Every number and map on its screens is example data, "
-        "not a result. "
+        '<h2 id="visual-method">Follow the method on screen</h2>'
+        '<p><strong>Two views of the same method:</strong> the chapters explain how each analysis works; '
+        'the visual method shows how a task team would use it. Open a screen below, then follow its '
+        'chapter links to inspect the inputs, rules and limits. Stage numbers describe the user journey; '
+        'M0–M6 identify analytical modules, so they are not a one-to-one numbering scheme.</p>'
+        '<p class="notice"><strong>Illustrative screens, not results.</strong> These captures show visual '
+        'methodology v2.2.1 on 11 December 2026. Every map and number is example data. The linked screens '
+        'may change; the written chapters govern the method.</p>'
+        + stage_gallery(STAGES, VISUAL_URL)
+        + '<p>'
         f"{link(chapter_file('scoping-walkthrough'), 'The scoping walkthrough')} follows the stages one by one, "
         "links each to the chapter behind it and records where the screens and the written specification differ. "
         f"{link(chapter_file('implementing-the-method'), 'Implementing the method')} states what any software "
         f"implementation must respect and points to the {link(RUNTIME_URL + 'README.md', 'runtime repository')}.</p>"
-        f'<ol class="pipeline">{items}</ol>'
     )
 
 
 def flow_figure():
     """Module flow. Geometry is fixed; labels and links come from MODULES."""
-    w, h, bw, bh = 1080, 320, 158, 76
+    w, h, bw, bh = 1080, 350, 158, 104
     main = ["M0", "M1", "M3", "M4", "M5", "M6"]
     x = {m: 14 + i * 178 for i, m in enumerate(main)}
     y1, y2 = 36, 214
@@ -213,7 +215,7 @@ def flow_figure():
     pos["M2"] = (x["M3"] + 90, y2)
     info = {m[0]: m for m in MODULES}
     out = [
-        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="flow-t flow-d" class="flow">',
+        f'<svg viewBox="0 0 {w} {h}" role="group" aria-labelledby="flow-t flow-d" class="flow">',
         '<title id="flow-t">How the modules connect</title>',
         (
             '<desc id="flow-d">Setup feeds suitability, which produces the opportunity space. The opportunity space is characterised, '
@@ -259,10 +261,15 @@ def flow_figure():
             for i, t in enumerate(lines[:2])
         )
         out.append(
-            f'<a href="{chapter_file(slug_)}"><g class="mod"><rect x="{px}" y="{py}" width="{bw}" height="{bh}" rx="6"/>'
+            f'<g class="mod"><rect x="{px}" y="{py}" width="{bw}" height="{bh}" rx="6"/>'
+            f'<a href="{chapter_file(slug_)}" aria-label="{mid}: {esc(name)} chapter">'
+            f'<rect class="link-hit" x="{px + 6}" y="{py + 5}" width="{bw - 12}" height="52"/>'
             f'<text x="{px + 10}" y="{py + 19}" class="mid">{esc(mid)}</text>'
             f'<text x="{px + 10}" y="{py + 35}" class="mname">{label}</text>'
-            f'<text x="{px + 10}" y="{py + 66}" class="mtab">{esc(" · ".join(tables))}</text></g></a>'
+            f'</a><text x="{px + 10}" y="{py + 66}" class="mtab">{esc(" · ".join(tables))}</text>'
+            f'<a href="{VISUAL_URL + MODULE_SCREENS[mid]}" aria-label="Visual method for {mid}: {esc(name)}">'
+            f'<rect class="link-hit" x="{px + 6}" y="{py + 76}" width="{bw - 12}" height="24"/>'
+            f'<text x="{px + 10}" y="{py + 90}" class="visual-link">Visual method ↗</text></a></g>'
         )
     out.append("</svg>")
     return "".join(out)
@@ -299,6 +306,12 @@ def pilot_pin():
 def chapter_pages(section, slugs, number):
     for i, slug_ in enumerate(slugs):
         html, toc = chapter_body(slug_)
+        if section == "method.html":
+            html = chapter_visual(slug_, VISUAL_URL) + html
+            toc = [("visual-method-screen", "See this in the visual method"), *toc]
+            if slug_ == "m3-characterisation":
+                marker = '<h2 id="infrastructure-exposure-and-national-datasets">Infrastructure exposure and national datasets</h2>'
+                html = html.replace(marker, marker + infrastructure_visual())
         nav = []
         if i:
             nav.append(
@@ -428,57 +441,62 @@ STAGE_TEXT = [
 ]
 
 
-# Who does each evidence step and what it leaves behind, in the order of EVIDENCE_STEPS.
+# Finding review, scientific acceptance and runtime activation are distinct decisions.
 EVIDENCE_FLOW = [
-    (
-        "discovery",
-        "An AI system, to a recorded protocol. People settle borderline papers.",
-        "A search record",
-    ),
-    (
-        "acquisition",
-        "An AI system. Identity is checked automatically; people check what a tool cannot.",
-        "A verified source file",
-    ),
-    (
-        "extraction",
-        "An AI system. Every quote and number is checked automatically.",
-        "A finding, with its quote and page",
-    ),
-    (
-        "review-and-quality",
-        "Automated/AI checks on every extracted finding; human review recorded separately.",
-        "A reviewed finding",
-    ),
-    (
-        "compiling-evidence",
-        "T4: agent synthesis and scientific review, followed by validation and packaging. Published rows retain their historical provenance.",
-        "A row of a rule table",
-    ),
+    ("discovery", "Search", "Search to a recorded protocol; people settle borderline sources.",
+     "AI-assisted search and human screening", "A search record"),
+    ("acquisition", "Collect", "Obtain the source, confirm its identity and file an accessible copy.",
+     "Automated identity checks; people resolve access or identity gaps", "A verified source file"),
+    ("extraction", "Extract", "Record each finding with its exact quote, locator and scope.",
+     "AI extraction with automated checks", "A finding with source provenance"),
+    ("review-and-quality", "Check and review findings", "Automated/AI quality checks and human Keep, Drop or Query decisions remain separate. Unresolved holds stay visible.",
+     "Automated checks plus recorded human finding review", "Findings with explicit check and review states"),
+    ("compiling-evidence", "Synthesise and contextualise", "Group compatible evidence; assess dependence, disagreement and transfer to the target family and geography. Record assumptions and unresolved gaps.",
+     "Agent proposals, with human judgement on applicability", "A scoped proposal, not an accepted rule"),
+    ("suitability-synthesis", "Review and accept rules", "Assess the exact interpretation, response and scope. Finding Keep does not approve a curve, an exclusion or its transfer.",
+     "Explicit human scientific acceptance of the versioned T4 or T3/T6 proposal", "Accepted decisions, with queries and holds kept separate"),
+    ("implementing-the-method", "Validate and package", "Check and encode accepted decisions without inventing missing values. Runtime support and activation remain separate requirements.",
+     "Deterministic validation and packaging", None),
 ]
 
 
 def evidence_flow():
-    """The evidence steps in order: what happens, who does it and what each step leaves."""
+    """Current proposal route, with a visible human gate and a real application endpoint."""
     steps = []
-    for (name, text_, _tip, _href), (slug_, by, leaves) in zip(
-        EVIDENCE_STEPS, EVIDENCE_FLOW, strict=True
-    ):
-        first = EVIDENCE_CH.index(slug_) + 1
-        last = len(EVIDENCE_CH) if slug_ == "compiling-evidence" else first
-        number = f"3.{first}" if first == last else f"3.{first} to 3.{last}"
+    for slug_, name, text_, by, leaves in EVIDENCE_FLOW:
+        chapters = EVIDENCE_CH if slug_ in EVIDENCE_CH else METHOD_CH
+        section = 3 if slug_ in EVIDENCE_CH else 2
+        number = f"{section}.{chapters.index(slug_) + 1}"
+        extra = ""
+        if slug_ == "compiling-evidence":
+            extra = ('<aside class="override-branch"><strong>Proposed T4 overrides enter here.</strong> '
+                     'Record the relationship, source evidence, analyst choices, exact scope and replacements. '
+                     'They pass through the same scientific acceptance gate; pending, held or retired candidates '
+                     'cannot alter active rules. '
+                     + link(chapter_file('t4-overrides'), 'Inspect pending overrides') + '.</aside>')
+        if slug_ == "suitability-synthesis":
+            extra = '<p class="flow-detail">Separate routes: ' + link(chapter_file('suitability-synthesis'), 'T4 suitability') + ' · ' + link(chapter_file('effect-synthesis'), 'T3/T6 effects') + '.</p>'
+        handoff = (f'<p class="ehand"><span class="elab">record</span><span class="erec">{esc(leaves)}</span></p>' if leaves else '')
         steps.append(
             f'<li><div class="estep"><p class="ename"><span class="mnum">{number}</span>'
-            f"<b>{link(chapter_file(slug_), esc(name))}</b></p><p>{esc(text_)}</p>"
-            f'<p><span class="elab">Done by</span>{esc(by)}</p></div>'
-            f'<p class="ehand"><span class="elab">leaves</span><span class="erec">{esc(leaves)}</span></p></li>'
+            f'<b>{link(chapter_file(slug_), esc(name))}</b></p><p>{esc(text_)}</p>'
+            f'<p><span class="elab">Responsibility</span>{esc(by)}</p></div>{extra}{handoff}</li>'
         )
     return (
         '<figure class="eflow" id="evidence-flow">'
         f'<ol class="esteps">{"".join(steps)}</ol>'
-        "<figcaption>From a search to a rule, in five steps. Each step leaves a record that the next one reads, "
-        "so any rule can be followed back to the page it came from. Select a step to read its chapter.</figcaption>"
-        "</figure>"
+        '<div class="flow-endpoint"><strong>Accepted rule package → country application</strong>'
+        '<p>Select suitable datasets through T1/BIND for the target context; check coverage, units and support. '
+        'A local dataset choice does not approve a different scientific response. Changed relationships or '
+        'applicability return to proposal and human acceptance. Run only supported, explicitly activated '
+        'configurations; carry unresolved local questions into feasibility.</p><p>'
+        + link(chapter_file('farming-systems-and-data'), 'Context and dataset selection') + ' · '
+        + link(chapter_file('m0-setup'), 'Set up the application') + ' · '
+        + link(chapter_file('m6-handoff'), 'Local feasibility hand-off') + '</p></div>'
+        '<figcaption>From sources to an accepted rule package and a country application. '
+        'Finding review, scientific acceptance and runtime activation are separate gates. '
+        'This is the current T4 and T3/T6 proposal route; historical published rows retain their provenance, '
+        'and T6E economic profiles remain historical. Select a step to read its governing chapter.</figcaption></figure>'
     )
 
 
@@ -495,7 +513,7 @@ def method_map():
     stages = "".join(
         f'<li title="{esc(tip)}"><span class="mnum">Stage {i}</span><b>{link(chapter_file(slug_), esc(name))}</b>'
         f"<span>{esc(question)}</span>"
-        f'<span class="mlinks">{link(VISUAL_URL + screen, "See the screen")}</span></li>'
+        f'<span class="mlinks">{link(VISUAL_URL + screen, "Visual method")}</span></li>'
         for i, ((screen, name, slug_), (question, tip)) in enumerate(
             zip(STAGES, STAGE_TEXT, strict=True), 1
         )
@@ -514,7 +532,7 @@ def method_map():
         '<div class="mlink out">which gives<p>Traceable, citable evidence on where each practice could work '
         "and what it would deliver, to inform planning and investment decisions.</p></div>"
         "<figcaption>The method in one figure. Select a step to read its chapter. Hover over a box for one more "
-        "line of detail. “See the screen” opens that stage in the visual methodology.</figcaption></figure>"
+        "line of detail. “Visual method” opens that stage on screen.</figcaption></figure>"
     )
 
 
@@ -527,7 +545,6 @@ def build():
         ("editions.html", "About versions and changes"),
         ("status.html", "What is established"),
         ("reproduce.html", "Reproduce and check"),
-        ("ch-system-setup.html", "System and setup"),
         ("glossary.html", "Glossary"),
     ]
     system_body, _ = chapter_body("system-setup")
@@ -561,8 +578,11 @@ def build():
         "A separate screen asks what could threaten the investment itself. Analytical rules are configured in "
         "tables and lookups so that each step can be inspected. Some synthesis constants remain in code and are "
         "stated in the chapters, and the runtime that reads the tables for a country application is maintained separately.</p>"
-        f"<figure>{flow_figure()}<figcaption>Seven modules and one addendum. Each box lists the tables that configure it. "
-        "Select a module to read its chapter.</figcaption></figure>"
+        '<p class="method-entry"><strong>See how this works for a task team.</strong> '
+        f'{link("#visual-method", "Browse the seven visual-method screens")} alongside their chapters below.</p>'
+        f'<figure class="module-flow">{flow_figure()}<figcaption>Seven modules and one addendum. Each box lists the tables that configure it. '
+        'Select its module heading (for example M0) for the chapter, or “Visual method” for the corresponding screen. '
+        'M2 feeds Priority hotspots; M3 describes the Opportunity space. Their screens are shared with other modules.</figcaption></figure>'
         + stages_block()
         + chapter_index(METHOD_CH, 2)
         + "<p>Each module chapter follows the same order: the question it answers, inputs, method with formulas, "
@@ -614,8 +634,8 @@ def build():
     body = (
         '<p class="routes"><a class="go" href="#how">How the method works</a>'
         f'<a href="{visual}">Open the visual methodology</a>'
-        '<a href="practices.html">Practices and their evidence</a>'
-        '<a href="method.html">Technical specification</a></p>'
+        '<a href="practices.html">Explore practice definitions</a>'
+        '<a href="method.html">Technical specification</a><a href="#learn-about-nbs">Learn more about NbS</a></p>'
         '<p>' + link('help.html#citation', 'Cite this edition') + ' · ' + link('help.html#team', 'Project team and counterparts') + '</p>'
         '<h2 id="problem">The problem</h2>'
         "<p>Nature-based solutions are practices that work with natural processes to protect land, water and "
@@ -740,11 +760,11 @@ def build():
                     ),
                 ],
                 [
-                    "Compiled",
+                    "Historical recipe edition",
                     (
-                        f"Evidence for all {len(PRACTICE_IDS)} practices: {len(data.SRC):,} sources, {len(kept):,} "
+                        f"Archived evidence for all {len(PRACTICE_IDS)} practices: {len(data.SRC):,} sources, {len(kept):,} "
                         f"findings retained (excluding dropped records) and {len(data.ROWS):,} compiled rows. These counts show coverage and effort, "
-                        "not strength of evidence. Each rating states its own confidence."
+                        "not strength of evidence. For current evidence and review status, open section 6."
                     ),
                 ],
                 [
@@ -795,6 +815,7 @@ def build():
             caption="The six parts after this overview",
         )
     )
+    body += reading_block()
     page(
         "index.html",
         "index.html",
@@ -815,7 +836,7 @@ def build():
         f"{link('index.html', 'overview')}. It says what the method is for and who it is for, then shows "
         f"{link('index.html#how', 'how it works in one figure')}. Each step links to its technical chapter.</dd></div>"
         "<div><dt>How do I see the evidence for one practice?</dt><dd>Open "
-        f"{link('practices.html', 'Practices')} and choose one. Every compiled row has its own page listing the "
+        f"{link('practices.html', 'Practices')} and choose one, then follow its evidence link to current findings and review status. Historical compiled rows separately list the "
         "findings behind it, each with its source and the place in the source it was taken from.</dd></div>"
         "<div><dt>Are the numbers results?</dt><dd>No. Counts of searches, sources, findings and rows describe "
         "coverage and effort. Ratings are the method’s reading of published evidence, each with a stated "
@@ -825,8 +846,8 @@ def build():
         "using example data. This methodology is the written method and the evidence behind it. "
         f"{link(chapter_file('scoping-walkthrough'), 'The scoping walkthrough')} connects the two, screen by screen.</dd></div>"
         "<div><dt>Which version am I looking at?</dt><dd>The line at the top of every page gives two numbers: "
-        "the version of this methodology and the evidence base it reports. The version menu above it lists this "
-        "methodology first, followed by earlier drafts. Select either version number to read its explanation and change history. "
+        "the version of this methodology and the historical evidence edition. Section 6 reads current evidence directly. The version menu lists this "
+        "methodology, recent change notes and earlier dashboard drafts. Select a version number to read its explanation and change history. "
         f"{link('editions.html#numbers', 'What the numbers mean')}.</dd></div>"
         "<div><dt>Can I download the data?</dt><dd>Yes. "
         f"{link('evidence-base.html', 'Get and use the data')} lists every table with its address and checksum, a "
@@ -846,7 +867,7 @@ def build():
         + f'<p>Rural NbS Scan methodology. Version {esc(VERSION)} ({esc(VERSION_STATUS)}), {esc(VERSION_DATE)}. '
         + link("https://ruralscan.github.io/method/reference/", "https://ruralscan.github.io/method/reference/")
         + ".</p><p>This title-based citation identifies the methodology edition; "
-        + f"cite evidence-base edition {esc(EVIDENCE_BASE)} as well when reporting its counts or analytical tables. "
+        + f"cite evidence-base edition {esc(EVIDENCE_BASE)} only when reporting historical counts or analytical tables. For current evidence, cite the evidence repository revision and retrieval date. "
         + link("#team", "Project team and counterparts") + " provides the existing team credit. "
         + link("editions.html", "Editions and checks") + " records the evidence and software provenance.</p>"
         + CONTACTS
@@ -1262,7 +1283,7 @@ def build():
             "Producer revision",
             "Recipe tables and evidence registers are read from this one revision",
             link(CIAT_URL, code(PRODUCER)),
-            "All counts in this methodology",
+            "Historical recipe-edition counts; current section 6 reads the live evidence base",
         ],
         [
             "Method definitions pinned by the release",
@@ -1289,7 +1310,7 @@ def build():
     body = (
         '<h2 id="numbers">About the version numbers</h2>'
         "<p>Two independently numbered versions identify what you are reading: the written methodology "
-        "and the fixed evidence base it reports. Updating the text does not by itself change the evidence or ratings.</p>"
+        "and the historical recipe edition. Current evidence and review counts in section 6 load directly from the evidence base; they are not frozen to the methodology version.</p>"
         '<h3 id="methodology">Methodology version</h3>'
         f"<p><strong>v{esc(VERSION)}</strong> · {state} · {versioning.long_date(VERSION_DATE)}. "
         "The number follows <strong>major.minor.patch</strong>: major changes alter how the method works and "

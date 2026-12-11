@@ -217,7 +217,7 @@ def diagram():
             pos[t] = (20 + i * gap, 50 + band * 170)
     parts = [
         f'<svg viewBox="0 0 {width} {height}" role="group" aria-label="Table relationships" aria-describedby="erd-desc" class="erd">',
-        '<desc id="erd-desc">Each line joins a table to a table it references. The same relationships are listed in the table below the figure.</desc>',
+        '<desc id="erd-desc">Solid lines show stored table references. Dashed amber lines connect BANDS to T3 and T6 as pinned definition inputs, not foreign keys or automatic rating rules. The proposal and override workflow follows below.</desc>',
     ]
     for band, (label, ids) in enumerate(GROUPS):
         y = 30 + band * 170
@@ -242,6 +242,13 @@ def diagram():
                 f'{esc(TABLE_NAMES[target])} ({esc(target)}).\n'
                 f'Join: {esc(t)}.{esc(field)} → {esc(target)}.{esc(column)}</title></path>'
             )
+    # BANDS is a pinned scientific definition input, not a declared foreign key.
+    for target in ("T3", "T6"):
+        sx, sy = pos["BANDS"]
+        tx, ty = pos[target]
+        parts.append(f'<path d="M{sx + bw / 2},{sy} C{sx + bw / 2},{sy - 90} {tx + bw / 2},{ty + bh + 90} {tx + bw / 2},{ty + bh}" class="definition-edge">'
+                     f'<title>BANDS → {target}: pinned magnitude definitions supplied to effect proposals; no automatic rating and no stored foreign key.</title></path>')
+    parts.append('<text x="20" y="475" class="definition-key">Dashed amber: BANDS definition input to T3/T6 proposals; not an automatic rating rule.</text>')
     for t, (x, y) in pos.items():
         key = (
             t
@@ -259,6 +266,40 @@ def diagram():
         )
     parts.append("</svg>")
     return "".join(parts)
+
+
+def suitability_authoring_flow():
+    """Processes and proposal artefacts are shown separately from stored table joins."""
+    return (
+        '<h2 id="ai-and-overrides">How AI creates suitability functions, including overrides</h2>'
+        '<figure class="authoring-flow">'
+        '<div class="authoring-inputs"><strong>Evidence and configuration inputs</strong><p>'
+        + ' · '.join(link(f'table-{t}.html', t) for t in ('EV', 'SRC', 'FAM', 'VONT', 'T7', 'T1', 'BIND'))
+        + '</p><p>Findings and review states; family definitions; quantities, target context and spatial inputs.</p></div>'
+        '<div class="override-branch"><strong>Proposed overrides → agent proposal and human review</strong><p>'
+        + link(chapter_file('t4-overrides'), 'Pending override catalogue')
+        + ': explicit relationships, evidence, analyst choices, transfer assumptions and exact replacements. '
+        'The authoritative candidate register is an input to review, not an extra accepted T4 table. '
+        'Pending, held and retired rows cannot change active mappings.</p></div>'
+        '<ol class="authoring-steps">'
+        '<li><strong>' + link(chapter_file('suitability-synthesis'), '1. AI agent proposes')
+        + '</strong><p>Author a family-scoped suitability function and its boundary examples. Explain evidence use, '
+        'contextual transfer, uncertainty and any proposed override.</p></li>'
+        '<li><strong>' + link(chapter_file('suitability-synthesis'), '2. Human reviews and accepts')
+        + '</strong><p>Accept the exact proposal version and applicability, or query/hold it. '
+        'Finding Keep and a passing software check do not approve a relationship.</p></li>'
+        '<li><strong>' + link(chapter_file('implementing-the-method'), '3. Code validates and packages')
+        + '</strong><p>Encode accepted mappings and explicit withdrawals with provenance. '
+        'The validator does not choose functions, thresholds or weights.</p></li></ol>'
+        '<div class="flow-endpoint"><strong>' + link('table-T4.html', 'Accepted T4 mappings')
+        + ' → supported country runtime</strong><p>'
+        + link('table-BIND.html', 'BIND') + ' selects contextual datasets; '
+        + link('table-T4_RUN.html', 'T4_RUN') + ' records execution settings. '
+        'Runtime integration and activation remain separate; the pending override catalogue activates nothing.</p></div>'
+        '<figcaption>Where suitability-authoring agents, overrides and human acceptance sit relative to the tables. '
+        'These are workflow steps and versioned proposal artefacts, not additional foreign-key relationships. '
+        'The current proposal and acceptance contract governs new mappings; the displayed historical rows retain their own edition.</figcaption></figure>'
+    )
 
 
 def table_overview():
@@ -510,9 +551,14 @@ def build():
         f"{len(TABLES)} tables, {sum(len(references(t)) for t in TABLES)} references between them.</p>"
         '<h2 id="diagram">Relationship diagram</h2>'
         f"<figure>{diagram()}<figcaption>Hover over a table for its full name and purpose; select it to open its definition. "
-        "Lines show references between tables, not the order of synthesis. "
-        "The same relationships are listed below.</figcaption></figure>"
-        f'<h2 id="tables">The {len(TABLES)} tables</h2>'
+        "Solid lines show stored references, listed below. Dashed amber lines show BANDS as a pinned definition input "
+        "to T3/T6 proposals, not a foreign key or automatic rating rule. The AI and override workflow follows.</figcaption></figure>"
+        + suitability_authoring_flow()
+        + '<p><strong>BANDS connection.</strong> Magnitude definitions are supplied to the '
+        + link(chapter_file('effect-synthesis'), 'effect-proposal workflow')
+        + '. Their use does not automatically assign a rating. '
+        + link(METHOD_URL + 'data-model/agent-effects-contract.json', 'Effect contract and pinned definition inputs') + '.</p>'
+        + f'<h2 id="tables">The {len(TABLES)} tables</h2>'
         + table(
             ["", "Table", "Layer", "Key", "Rows in this edition", "References"],
             index,
@@ -535,6 +581,7 @@ def build():
         toc=[
             ("overview", "How the tables work together"),
             ("diagram", "Relationship diagram"),
+            ("ai-and-overrides", "AI agents and overrides"),
             ("tables", f"The {len(TABLES)} tables"),
             ("relationships", "Relationships"),
         ],

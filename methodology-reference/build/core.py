@@ -17,7 +17,6 @@ from html import escape
 from pathlib import Path
 
 import versioning
-from display_captions import number_displays
 
 ROOT = Path(__file__).resolve().parents[1]
 # Inside the method repository the reference sits at its root; otherwise the method, evidence and
@@ -209,6 +208,9 @@ EVIDENCE_LIVE = "https://github.com/RuralScan/evidence/blob/main/"
 FILES = {}  # extra files written beside the pages: relative path -> text
 ASSETS = {}  # binary files written beside the pages: relative path -> bytes
 ASSETS[PROJECT_LOGO] = (ROOT / PROJECT_LOGO).read_bytes()
+for capture in sorted((ROOT / "assets/visual-method").glob("*.jpg")):
+    ASSETS["assets/visual-method/" + capture.name] = capture.read_bytes()
+FILES["assets/visual-method/sources.json"] = (ROOT / "assets/visual-method/sources.json").read_text()
 FILES["assets/nbs-rural-scan-tagline.source.txt"] = (ROOT / "assets/nbs-rural-scan-tagline.source.txt").read_text()
 
 # The top bar is shared with the visual methodology: version menu, theme switch, review tool, change
@@ -295,11 +297,26 @@ FILES["review-mode.js"], FILES["review-mode.css"] = _review_tool()
 SHOW_PROGRAMME_LOGO = True
 
 
+def _team():
+    people = json.loads((ROOT / 'team.json').read_text())
+    def cards(group):
+        return '<div class="team-cards">' + ''.join(
+            f'<article class="team-person"><img src="{escape(p["image"])}" alt="{escape(p["name"])}" width="80" height="80" loading="lazy">'
+            f'<div><h4><a href="{escape(p["profile"])}">{escape(p["name"])}</a></h4><p>{escape(p["role"])}</p></div></article>'
+            for p in people if p['group'] == group) + '</div>'
+    return ('<h2 id="team">Project team and counterparts</h2><div class="tp-grid">'
+            '<section class="card"><h3>Alliance of Bioversity International and CIAT</h3>'
+            '<p class="basis">Climate Action Research Theme</p>' + cards('alliance') + '</section>'
+            '<section class="card"><h3>World Bank / NBS Invest</h3>' + cards('bank') + '</section></div>'
+            '<h3 id="advisory-team">Advisory team</h3><p>Alliance of Bioversity International and CIAT · '
+            'Multifunctional Landscapes (MFL) research area</p>' + cards('advisory'))
+
+
 def _contacts():
     """Contact, team and programme sections of the visual methodology's help page, at the pinned revision.
 
-    The help page is the one page that names people. The names are read here at build time, so they have
-    one home (the visual methodology) and this repository carries none.
+    The help page is the only page naming project staff. Contact/programme copy is pinned;
+    verified profile links and portraits come from the local team manifest.
     """
     html = _visual("help.html").decode()
     parts = []
@@ -314,15 +331,12 @@ def _contacts():
                 f"Help page: nothing matched {pattern!r} in the visual methodology's help.html."
             )
         parts.append(found.group(1))
+    parts[1] = _team()
     text = "".join(parts)
     for old, new in (
         ('class="tp-grid"', 'class="grid2 contacts"'),
         ('class="sub"', 'class="basis"'),
         ("<h2>Contact us</h2>", '<h2 id="contact">Contact us</h2>'),
-        (
-            "<h2>Project team and counterparts</h2>",
-            '<h2 id="team">Project team and counterparts</h2>',
-        ),
         ("<h2>About NBS Invest</h2>", '<h2 id="programme">About NBS Invest</h2>'),
         ("This mock-up does not submit", "This page does not submit"),
         (' · <a href="history.html">Wireframe history and feedback</a>', ""),
@@ -340,6 +354,9 @@ def _contacts():
 
 
 CONTACTS = _contacts()
+for portrait in (ROOT / 'assets/team').glob('*.jpg'):
+    ASSETS['assets/team/' + portrait.name] = portrait.read_bytes()
+FILES['assets/team/sources.json'] = (ROOT / 'assets/team/sources.json').read_text()
 PROGRAMME_MARK = (
     (
         f'<a class="partner-mark programme" href="{PROGRAMME_URL}" aria-label="NBS Invest programme at the World Bank">'
@@ -619,7 +636,7 @@ def version_line(*more, dated=True):
     parts = [f'<a class="vno" href="editions.html#methodology">Methodology v{VERSION}</a>{state}']
     if dated:
         parts.append(versioning.short_date(VERSION_DATE))
-    parts += [f'<a href="editions.html#evidence-base">Evidence base v{EVIDENCE_BASE}</a>', *more]
+    parts += [f'<a href="editions.html#evidence-base">Historical evidence v{EVIDENCE_BASE}</a>', *more]
     return " ".join(
         f'<span class="vpart">{part}{" ·" if i < len(parts) - 1 else ""}</span>'
         for i, part in enumerate(parts)
@@ -652,6 +669,7 @@ def version_bar(filename):
     groups = [
         (LIVE_GROUP, [(target, name, False)]),
         (REFERENCE_GROUP, [(REFERENCE_URL, REFERENCE_LABEL, True)]),
+        ("Methodology change history", [("editions.html#v" + v, "v" + v + " · " + versioning.short_date(day) + " · change notes", False) for v, day, _ in versioning.changelog()[0] if v != VERSION]),
         (DRAFTS_GROUP, [(url, label, False) for url, label in SITE_DRAFTS]),
     ]
     options = "".join(
@@ -712,6 +730,8 @@ def page(
 
     `numbered` numbers the page's sections from the tab number and the section order, and lists them.
     """
+    if 'data-live-coverage=' in body or 'id="coverage-browser"' in body:
+        body = '<script src="live-coverage.js" defer></script>' + body
     nav = []
     for i, (href, label) in enumerate(NAV, 1):
         cur = ' aria-current="page"' if href == section else ""
@@ -721,7 +741,12 @@ def page(
     sections = []
     if numbered:
         body, sections = number_sections(body, [h for h, _ in NAV].index(section) + 1)
-    body = number_displays(body, title)
+    number = [h for h, _ in NAV].index(section) + 1
+    caption_scope = str(number)
+    for j, (href, _) in enumerate(SIDE.get(section, []), 1):
+        if href == filename and filename != section:
+            caption_scope = f"{number}.{j}"
+            break
     doc_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
     side = ""
     entries = SIDE.get(section, [])
@@ -788,10 +813,10 @@ def page(
 <nav class="tabs" aria-label="Sections"><div class="wrap">{"".join(nav)}</div></nav></header>
 <div class="wrap layout{" with-side" if side else ""}">
 {side}
-<main id="main">{trail}<h1>{esc(title)}</h1>{intro}{onpage}
+<main id="main" data-caption-scope="{caption_scope}">{trail}<h1>{esc(title)}</h1>{intro}{onpage}
 {body}
 </main></div>
-<footer><div class="wrap">
+<footer><div class="wrap footer-layout">
 <div class="footer-partners" role="group" aria-label="Programme and organisation">{PROGRAMME_MARK}{ALLIANCE_MARK}</div>
 <p>{version_line()}. Scoping method: it flags where to look;
 local feasibility assessment validates. <a href="editions.html">Editions and checks</a> ·

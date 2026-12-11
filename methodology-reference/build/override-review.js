@@ -17,7 +17,42 @@
       if (!r || r.status !== 'pending' || r.activate !== false || r.format !== 'ruralscan.t4-profile-candidate.v1' || ids.has(r.id) || !/^[a-z0-9_-]+$/.test(r.id) || !Array.isArray(r.profile?.scope) || !r.profile.scope.length || !['composite_scoping','precomputed_unit_index'].includes(r.profile.type)) throw Error('Snapshot contains an unsupported or non-pending candidate');
       ids.add(r.id);
     }
+    if (model.review_worksheets) {
+      const w = model.review_worksheets;
+      if (!/^[a-f0-9]{40}$/.test(w.revision) || !Array.isArray(w.records) || w.records.length !== 3 || !Array.isArray(w.sources)) throw Error('Unsupported review worksheet');
+      for (const r of w.records) {
+        if (r.format !== 'ruralscan.override-review.v1' || r.status !== 'pending' || r.activate !== false || r.replaces.length || !r.scope.length || ids.has(r.id)) throw Error('Active or malformed worksheet');
+        if (r.review_kind !== 'cold_component' && (r.relationship.score !== null || r.curves.length)) throw Error('Uncalibrated worksheet has a score');
+        ids.add(r.id);
+      }
+    }
     return model;
+  }
+  const worksheets = model => model.review_worksheets?.records || [];
+  const scopes = model => [...model.records.flatMap(i => i.candidate.profile.scope), ...worksheets(model).flatMap(r => r.scope)];
+  function selectWorksheets(model, practice='', family='', id='') {
+    return worksheets(model).filter(r => (!id || r.id === id || id === 'forest_restoration') && r.scope.some(s => (!practice || s.nbs_id === practice) && (!family || s.family_id === family)));
+  }
+  const worksheetTitle = r => ({cold_component:'Forest restoration: cold component only', moisture_component:'Forest restoration: moisture calibration held', independent_ecosystem_gate:'Forest restoration: ecosystem safeguard'})[r.review_kind];
+  function worksheetCard(r, model) {
+    const w = model.review_worksheets, base = `https://github.com/RuralScan/evidence/blob/${w.revision}/suitability/overrides/reviews/forest-restoration-2026-12-11/`;
+    const scope = table('Declared forest-restoration scope', ['Family','Subpractice','Pathway'], r.scope.map(s => [words(s.family_id),s.subpractice_ids.map(words).join(', '),s.pathways.map(words).join(', ')]));
+    const evidence = r.source_refs.map(ref => {
+      const src = w.sources.find(s => s.source_id === ref.source_id);
+      return `<li>${src ? link(src.url,src.citation) : esc(ref.source_id)}<p>${esc(ref.locator)} · ${esc(ref.role)}</p><code>${esc(ref.source_id)}</code></li>`;
+    }).join('');
+    let relationship = '<p>No numerical function or default score. Combined climate support remains unresolved when no applicable moisture rule exists.</p>';
+    if (r.review_kind === 'cold_component') {
+      const p = {inputs:{thermal_mean:{unit:'°C'},thermal_days:{unit:'days'}}};
+      relationship = '<p><strong>Cold component only — not whole climate suitability or opportunity area.</strong> Minimum of the two proposed memberships. These curves illustrate analyst choices; they do not evaluate an area or establish forest transfer.</p>';
+      relationship += `<div class="ovr-curves">${r.curves.map((c,i)=>curve(c,p,i)).join('')}</div>`;
+      relationship += table('Proposed cold functions', ['Input','Function'], leaves(r.relationship.score).map(n=>[words(n.input),formula(n)]));
+      relationship += table('Proposed separate cold screens', ['Input','Exclude when'], r.relationship.screens.map(s=>[words(s.input),`${s.operator === 'lt' ? '<' : s.operator} ${s.threshold}`]));
+      relationship += '<p>Equality passes the strict screens. Source climate-belt boundaries differ. No combined-score cutoff, weight or hectare multiplier.</p>';
+    } else if (r.review_kind === 'independent_ecosystem_gate') {
+      relationship = '<p><strong>Planting no-conversion principle already adopted; preserved.</strong> Spatial binding and explicit regeneration application remain pending. No blanket grassland or wetland mask.</p>' + table('Proposed ecosystem gate states', ['State','Meaning'], Object.entries(r.relationship.states).map(([state,meaning])=>[words(state),meaning]));
+    }
+    return `<article class="ovr-card" id="rule-${esc(r.id)}"><h3>${esc(worksheetTitle(r))}</h3><p class="ovr-id">${esc(r.id)}</p><dl class="ovr-lifecycle"><div><dt>Scientific proposal</dt><dd>Pending · ${esc(words(r.readiness))}</dd></div><div><dt>Runtime</dt><dd>Not active · non-executable worksheet</dd></div><div><dt>Replacements</dt><dd>None</dd></div></dl>${relationship}${scope}<h4>Fallback trigger and selection policy</h4>${para(r.trigger)}${para(r.selection_policy)}<h4>Mechanism</h4>${para(r.mechanism)}<h4>What sources report</h4>${para(r.source_claim)}<h4>Analyst choices</h4>${para(r.analyst_choice)}${details('Evidence IDs, citations and locators',para(r.evidence_ids.join(' · '))+'<ul>'+evidence+'</ul>',true)}${details('Bindings and unknown states',para(r.binding)+para(r.unknown_policy),true)}${details('Replacement policy and approval still required',para(r.replacement_policy)+para(r.approval_remaining),true)}<p>${link(base+'README.md','Full review and behavior cases')} · ${link(base+'proposed-overrides.csv','Authoritative review worksheet')} · ${link(base+'evidence-audit.csv','Source audit')} · <a href="#overrides/${esc(r.id)}">Link to this review</a></p><p>Review-input revision: <code>${esc(w.revision)}</code>. Separate from the typed candidate catalogue; synthesis does not discover this worksheet automatically.</p></article>`;
   }
   function select(model, practice = '', family = '', id = '') {
     return model.records.filter(({candidate:r}) => (!id || r.id === id) && r.profile.scope.some(s => (!practice || s.nbs_id === practice) && (!family || s.family_id === family)));
@@ -53,7 +88,7 @@
     return `<p><strong>Source register:</strong> ${state.registered ? 'Source ID registered' : 'No matching source ID in this register snapshot'}. <strong>Extraction:</strong> ${esc(words(state.extraction_status || 'not recorded'))}.</p><p><strong>Finding review:</strong> ${state.finding_count ? `${esc(state.finding_count)} source-linked units (${esc(states)}). These counts do not establish support for this particular relationship.` : 'No source-linked Evidence Register units; no finding Keep can be inferred.'}</p>`;
   }
   function overview(model) {
-    return '<nav class="ovr-index" aria-label="Proposed override rules">'+model.records.map(({candidate:r})=>`<a href="#overrides/${esc(r.id)}"><strong>${esc(title(r))}</strong><span>${esc(brief(r))}</span><small>${esc(r.status)} · inactive</small></a>`).join('')+'</nav>';
+    return '<nav class="ovr-index" aria-label="Proposed override rules">'+model.records.map(({candidate:r})=>`<a href="#overrides/${esc(r.id)}"><strong>${esc(title(r))}</strong><span>${esc(brief(r))}</span><small>${esc(r.status)} · inactive</small></a>`).join('')+worksheets(model).map(r=>`<a href="#overrides/${esc(r.id)}"><strong>${esc(worksheetTitle(r))}</strong><small>Pending · non-executable review</small></a>`).join('')+'</nav>';
   }
   function curve(item, p, index) {
     const pts = item.points, lo = pts[0][0], hi = pts[pts.length-1][0];
@@ -99,25 +134,41 @@
 
   }
   function routeId(hash) { return hash.startsWith('#overrides/') ? hash.slice(11) : ''; }
+  function numberCaptions(root) {
+    const main = root.closest('main'), scope = main?.dataset.captionScope || '3.2';
+    for (const [selector,label] of [['figcaption','Figure'],['caption','Table']]) {
+      let next = 0;
+      for (const caption of (main || document).querySelectorAll(selector)) {
+        if (root.contains(caption)) continue;
+        const prefix = `${label} ${scope}.`;
+        if (caption.textContent.startsWith(prefix)) next = Math.max(next, parseInt(caption.textContent.slice(prefix.length),10) || 0);
+      }
+      for (const caption of root.querySelectorAll(selector)) {
+        caption.textContent = `${label} ${scope}.${++next}. ` + caption.textContent.replace(/^(Figure|Table) [\d.]+\s*/, '');
+      }
+    }
+  }
   async function mount(root) {
     try {
       const response = await fetch(new URL(root.dataset.source, document.baseURI));
       if (!response.ok) throw Error('Snapshot unavailable');
       const model = validate(await response.json());
-      const practices = [...new Set(model.records.flatMap(i => i.candidate.profile.scope.map(s => s.nbs_id)))].sort();
-      root.innerHTML = `<p class="ovr-notice"><strong>Proposed rules · pending and inactive.</strong> An override records a deliberate relationship when pooling literature findings would not answer the suitability question. Read the source findings, mechanism and analyst choices separately. Nothing here approves a relationship or changes a map.</p><p>Select a rule below to inspect its function, exclusion screens, source evidence and outstanding decisions without leaving this page.</p>${overview(model)}<div class="ovr-filters"><label>Practice<select data-practice><option value="">All practices</option>${practices.map(p => `<option value="${esc(p)}">${esc(words(p))}</option>`).join('')}</select></label><label>Family<select data-family></select></label><a href="#overrides" data-reset>Show all rules</a></div><p data-count role="status"></p><div data-cards></div>${details('Snapshot provenance and downloads',`<p>The authoritative override CSV generates typed candidates; this view projects those candidates and the source/evidence registers. It is not another rule store. Earlier OVR dashboard projections do not establish current acceptance or active mappings.</p><p>${link(model.summary_url,'Scientific review summary')} · ${link(model.source_csv,'Authoritative CSV')} · <a href="${esc(root.dataset.source)}">Download review snapshot</a></p><p>Evidence revision: <code>${esc(model.revision)}</code>. Status is recorded at this revision, not a live claim. The historical evidence edition elsewhere in this site retains its own pin.</p>`)}`;
+      const practices = [...new Set(scopes(model).map(s=>s.nbs_id))].sort();
+      root.innerHTML = `<p class="ovr-notice"><strong>Proposed rules · pending and inactive.</strong> An override records a deliberate relationship when pooling literature findings would not answer the suitability question. Read the source findings, mechanism and analyst choices separately. Nothing here approves a relationship or changes a map.</p><p>Select a rule below to inspect its function, exclusion screens, source evidence and outstanding decisions without leaving this page.</p>${overview(model)}<div class="ovr-filters"><label>Practice<select data-practice><option value="">All practices</option>${practices.map(p => `<option value="${esc(p)}">${esc(words(p))}</option>`).join('')}</select></label><label>Family<select data-family></select></label><a href="#overrides" data-reset>Show all rules</a></div><p data-count role="status"></p><div data-cards></div>${details('Snapshot provenance and downloads',`<p>The authoritative override CSV generates typed candidates; this view projects those candidates and the source/evidence registers. Forest-restoration review worksheets are a separate, explicitly pinned non-executable input; their provenance is shown on each card. It is not another rule store. Earlier OVR dashboard projections do not establish current acceptance or active mappings.</p><p>${link(model.summary_url,'Scientific review summary')} · ${link(model.source_csv,'Authoritative CSV')} · <a href="${esc(root.dataset.source)}">Download review snapshot</a></p><p>Evidence revision: <code>${esc(model.revision)}</code>. Status is recorded at this revision, not a live claim. The historical evidence edition elsewhere in this site retains its own pin.</p>`)}`;
 
       const practice = root.querySelector('[data-practice]'), family = root.querySelector('[data-family]');
       function families() {
-        const fs = [...new Set(model.records.flatMap(i => i.candidate.profile.scope.filter(s => !practice.value || s.nbs_id === practice.value).map(s => s.family_id)))].sort();
+        const fs = [...new Set(scopes(model).filter(s => !practice.value || s.nbs_id === practice.value).map(s=>s.family_id))].sort();
         family.innerHTML = '<option value="">All families</option>'+fs.map(f => `<option value="${esc(f)}">${esc(words(f))}</option>`).join('');
       }
       function render() {
         const id = routeId(location.hash);
         if (id) { practice.value=''; families(); }
         const items = select(model, practice.value, family.value, id);
-        root.querySelector('[data-count]').textContent = `${items.length} pending rule${items.length === 1 ? '' : 's'} · no active relationships`;
-        root.querySelector('[data-cards]').innerHTML = items.map(i => renderCard(i,model)).join('') || '<p>No matching pending rule in this snapshot.</p>';
+        const reviews = selectWorksheets(model, practice.value, family.value, id);
+        root.querySelector('[data-count]').textContent = `${items.length} typed candidates · ${reviews.length} non-executable reviews · no active relationships`;
+        root.querySelector('[data-cards]').innerHTML = items.map(i => renderCard(i,model)).join('') + reviews.map(r=>worksheetCard(r,model)).join('') || '<p>No matching pending rule in this snapshot.</p>';
+        numberCaptions(root);
       }
       function filter() { if (routeId(location.hash)) history.replaceState(null,'','#overrides'); render(); }
       practice.addEventListener('change',()=>{families();filter();}); family.addEventListener('change',filter);
@@ -126,7 +177,7 @@
       families();render();
     } catch (error) { root.innerHTML='<p role="alert">Pending rule snapshot unavailable or unsupported. No active rule is inferred. Reload to retry.</p>'; }
   }
-  const api={validate,select,renderCard,expression,formula,brief,overview,sourceState,routeId,safeUrl};
+  const api={validate,select,renderCard,expression,formula,brief,overview,sourceState,routeId,safeUrl,selectWorksheets,worksheetCard};
   if(typeof module!=='undefined') module.exports=api;
   if(typeof document!=='undefined') { const start=()=>document.querySelectorAll('[data-override-review]').forEach(mount); if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start(); }
 })();

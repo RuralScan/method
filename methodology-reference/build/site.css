@@ -406,3 +406,57 @@ table.fields td:nth-child(4) { min-width: 22ch; }
 .practice-detail > summary { cursor: pointer; font-weight: 700; }
 .local-toc { margin-top: 1rem; }
 .local-toc ul { list-style: none; padding-left: .5rem; }
+
+/* Explicit connections between the technical modules and the illustrated user journey. */
+.method-entry { padding: .8rem 1rem; border-left: 4px solid var(--accent); background: var(--panel); }
+.module-flow { overflow-x: auto; }
+.module-flow .flow { min-width: 800px; }
+.flow .mid, .flow .visual-link { text-decoration: underline; }
+.flow .visual-link { fill: var(--accent); font-size: 12px; }
+.flow a:hover text, .flow a:focus text { fill: var(--accent-sky); }
+.stage-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.stage-card { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem; }
+.stage-card h3 { margin-top: 0; }
+.stage-card p { font-size: .9rem; }
+.stage-card figure { margin-bottom: 0; }
+.stage-card img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.stage-links, .stage-chapters { line-height: 1.7; }
+.override-branch { margin: .5rem 0 .5rem 1.5rem; padding: .7rem 1rem; border-left: 3px solid var(--accent-amber); background: var(--bg); font-size: .88rem; }
+.flow-detail { margin: .4rem 1rem; font-size: .88rem; }
+.flow-endpoint { margin-top: .8rem; padding: 1rem; border: 2px solid var(--accent); border-radius: var(--radius-md); }
+.flow-endpoint p { font-size: .88rem; }
+.erec { border-radius: 8px; }
+footer { padding: 1rem 0; }
+.footer-layout { display: flex; align-items: center; gap: 1.5rem; }
+.footer-layout > p { flex: 1; margin: 0; }
+.footer-layout .footer-partners { flex: none; margin: 0; gap: .75rem; }
+.footer-layout .partner-mark { height: 72px; }
+.footer-layout .partner-mark img { width: 190px; height: auto; max-height: none; flex: none; }
+@media (max-width: 900px) {
+  .stage-gallery { grid-template-columns: 1fr; }
+  .footer-layout { flex-wrap: wrap; }
+  .footer-layout > p { flex-basis: 100%; }
+}
+.erd .definition-edge { fill: none; stroke: var(--accent-amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.erd .definition-key { fill: var(--accent-amber); font-size: 12px; }
+.authoring-flow { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
+.authoring-inputs p { margin: .4rem 0; }
+.authoring-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; max-width: none; }
+.authoring-steps li { background: var(--bg); border: 1px solid var(--line); padding: 1rem; border-radius: var(--radius-md); }
+.authoring-steps p { font-size: .88rem; }
+@media (max-width: 760px) { .authoring-steps { grid-template-columns: 1fr; } }
+
+/* Team portraits and compact inline references. */
+.team-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.team-person{display:flex;align-items:center;gap:1rem;padding:.7rem 0;min-width:0}
+.team-person img{width:80px;height:80px;object-fit:cover;border-radius:50%;flex:none}
+.team-person h4,.team-person p{margin:.15rem 0}.team-person p{font-size:.9rem;color:var(--muted)}
+.source-ref{font-size:.7em;line-height:0;white-space:nowrap}.source-ref a{padding:0 .1em}
+.sources li{overflow-wrap:anywhere;scroll-margin-top:12rem}
+[aria-disabled="true"]{color:var(--muted);pointer-events:none}
+
+.flow .mod rect.link-hit { fill: transparent; stroke: none; pointer-events: all; }
+.chapter-visual { margin: 1rem 0 2rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
+.chapter-visual h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.chapter-screen { max-width: 60rem; }
+.chapter-screen img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: contain; object-position: left; border: 1px solid var(--line); border-radius: 6px; }

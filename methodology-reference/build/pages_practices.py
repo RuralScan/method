@@ -6,7 +6,6 @@ import re
 
 import data
 import pages_coverage
-import review_coverage
 from chapters import chapter_body
 from core import (
     BLOCKED_KEYS,
@@ -905,6 +904,29 @@ def current_families(practice):
     )
 
 
+NBS_RATIONALE = {
+    "agroforestry": "Trees integrated with farming can restore habitat and ecological functions while supporting production and livelihoods.",
+    "forest_restoration": "Recovering native forest structure and ecological processes can support biodiversity alongside water regulation, climate resilience and local livelihoods.",
+    "mangrove_restoration": "Recovering mangrove habitat and tidal processes can support biodiversity, fisheries and coastal protection.",
+    "riparian_buffer": "Restoring vegetation along watercourses can support habitat and water regulation while reducing pressures on downstream users.",
+    "water_harvesting_conservation": "Managing runoff and infiltration through soil, vegetation and landscape processes can support water security and productive ecosystems. A storage structure alone is not automatically an NbS.",
+    "wetland_management": "Restoring wetland hydrology and habitat can support biodiversity, water regulation and livelihoods. Outcomes depend on the wetland type and its wider catchment.",
+}
+
+
+def practice_summary_sections(practice):
+    node = "practice:" + practice
+    sections = [
+        ('economic-profile', 'Economic profile', 'Costs, maintenance, labour, time to benefit and who pays or benefits. Accepted economic summaries are not connected to this page yet; historical T0 ranges are not current investment estimates.', 'other', 'ch-cost-profiles.html'),
+        ('suitability-summary', 'Where it fits: suitability rules', 'A readable account of each family’s constraints, exclusions, response curves and context. Accepted agent outputs are not connected yet; pending overrides remain inactive.', 'T4', 'ch-suitability-synthesis.html'),
+        ('benefit-summary', 'Benefits and climate buffering', 'Narrative evidence on livelihood-risk buffering and opportunity-space priorities, including direction, magnitude, confidence and conditions. Accepted agent summaries are not connected yet; findings alone do not establish a benefit score.', 'effects', 'ch-effect-synthesis.html'),
+        ('project-risk-summary', 'Project risks and enabling factors', 'M2b screens threats to the investment and operational factors such as tenure, access, labour and support. These are separate from livelihood benefits and structural suitability. Accepted summaries are not connected yet.', 'M2b', 'ch-m2b-project-risk.html'),
+    ]
+    return ''.join(f'<section><h2 id="{ident}">{title}</h2><p>{note}</p><p>'
+                   + pages_coverage.finding_link('Browse collected findings', node, lane) + ' · '
+                   + link(chapter, 'How this profile is prepared') + '</p></section>' for ident,title,note,lane,chapter in sections)
+
+
 def practice_page(practice):
     name = practice_name(practice)
     t0 = data.pinned_json(f"schema/recipes/{practice}/T0_nbs_registry.json")[0]
@@ -916,11 +938,14 @@ def practice_page(practice):
     # reasoning opens on demand (site.js also opens it for incoming deep links).
     sections = re.split(r'(?=<h2\b)', intro)
     definition = "".join(part for part in sections if 'id="definition-and-boundary"' in part)
-    background = "".join(part for part in sections if 'id="definition-and-boundary"' not in part)
+    sources = "".join(part for part in sections if 'id="chapter-sources"' in part)
+    background = "".join(part for part in sections if 'id="definition-and-boundary"' not in part and 'id="chapter-sources"' not in part)
     body = '<section class="chapter">' + definition + '</section>'
-    body += pages_coverage.headline(practice)
+    body += '<h2 id="why-nbs">Why this can be a nature-based solution</h2><p>' + esc(NBS_RATIONALE[practice]) + '</p><p>Qualification depends on design and implementation delivering benefits for both people and biodiversity. The practice name alone is not certification. ' + link('index.html#learn-about-nbs', 'Read the international definitions and standards') + '.</p>'
+    body += '<h2 id="review-coverage">Evidence for this practice</h2><p>Review progress and findings are reported separately in section 6.</p>'
     body += '<p>' + link(f"evidence-practice-{practice}.html", "Explore evidence by table, family and review status →") + '</p>'
     body += current_families(practice)
+    body += practice_summary_sections(practice)
     body += (
         '<details class="practice-detail"><summary>Background and sources from the historical recipe edition</summary>'
         '<p class="basis">This account explains the earlier recipe edition. Its family scheme, rules and '
@@ -1029,12 +1054,18 @@ def practice_page(practice):
             elif "qualitative_only" in data.family_product(f) and not is_cross(f):
                 body += f'<h3>{esc(family_name(f))}</h3><p class="empty">Parked: qualitative guidance only (no map, no generated effect rows).</p>'
 
-    body += "</details>"
+    body += "</details>" + sources
     toc = [
         ("definition-and-boundary", "Definition and boundary"),
-        ("review-coverage", "Reviewed versus total evidence"),
+        ("why-nbs", "Why this can be NbS"),
+        ("review-coverage", "Evidence links"),
         ("current-families", "Sub-practices and families"),
+        ("economic-profile", "Economic profile"),
+        ("suitability-summary", "Where it fits"),
+        ("benefit-summary", "Benefits and climate buffering"),
+        ("project-risk-summary", "Project risks and enabling factors"),
         ("historical-rows", "Historical recipe records"),
+        ("chapter-sources", "Sources"),
     ]
     page(
         f"practice-{practice}.html",
@@ -1051,22 +1082,14 @@ FAMILY_CAPTION = {}
 
 
 def practice_cards():
-    """Practice directory with the same pinned counts used in section 6."""
+    """Definition directory; finding counts belong to the evidence base."""
     cards = []
     for p in PRACTICE_IDS:
-        node = "practice:" + p
-        c = review_coverage.load().counts(node)
-        share = round(100 * c["reviewed_kept"] / c["retained_total"]) if c["retained_total"] else 0
         cards.append(
             f'<article class="pcard"><h3>{link(f"practice-{p}.html", esc(practice_name(p)))}</h3>'
             f'<p class="pdesc">{esc(PRACTICE_TEXT[p][0])}</p>'
-            f'<p class="pmain">{pages_coverage.progress(node)} reviewed and kept / total retained</p>'
-            f'<div class="meter" role="img" aria-label="{share} percent of retained findings reviewed and kept">'
-            f'<span style="width:{share}%"></span></div>'
-            '<p>' + pages_coverage.finding_link(f"{c['awaiting']:,} awaiting review or resolution", node, state="awaiting")
-            + f" (including {c['held']} held). "
-            + pages_coverage.finding_link(f"{c['rejected']} rejected", node, state="rejected") + '.</p>'
-            + pages_coverage.finding_link("Browse findings →", node) + '</article>'
+            f'<p>{link(f"practice-{p}.html#current-families", "Read definitions and sub-practices →")}</p>'
+            f'<p class="basis">{link(f"evidence-practice-{p}.html", "Evidence and review status (section 6) →")}</p></article>'
         )
     return f'<div class="pgrid">{"".join(cards)}</div>'
 
@@ -1123,11 +1146,10 @@ def build():
     )
     body = (
         '<h2 id="evidence"><span id="review-coverage"></span>Choose a practice</h2>'
-        '<p>Each card counts unique findings at the practice and its more specific scopes. Pending findings remain '
-        'visible before synthesis. Open a practice for definitions, or browse its findings in section 6.</p>'
+        '<p>Explore what each practice includes, its boundaries and its sub-practices. '
+        'Evidence findings and review progress are reported separately in section 6.</p>'
         + practice_cards()
-        + '<p class="basis">Bars show review progress, not evidence strength. '
-        + link('evidence-counts.html#practice', 'The same review counts as a table, with definitions') + '.</p>'
+        + '<p class="basis">' + link('evidence-counts.html#practice', 'Compare evidence coverage and review status in section 6') + '.</p>'
         '<details class="practice-detail"><summary>Historical recipe output counts</summary>'
         '<h2 id="rows">Historical recipe rows by practice and table</h2>'
         "<p>These are output rows from the earlier recipe edition, not collected findings. "
@@ -1155,7 +1177,7 @@ def build():
         "practices.html",
         "Practices",
         body,
-        lead="What each practice means, which sub-practices it includes, and how much of its evidence has been reviewed.",
+        lead="What each practice means, which sub-practices it includes, and where its boundaries lie.",
     )
     for p in PRACTICE_IDS:
         practice_page(p)

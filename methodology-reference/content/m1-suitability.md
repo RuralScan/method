@@ -1,7 +1,7 @@
 ---
-title: "M1: Suitability to opportunity space"
+title: "M1: How suitability is calculated"
 slug: m1-suitability
-summary: Interpret family-level suitability, host requirements, exclusions, unknown areas and the candidate footprint.
+summary: Follow the calculation from spatial inputs through accepted responses, gates and weights to family-level suitability.
 sources:
   - methodology/modules/M1_suitability.md
   - schema/spec.md
@@ -16,7 +16,7 @@ sources:
 
 ## Question this module answers
 
-Module 1 (M1) asks where a nature-based solution could be considered, given terrain, climate, soils, the existing land-use system and applicable exclusions. It produces a suitability assessment and identifies the **opportunity space** for further investigation. Development priorities are assessed separately in [[ch:m4-hotspots]]; benefits and costs are compared in [[ch:m5-scorecard]]. [src: methodology/modules/M1_suitability.md §2. Question answered]
+Module 1 (M1) asks where a nature-based solution could be considered, given terrain, climate, soils, the existing land-use system and applicable exclusions. This chapter explains the calculation: prepare spatial inputs, apply accepted suitability responses, retain host and exclusion gates, then combine criteria under the recorded run policy. The next chapter, [[ch:m3-characterisation|Opportunity space]], explains how the resulting candidate footprint is described, including infrastructure exposure. Development priorities are assessed separately in [[ch:m4-hotspots]]; benefits and costs are compared in [[ch:m5-scorecard]]. [src: methodology/modules/M1_suitability.md §2. Question answered]
 
 M1 applies an accepted mapping to spatial data. New mappings are proposed through [[ch:suitability-synthesis|agent-led T4 synthesis]] and recorded scientific review. The agent's evidence judgement and the subsequent spatial calculation are separate steps: a runtime evaluates the accepted response and run settings; it does not derive a threshold directly from a paper.
 
@@ -86,7 +86,7 @@ Here `S(x)` is the suitability index at location `x`, `f_j(x)` is the selected r
 
 Weighted combination allows a high score on one criterion to offset a low score on another. Gates remain outside that combination. Test plausible alternatives, including limiting-factor behaviour where required by the run policy, and report whether they change the candidate areas. [src: methodology/T4_developer_contract.md §Approved first-pass policy]
 
-### 5. Preserve pixel states and explain the opportunity-space boundary
+### 5. Preserve excluded, unknown and scored states
 
 Table: Interpretation of spatial states before reporting an opportunity space.
 
@@ -100,7 +100,7 @@ Table: Interpretation of spatial states before reporting an opportunity space.
 
 Known exclusion takes precedence over unknown inputs. Otherwise missing required information remains unknown, not zero and not suitable by default. Report input and score coverage beside the map. [src: methodology/T4_developer_contract.md §Planted host and exclusion contracts]
 
-State the rule used to select candidate areas and any display-class boundaries. Relative classes describe a location's position within a reference area; they are not universal thresholds of success. Changing the area or class breaks can change a relative shortlist. Keep excluded and unknown cells visible as separate states. [src: methodology/modules/M1_suitability.md §6.8 Classification & fingerprint extraction] [src: method:handbook/implement-a-scan.md §2. Run and interpret the first pass]
+Use these separate states when defining the candidate footprint in [[ch:m3-characterisation|Opportunity space]]. Selecting a footprint is distinct from calculating its suitability index.
 
 ## Worked illustration: evidence without a score
 

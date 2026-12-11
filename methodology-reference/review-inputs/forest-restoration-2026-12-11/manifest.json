@@ -1,0 +1,15 @@
+{
+  "repository": "RuralScan/evidence",
+  "revision": "b3d25f1b0cb29335fe9034e7c61bbd5dd37b336d",
+  "pr": "https://github.com/RuralScan/evidence/pull/184",
+  "files": {
+    "proposed-overrides.csv": {
+      "path": "suitability/overrides/reviews/forest-restoration-2026-12-11/proposed-overrides.csv",
+      "sha256": "25f9544053b4b87d72d398df4a2d049e53dbe9f33ac66b53c680653494c3674b"
+    },
+    "evidence-audit.csv": {
+      "path": "suitability/overrides/reviews/forest-restoration-2026-12-11/evidence-audit.csv",
+      "sha256": "a3f606f18a41fa92896f47d394a17db26b738d320eb41c6196df7fc8d58ac204"
+    }
+  }
+}

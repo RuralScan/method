@@ -9,10 +9,13 @@ def plain(value):
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value))).strip()
 
 
-def number_displays(body, title):
-    """Page-local sequences; preserve authored captions and describe uncaptained tables."""
+def number_displays(body, title, prefix, starts=None):
+    """Section/chapter sequences; preserve descriptions and source quotation numbers."""
+    if not re.fullmatch(r"[1-9]\d*(?:\.\d+)*", str(prefix)):
+        raise ValueError("A numeric section or chapter prefix is required")
+    starts = starts or {}
     for kind, caption_tag, label in (("table", "caption", "Table"), ("figure", "figcaption", "Figure")):
-        counter = 0
+        counter = starts.get(kind, 0)
         source = body
 
         def render(match):
@@ -31,7 +34,7 @@ def number_displays(body, title):
                 raise ValueError(f"Figure without a descriptive caption on {title}")
             if not plain(description):
                 raise ValueError(f"Empty {kind} caption on {title}")
-            caption = f"<{caption_tag}>{label} {counter}. {description}</{caption_tag}>"
+            caption = f"<{caption_tag}>{label} {prefix}.{counter}. {description}</{caption_tag}>"
             if cap:
                 return block[:cap.start()] + caption + block[cap.end():]
             opening = re.match(r"<table\b[^>]*>", block)
@@ -41,14 +44,39 @@ def number_displays(body, title):
     return body
 
 
+def number_site(pages):
+    """Continue counters across detail pages sharing a scope, independent of build order."""
+    counts = {}
+    # Section landing pages precede auxiliary/detail pages sharing their scope.
+    landing = {"index.html", "method.html", "evidence-methods.html", "data-model.html", "practices.html", "evidence-base.html", "editions.html", "ch-system-setup.html"}
+    for name in sorted(pages, key=lambda n: (n not in landing, n)):
+        html = pages[name]
+        scope = re.search(r'<main\b[^>]*data-caption-scope="([\d.]+)"', html)
+        if not scope:
+            raise ValueError(f"No caption scope on {name}")
+        prefix = scope[1]
+        starts = counts.setdefault(prefix, {"table": 0, "figure": 0})
+        html = re.sub(r' data-(?:table|figure)-start="\d+"', '', html)
+        html = re.sub(r'<main\b', f'<main data-table-start="{starts["table"]}" data-figure-start="{starts["figure"]}"', html, count=1)
+        pages[name] = number_displays(html, name, prefix, starts)
+        for kind in starts:
+            starts[kind] += len(re.findall(rf'<{kind}\b', html))
+
+
 class CaptionAudit(HTMLParser):
-    def __init__(self):
+    def __init__(self, prefix=None, starts=None):
         super().__init__()
         self.stack = []
         self.errors = []
-        self.counts = {"table": 0, "figure": 0}
+        self.prefix = prefix
+        self.counts = dict(starts or {"table": 0, "figure": 0})
 
     def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            attrs = dict(attrs)
+            self.prefix = attrs.get("data-caption-scope", self.prefix)
+            for kind in self.counts:
+                self.counts[kind] = int(attrs.get(f"data-{kind}-start", 0))
         if tag in self.counts:
             self.counts[tag] += 1
             self.stack.append(dict(kind=tag, number=self.counts[tag], captions=[], reading=False))
@@ -68,14 +96,14 @@ class CaptionAudit(HTMLParser):
             current["reading"] = False
         elif tag == current["kind"]:
             self.stack.pop()
-            prefix = f"{tag.title()} {current['number']}. "
+            prefix = f"{tag.title()} {self.prefix}.{current['number']}. "
             captions = current["captions"]
             if len(captions) != 1 or not captions[0].startswith(prefix) or not captions[0][len(prefix):].strip():
                 self.errors.append(f"{tag} {current['number']}: expected one numbered, descriptive caption")
 
 
-def audit(html):
-    parser = CaptionAudit()
+def audit(html, prefix=None, starts=None):
+    parser = CaptionAudit(prefix, starts)
     parser.feed(html)
     if parser.stack:
         parser.errors.append("Unclosed table or figure")

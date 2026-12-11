@@ -1,0 +1,79 @@
+{
+  "captured_on": "2026-12-11",
+  "visual_version": "2.2.1",
+  "capture": "Chrome browser screenshot, first 1200 CSS pixels of main content, light theme; unedited JPEG",
+  "viewport": {
+    "width": 1266,
+    "height": 1283
+  },
+  "scope": "Illustrative mock-up; example data, not pilot results. Images preserve captured display and do not define analytical rules.",
+  "screens": [
+    {
+      "file": "01-setup.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/01-setup.html",
+      "sha256": "561b62279a6507208b7d92142cb6b7659bbe1395d1fbab0e5ae9e46a2a8c5d76"
+    },
+    {
+      "file": "02-practices.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/02-practices.html",
+      "sha256": "15b9b333f5c18dc42f04757c89d67756383df578bf85f1c524ed282fd004162b"
+    },
+    {
+      "file": "03-opportunity.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/03-opportunity.html",
+      "sha256": "97419a325f85d0ca576351778a1d1651c3e1684effc201a8c9a369d8ca8b4652"
+    },
+    {
+      "file": "04-risk.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/04-risk.html",
+      "sha256": "30500d5dea0393c9806df31deab9bc6b18e3ff2fa48b5e1ec045ec1f38cc4608"
+    },
+    {
+      "file": "05-hotspots.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/05-hotspots.html",
+      "sha256": "6338549b4384bccbdcbe18298a66620c2bd87e9f76d22cc46280c8379a98a02a"
+    },
+    {
+      "file": "06-comparison.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/06-comparison.html",
+      "sha256": "807d86d65741c2ad986654024496d10fcd0db523cab47e50ccf8be36574e6f8d"
+    },
+    {
+      "file": "07-next.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/07-next.html",
+      "sha256": "cd8fd7440437d2239211926d3aaabf11d4752c1b1c5279f25844dff7f456c44c"
+    }
+  ],
+  "chapter_screens": [
+    {
+      "file": "config-datasets.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/00-config.html?tab=1",
+      "state": "C.1 Datasets selected",
+      "captured_on": "2026-12-11",
+      "capture": "Unedited browser screenshot of first 1100 CSS pixels of main content",
+      "width": 1251,
+      "height": 1100,
+      "sha256": "bf54017c20f74184c8aa45d62cf1c74ba500698a0077cb774e502280d474b7d1"
+    },
+    {
+      "file": "config-suitability.jpg",
+      "url": "https://ciat.github.io/nbs_ruralscan/redesign/00-config.html?tab=2",
+      "state": "C.2 Suitability functions selected; example response values only",
+      "captured_on": "2026-12-11",
+      "capture": "Unedited browser screenshot of first 1100 CSS pixels of main content",
+      "width": 1251,
+      "height": 1100,
+      "sha256": "756fdd8aba448752930115bd1c20254972ef8621f50ead48aba5d2b32e70e14c"
+    },
+    {
+      "file": "infrastructure-exposure.jpg",
+      "url": "https://ruralscan.github.io/method/wireframe/flood-exposure.html#opportunity",
+      "state": "Haiti selected; World Bank RP25; standalone integration preview, no runtime results",
+      "captured_on": "2026-12-11",
+      "capture": "Unedited browser screenshot of first 1100 CSS pixels of main content",
+      "width": 1228,
+      "height": 1100,
+      "sha256": "145bc5c471d95a69a35512e602de28651ace699c9d8ef86ef89d41b74149d5fe"
+    }
+  ]
+}
