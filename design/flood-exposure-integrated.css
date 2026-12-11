@@ -132,3 +132,10 @@
 }
 @media(max-width:600px){#infrastructure-module .exposure-infographic{grid-template-columns:1fr}
 }
+
+#infrastructure-module .electrical-diagnostic {border:1px solid var(--accent);padding:20px;margin:28px 0;scroll-margin-top:210px}
+#infrastructure-module .electrical-records {min-width:760px}
+#infrastructure-module .electrical-records th {width:25%}
+#infrastructure-module .electrical-records td {width:37.5%}
+#infrastructure-module .electrical-records ul {padding-left:20px;margin:0}
+#infrastructure-module .electrical-records tr {scroll-margin-top:210px}

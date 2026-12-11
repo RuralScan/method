@@ -54,8 +54,14 @@
       return `<figure><svg viewBox="${geo.viewBox}" role="img" aria-label="${asset.name}: ${mode==='amount'?'illustrative exposed '+asset.unit+' per 5 km cell':'illustrative flood depth'}, shared Sierra Leone opportunity footprint">
       <defs><clipPath id="land-${i}"><path d="${geo.land}"/></clipPath><pattern id="unknown-${i}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6d89c"/><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#7b4b13" stroke-width="1.6"/></pattern></defs>
       <rect x="352" y="14" width="590" height="606" fill="#cce3ee"/><path d="${geo.land}" fill="#c5cbc7" stroke="#78867f" stroke-width="1.5"/><g clip-path="url(#land-${i})">${raster}<g fill="none" stroke="#9ca8a1" stroke-width="0.7">${geo.districts.map(d=>`<path d="${d}"/>`).join('')}</g><g class="water-overlay">${water.lakes.map(l=>`<path d="${l.path}" fill="#72b4d5" stroke="#246b97" stroke-width="1.2"/>`).join('')}${water.rivers.map(r=>`<path d="${r.path}" fill="none" stroke="white" stroke-width="3.1"/><path d="${r.path}" fill="none" stroke="#246b97" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g><path d="${geo.outline}" fill="none" stroke="#1f2a26" stroke-width="2.2"/></g><text x="365" y="510" fill="#3f728d" font-size="12" letter-spacing="1.2" transform="rotate(-55 365 510)">ATLANTIC OCEAN</text></svg><figcaption>${asset.name}<span class="small metric-label">${mode==='amount'?'Exposed '+asset.unit+' per 5 km cell · illustrative':'Flood depth · illustrative'}</span><div class="panel-key">${legend}</div><div class="panel-key"><span><i class="sw outline"></i>Selected opportunity space</span><span><i class="sw" style="background:#c5cbc7"></i>Outside opportunity space</span></div></figcaption></figure>`;
-    }).join('') + '<div class="electric-sites"><h3>Electrical sites</h3><p class="pill">Inventory not yet assessed</p><p>Substations, transformers and generation facilities need a separate site inventory. No exposure count, capacity or service impact is shown.</p><p class="small">Electricity routes are shown separately in kilometres. Flooded ground beneath overhead lines does not establish submerged conductors, equipment damage or outages.</p></div>';
+    }).join('') + '<div class="electric-sites"><h3>Electrical sites</h3><p class="pill">No Sierra Leone site inventory connected</p><p>Real Artibonite site and component diagnostics are available separately below. They do not populate this illustrative opportunity footprint.</p><button type="button" data-electrical-open>View Artibonite electrical diagnostic</button><p class="small">Electricity routes are shown separately in kilometres. Flooded ground beneath overhead lines does not establish submerged conductors, equipment damage or outages.</p></div>';
   }
+
+  host.addEventListener('click', event => {
+    if (!event.target.closest('[data-electrical-open]')) return;
+    const panel = $('artibonite-electrical');
+    if (panel) { panel.open = true; panel.scrollIntoView({block:'start',behavior:'smooth'}); }
+  });
 
   function renderSummary() {
     const classes = Array.from(host.querySelectorAll('#summary-classes input:checked')).map(el => el.value);
@@ -128,6 +134,11 @@
   function showPanelFromHash() {
     const requested = location.hash.slice(1);
     if (hazardIds.includes(requested)) activeHazard = requested;
+    if (requested === 'artibonite-electrical' || requested.startsWith('electrical-')) {
+      activeHazard = 'flood';
+      const diagnostic = $('artibonite-electrical');
+      if (diagnostic) { diagnostic.open = true; if (requested.startsWith('electrical-')) diagnostic.querySelector('details').open = true; }
+    }
     const surface = ['hotspots','sources'].includes(requested) ? requested : 'opportunity';
     surfaceIds.forEach(id => { $(id).hidden = id !== surface; });
     hazardIds.forEach(id => { $(id).hidden = id !== activeHazard; });
