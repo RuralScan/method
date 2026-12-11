@@ -111,4 +111,4 @@ C.5 and the integrated visual methodology now share `opportunity-classification-
 
 The old 0–100 settings no longer control these maps. Source-reference country switching does not turn the Sierra Leone geometry into Haiti observations. Future hazard projections and actual source coverage remain unassessed; infrastructure scoring remains held. Exposed asset-count colour breaks in 3.5 remain illustrative display bins, distinct from the approved flood-depth classes.
 
-Validation: `node --test design/*test.cjs`; browser walkthrough of all seven stages, C.5, 3.4 and 3.5; practice switching and shared boundaries. Review PR #179; no merge or publication.
+Validation: `node --test design/*test.cjs`; browser walkthrough of all seven stages, C.5, 3.4 and 3.5; practice switching and shared boundaries. Review PR #184 (follow-up to merged #179); no merge or publication.
