@@ -38,7 +38,7 @@ jobs:
         id: reference_source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: c5b2f2ad75b5fdc65427ea552903ac6426cc2311
+          ref: d00b94aa5b15e8d459736c332a73fbcf6ec82747
           path: reference-src
           fetch-depth: 0
           persist-credentials: false
@@ -53,13 +53,13 @@ jobs:
           root = Path('site/wireframe')
           page = root / 'flood-exposure.html'
           text = page.read_text()
-          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/c5b2f2ad75b5fdc65427ea552903ac6426cc2311/design/README.md"')
+          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/d00b94aa5b15e8d459736c332a73fbcf6ec82747/design/README.md"')
           text = text.replace('Standalone visual integration preview: no runtime binding, source geometry, inventory, deployment or scientific scoring release.', 'Published visual integration preview: no runtime binding, source geometry, inventory or scientific scoring release.')
           page.write_text(text)
           assert 'id="opportunity"' in text and 'id="hotspots"' in text
           assert 'World Bank RP25' in text and 'JRC RP20' in text
           assert 'src="flood-exposure.js"' in text
-          manifest = {'source_revision': 'c5b2f2ad75b5fdc65427ea552903ac6426cc2311',
+          manifest = {'source_revision': 'd00b94aa5b15e8d459736c332a73fbcf6ec82747',
                       'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (page, root / 'flood-exposure.js')}}
           (root / 'publication.json').write_text(json.dumps(manifest, indent=2) + '\n')
