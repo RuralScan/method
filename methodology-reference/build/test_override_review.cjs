@@ -40,7 +40,7 @@ test('show-all resets filters even when the URL already names the catalogue',asy
   const nodes={};
   const element=()=>({value:'',listeners:{},addEventListener(event,fn){this.listeners[event]=fn;},set innerHTML(value){this.html=value;this.value='';},get innerHTML(){return this.html;}});
   for(const key of ['[data-practice]','[data-family]','[data-count]','[data-cards]','[data-reset]'])nodes[key]=element();
-  const root={dataset:{source:'data/t4-overrides.json'},querySelector:key=>nodes[key]};
+  const root={dataset:{source:'data/t4-overrides.json'},querySelector:key=>nodes[key],closest:()=>({dataset:{captionScope:'3.11'},querySelectorAll:()=>[]}),querySelectorAll:()=>[]};
   const context={URL,module:{exports:{}},location:{hash:'#overrides'},history:{replaceState(a,b,h){context.location.hash=h;}},fetch:async()=>({ok:true,json:async()=>model()}),document:{baseURI:'https://example.org/',readyState:'complete',querySelectorAll:()=>[root]},window:{addEventListener(){}}};
   vm.runInNewContext(fs.readFileSync(require.resolve('./override-review.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));

@@ -134,6 +134,20 @@
 
   }
   function routeId(hash) { return hash.startsWith('#overrides/') ? hash.slice(11) : ''; }
+  function numberCaptions(root) {
+    const main = root.closest('main'), scope = main?.dataset.captionScope || '3.2';
+    for (const [selector,label] of [['figcaption','Figure'],['caption','Table']]) {
+      let next = 0;
+      for (const caption of (main || document).querySelectorAll(selector)) {
+        if (root.contains(caption)) continue;
+        const prefix = `${label} ${scope}.`;
+        if (caption.textContent.startsWith(prefix)) next = Math.max(next, parseInt(caption.textContent.slice(prefix.length),10) || 0);
+      }
+      for (const caption of root.querySelectorAll(selector)) {
+        caption.textContent = `${label} ${scope}.${++next}. ` + caption.textContent.replace(/^(Figure|Table) [\d.]+\s*/, '');
+      }
+    }
+  }
   async function mount(root) {
     try {
       const response = await fetch(new URL(root.dataset.source, document.baseURI));
@@ -154,6 +168,7 @@
         const reviews = selectWorksheets(model, practice.value, family.value, id);
         root.querySelector('[data-count]').textContent = `${items.length} typed candidates · ${reviews.length} non-executable reviews · no active relationships`;
         root.querySelector('[data-cards]').innerHTML = items.map(i => renderCard(i,model)).join('') + reviews.map(r=>worksheetCard(r,model)).join('') || '<p>No matching pending rule in this snapshot.</p>';
+        numberCaptions(root);
       }
       function filter() { if (routeId(location.hash)) history.replaceState(null,'','#overrides'); render(); }
       practice.addEventListener('change',()=>{families();filter();}); family.addEventListener('change',filter);
