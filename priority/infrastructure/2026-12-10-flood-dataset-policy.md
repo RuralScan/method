@@ -2,20 +2,20 @@
 
 ## Decision and scope
 
-On 10 December 2026 Pete selected **JRC as the global default, World Bank for Haiti, and Google as supporting evidence**, and requested integration into Opportunity space and optional hotspot priority. This accepts source roles; it does not establish model accuracy, resolve blank-cell meaning, approve a damage function, or release a runtime binding.
+On 10 December 2026 Pete selected **JRC as the global default, World Bank for Haiti, and Google as supporting evidence**, and requested integration into Opportunity space and optional hotspot priority. **On 11 December Pete selected World Bank RP25 as the Haiti default and retained JRC RP20 globally, with return periods clearly labelled.** This accepts source roles and these context-specific event defaults; it does not establish model accuracy, resolve blank-cell meaning, approve a damage function, or release a runtime binding.
 
 | Context | Primary river-hazard source | Supporting evidence | Alternative-model check |
 |---|---|---|---|
-| Global | JRC/CEMS global river-flood raw depth, verified edition/band | Google inundation history where delivered | Suitable country/local source where available |
-| Haiti (HTI) | World Bank Haiti revised June 2021 flood-depth maps, provisional country override | Google inundation history | JRC at the same return period |
+| Global | JRC/CEMS global river-flood raw depth, **20-year event (RP20)**, verified edition/band | Google inundation history where delivered | Suitable country/local source where available |
+| Haiti (HTI) | World Bank Haiti revised June 2021 flood-depth maps, **25-year event (RP25)**, provisional country override | Google inundation history | JRC at the same return period |
 
-The country override takes precedence over the global source, but never changes the event silently. Native source, edition, band, return period, model scope, inventory date and coverage flags accompany every output. The country choice is not a pixel-by-pixel gap-filling rule: World Bank blanks must not automatically be filled with JRC or Google.
+The country override takes precedence: selecting Haiti initializes World Bank RP25; selecting Global initializes JRC RP20. Both source and event must be visible on Opportunity space, Hotspot priority and any exported summary. This approved change of default must not be presented as a matched-event comparison. Native source, edition, band, return period, model scope, inventory date and coverage flags accompany every output. The country choice is not a pixel-by-pixel gap-filling rule: World Bank blanks must not automatically be filled with JRC or Google.
 
 ## Event selection and depth
 
-The [8 December core opportunity rule](../research/2026-11-25-flood-hazard-classes.md#haiti-check-of-the-rp20-depth-classes) approved **JRC RP20**. Source choice above does not rescind that return-period decision. JRC offers RP10/20/50/75/100/200/500; the selected World Bank distribution offers RP5/25/100. If RP20 is requested in Haiti, report “World Bank has no 20-year layer” and require an explicit supported scenario selection or an explicitly selected JRC alternative. Do not relabel RP25 as RP20, interpolate a synthetic RP20, or silently fall back to JRC.
+The [8 December core opportunity rule](../research/2026-11-25-flood-hazard-classes.md#haiti-check-of-the-rp20-depth-classes) approved **JRC RP20**. The 11 December decision retains that global default and explicitly establishes World Bank RP25 for Haiti. JRC offers RP10/20/50/75/100/200/500; the selected World Bank distribution offers RP5/25/100. If RP20 is requested in Haiti, report “World Bank has no 20-year layer” and require an explicit supported scenario selection or an explicitly selected JRC alternative. Do not relabel RP25 as RP20, interpolate a synthetic RP20, or silently fall back to JRC.
 
-Use RP100 for the existing matched-model comparison example; it is not a newly approved universal baseline. Haiti RP25 remains a distinct available scenario. Cross-country comparisons require matching event definitions. No map combines return periods by average or maximum.
+Use RP100 for the existing matched-model comparison example; it is not a newly approved universal baseline. Haiti RP25 is now the approved country default, distinct from global RP20. Cross-country comparisons require matching event definitions. No map combines return periods by average or maximum.
 
 Depth is water depth in metres. World Bank's **10 m** and JRC's approximately **90 m** refer to horizontal cell resolution, not water depth or demonstrated accuracy.
 
@@ -25,7 +25,7 @@ For the infrastructure overlay, count any valid published positive-depth overlap
 
 Stage 03 infrastructure section shows:
 
-1. Primary source resolved from context, selected event and native resolution; country override labelled. Controls expose only supported events, with the unavailable-event state above.
+1. Primary source and event resolved from context: **Global — JRC · 20-year river flood**; **Haiti — World Bank · 25-year flood**. Show native resolution separately; label country override and the differing return periods. Controls expose only supported events, with the unavailable-event state above.
 2. Flood-depth map with raw depth on inspection, display bands, separate coverage interpretation and JRC auxiliary exclusions where applicable.
 3. Mapped roads/power line kilometres, buildings and facility records by asset type and exposure band. Points and footprints keep their different geometry semantics. Record positive-area/length overlap, partial overlap and identity flags. Never sum line kilometres, building area and facility counts into an unexplained total.
 4. Optional **Google historical wetness (1999–2020)** evidence toggle, with legend distinct from modelled flood depth; alternative JRC comparison toggle in Haiti at matching return period.
@@ -35,7 +35,7 @@ Department-wide diagnostic numbers must not appear as results for a smaller oppo
 
 ## Optional hotspot priority: presentation and eligibility
 
-Retain one optional **Infrastructure exposed to river flooding** entry, off by default, alongside the existing problem menu. Selecting it uses one primary hazard source and explicit event. Google supporting evidence and the alternative JRC model never receive additional weights or additive priority points.
+Retain one optional **Infrastructure exposed to river flooding** entry, off by default, alongside the existing problem menu. Selecting it uses one primary hazard source and explicit event, shown beside the optional control: **JRC · 20-year** globally or **World Bank · 25-year** for Haiti. Changing context resets to the approved context default and updates both surfaces; an intentional scenario override stays clearly labelled. Google supporting evidence and the alternative JRC model never receive additional weights or additive priority points.
 
 Before scoring, require comparable inventory coverage, interpretable assessed hazard coverage, a declared denominator in the relevant asset unit, and an accepted transformation/aggregation rule. Existing positive-footprint overlays alone do not satisfy these gates. Show the control with an eligibility explanation; while gates remain unresolved, offer descriptive exposure and suppress its numerical contribution. Do not silently assign zero, renormalize away missing coverage, or fabricate hotspot rankings.
 
@@ -59,7 +59,7 @@ Google history derives from GLAD satellite observations for 1999–2020 at 128 m
 
 - Global RP20 selects JRC raw continuous RP20 depth; raw values 0.5, 1 and 3 m display in the existing low, medium and high bands.
 - Haiti RP100 selects World Bank RP100. JRC RP100 can be compared separately; no mixed-source raster is generated.
-- Haiti RP20 shows unsupported-event state for World Bank; it does not choose RP25 without user action.
+- Selecting Haiti initializes World Bank RP25; selecting Global again restores JRC RP20. Both surfaces and summaries update their source/event labels. An explicitly requested Haiti RP20 remains unsupported by World Bank; require an explicit JRC alternative instead of relabelling RP25.
 - A NoData asset is outside mapped footprint with unresolved interpretation, not “unexposed”. A missing inventory is not zero assets.
 - Turning Google evidence on changes evidence display only, never hazard depth or priority score.
 - With unresolved assessed coverage, optional priority stays unscored and explains the hold. Descriptive mapped exposure remains available.

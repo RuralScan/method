@@ -6,11 +6,11 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
-## [0.32.0] - 2026-12-10
+## [0.32.0] - 2026-12-11
 
 - Select JRC river-flood depth globally and World Bank flood depth for Haiti, with Google historical wetness as unscored supporting evidence.
 - Define opportunity-space exposure and optional hotspot-priority presentation, preserving explicit return periods, unresolved blank-cell interpretation and coverage/denominator gates.
-- Preserve existing RP20 and depth-band decisions; no damage function, numerical infrastructure weight or executable runtime binding is released.
+- Set World Bank RP25 as the Haiti default and retain JRC RP20 globally, clearly labelled on opportunity-space and optional-priority surfaces. Preserve depth-band decisions; no damage function, numerical infrastructure weight or executable runtime binding is released.
 
 ## [0.31.1] - 2026-12-10
 

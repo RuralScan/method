@@ -1,6 +1,6 @@
 # Contextual classification table
 
-**10 December flood source decision:** [JRC global / World Bank Haiti / Google supporting evidence](../infrastructure/2026-12-10-flood-dataset-policy.md). The 8 December RP20 depth bands remain; source choice does not silently change return period. Descriptive exposure and numerical-priority eligibility remain distinct.
+**10 December flood source decision:** [JRC global / World Bank Haiti / Google supporting evidence](../infrastructure/2026-12-10-flood-dataset-policy.md). The 8 December RP20 depth bands remain; 11 December approval sets Haiti RP25 alongside global RP20, both explicitly labelled. Descriptive exposure and numerical-priority eligibility remain distinct.
 
 **6 December drought decision.** [Agricultural drought frequency](../research/2026-12-06-agricultural-drought-frequency.md) is the approved opportunity classification. Cropland for crop systems and grassland for grazing systems are approved. Each assessment uses one score.
 
