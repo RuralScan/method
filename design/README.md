@@ -98,6 +98,6 @@ Rebuild the presentation snapshot with `python3 design/build-section-3.4.py /abs
 
 The archived v2.2.1 visual-method surface is copied into this method-owned review branch with local dependencies and navigation, leaving the retired CIAT checkout untouched. See [snapshot provenance](visual-method/README.md). This is a local/review integration, not a publication or runtime deployment. Latest Section 3.5 is integrated into the same page, with independent hazard tabs, shared opportunity cells/outline, source controls, amount maps and infographic. Both former standalone URLs redirect to this page. Other copied stages retain their baseline behaviour; the optional priority preview remains gated within 3.5.
 
-### Artibonite electrical records
+### Electrical infrastructure mock-up
 
-[Open the separate department diagnostic in 3.5](visual-method/03-opportunity.html?tab=5#artibonite-electrical). World Bank Haiti RP25 routes, electrical sites and components remain separate from the Sierra Leone illustrative maps. Expand all 18 records for uncertainty flags and parent/component relationships; the held solar-thermal identity stays excluded. [Pinned data and provenance](diagnostics/README.md). This diagnostic does not enable scoring.
+[Electrical sites and components](visual-method/03-opportunity.html?tab=5#electrical-mockup) demonstrates reporting categories and uncertainty states only. Real Artibonite diagnostic results were removed from the visual methodology at Pete’s request. No actual asset counts, record IDs or department results appear in this panel.

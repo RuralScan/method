@@ -76,3 +76,7 @@ Next data-integration task received from the critical-infrastructure session: ad
 ## 2026-12-11 — Artibonite electrical diagnostic integrated
 
 Completed the electrical follow-up: Section 3.5 Flood now contains a separate full-department Artibonite diagnostic for World Bank RP25. Route kilometres, site records, generator/components and held identities are reported separately. All 18 records retain depth, coverage, identity, equipment-location and parent/component flags. No diagnostic values enter the Sierra Leone illustrative maps or hotspot score. Pinned results, provenance and verification are in `design/diagnostics/`.
+
+## 2026-12-11 — Keep electrical presentation a mock-up
+
+Pete clarified that no actual case study is needed. Removed the Artibonite diagnostic, real counts and record table from 3.5. Kept the electrical reporting categories and expandable example uncertainty states. The real diagnostic remains owned by the critical-infrastructure work; it is not part of the visual-method presentation.
