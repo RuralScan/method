@@ -81,3 +81,7 @@ Rokel linework comes from Natural Earth's public-domain 1:10m rivers/lake-centre
 `waterContextCells` places display-only depth bands near the drawn river/lake edges, with a separate authored unknown-coverage patch. This is a visual fixture, not a distance-to-water hazard method, a JRC result or a change to approved thresholds. Land beyond the invented flood corridors is explicitly zero exposure in the example; this is not an inference from source NoData. Lake-interior cells are permanent water and have no example inventory. The same opportunity cells and outline are retained. No coastal flooding is inferred. Maps and summaries use the same revised fixture.
 
 Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_rivers_lake_centerlines.geojson ; terms: https://www.naturalearthdata.com/about/terms-of-use/ .
+
+### Map legibility update — 11 December
+
+Cell colours now carry infrastructure amounts without sample asset symbols or road/power traces. Every panel identifies the selected opportunity-space outline and grey land outside it. Water remains cartographic context; grey land does not mean no hazard.

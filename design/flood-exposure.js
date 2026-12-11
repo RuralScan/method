@@ -39,8 +39,6 @@
   function drawFigures() {
     const geo = window.FLOOD_MAP_BOUNDARIES;
     const mode = $('map-mode').value;
-    const symbols = $('show-symbols').checked;
-    const facilities = $('show-facilities').checked;
     const chosen = new Set(Array.from(document.querySelectorAll('#summary-classes input:checked')).map(el=>el.value));
     const depthColors = {low:'#b9d7e7',medium:'#579bc0',high:'#174f70'};
     const amountColors = ['#f0f2ef','#b8dac9','#52977a','#15513f'];
@@ -51,23 +49,10 @@
         const fill=c.depth==='water'?'#72b4d5':c.depth==='dry'?'#f0f2ef':c.depth==='unknown'?`url(#unknown-${i})`:!chosen.has(c.depth)?'#dce0e4':mode==='depth'?depthColors[c.depth]:amountColors[display.bin(v,asset.cuts)];
         return `<rect aria-hidden="true" x="${c.x}" y="${c.y}" width="${c.w+0.12}" height="${c.h+0.12}" fill="${fill}" ${c.depth==='unknown'?'stroke="#8a5819" stroke-width="0.9"':''}><title>${c.depth==='water'?'Permanent water (schematic lake)':c.depth==='dry'?'No exposure in illustrative scenario':c.depth==='unknown'?'Exposure unresolved':!chosen.has(c.depth)?'Depth class not selected':mode==='depth'?c.depth+' illustrative depth':v+' '+asset.unit+' exposed (illustrative)'}</title></rect>`;
       }).join('');
-      // Symbols and line traces are drawn only in occupied example cells.
-      const marks = cells.filter(c=>display.amount(c,i)>0 && (c.depth==='unknown'||chosen.has(c.depth))).map(c=>{
-        const x=c.x+c.w/2,y=c.y+c.h/2;
-        if(asset.symbol==='line'||asset.symbol==='power'){
-          if(!symbols || c.i%7!==0)return '';
-          const d=`M${c.x+0.5},${y+1.5}L${x},${y-1.5}L${c.x+c.w-0.5},${y+0.5}`;
-          return `<path d="${d}" fill="none" stroke="white" stroke-width="4.3"/><path d="${d}" fill="none" stroke="${asset.color}" stroke-width="2.5" ${asset.symbol==='power'?'stroke-dasharray="3 1"':''}/>`;
-        }
-        if(!facilities||asset.symbol==='none'||c.i%9!==0)return '';
-        if(asset.symbol==='square')return `<rect x="${x-2.5}" y="${y-2.5}" width="5" height="5" fill="#192d29" stroke="white" stroke-width="1"/>`;
-        return `<path d="M${x-3},${y}H${x+3}M${x},${y-3}V${y+3}" stroke="white" stroke-width="3.5"/><path d="M${x-3},${y}H${x+3}M${x},${y-3}V${y+3}" stroke="#192d29" stroke-width="1.7"/>`;
-      }).join('');
-      const key=asset.symbol==='line'?'━ Orange line: sample schematic road trace':asset.symbol==='power'?'┄ Purple dashed line: sample schematic electricity trace':asset.symbol==='square'?'■ Square: sample cell with school records; not one symbol per school':asset.symbol==='cross'?'+ Cross: sample cell with health records; not one symbol per facility':'Population shown by cell colour; no point symbols';
       const legend=mode==='amount'?asset.labels.map((label,n)=>`<span><i class="sw" style="background:${amountColors[n]}"></i>${label}</span>`).join(''):'<span><i class="sw" style="background:#f0f2ef"></i>No exposure in example</span><span><i class="sw depth-low"></i>0.09–<1 m</span><span><i class="sw depth-medium"></i>1–<3 m</span><span><i class="sw depth-high"></i>≥3 m</span>';
       return `<figure><svg viewBox="${geo.viewBox}" role="img" aria-label="${asset.name}: ${mode==='amount'?'illustrative exposed '+asset.unit+' per 5 km cell':'illustrative flood depth'}, shared Sierra Leone opportunity footprint">
       <defs><clipPath id="land-${i}"><path d="${geo.land}"/></clipPath><pattern id="unknown-${i}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6d89c"/><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#7b4b13" stroke-width="1.6"/></pattern></defs>
-      <rect x="352" y="14" width="590" height="606" fill="#cce3ee"/><path d="${geo.land}" fill="#f7f7f4" stroke="#78867f" stroke-width="1.5"/><g clip-path="url(#land-${i})">${raster}<g fill="none" stroke="#9ca8a1" stroke-width="0.7">${geo.districts.map(d=>`<path d="${d}"/>`).join('')}</g>${marks}<g class="water-overlay">${water.lakes.map(l=>`<path d="${l.path}" fill="#72b4d5" stroke="#246b97" stroke-width="1.2"/>`).join('')}${water.rivers.map(r=>`<path d="${r.path}" fill="none" stroke="white" stroke-width="3.1"/><path d="${r.path}" fill="none" stroke="#246b97" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g><path d="${geo.outline}" fill="none" stroke="#1f2a26" stroke-width="2.2"/></g><text x="365" y="510" fill="#3f728d" font-size="12" letter-spacing="1.2" transform="rotate(-55 365 510)">ATLANTIC OCEAN</text></svg><figcaption>${asset.name}<span class="small metric-label">${mode==='amount'?'Exposed '+asset.unit+' per 5 km cell · illustrative':'Flood depth · illustrative'}</span><div class="panel-key">${legend}</div><span class="small symbol-key">${key}${asset.symbol==='none'?'':(asset.symbol==='line'||asset.symbol==='power'?symbols:facilities)?'':' · off'}</span></figcaption></figure>`;
+      <rect x="352" y="14" width="590" height="606" fill="#cce3ee"/><path d="${geo.land}" fill="#c5cbc7" stroke="#78867f" stroke-width="1.5"/><g clip-path="url(#land-${i})">${raster}<g fill="none" stroke="#9ca8a1" stroke-width="0.7">${geo.districts.map(d=>`<path d="${d}"/>`).join('')}</g><g class="water-overlay">${water.lakes.map(l=>`<path d="${l.path}" fill="#72b4d5" stroke="#246b97" stroke-width="1.2"/>`).join('')}${water.rivers.map(r=>`<path d="${r.path}" fill="none" stroke="white" stroke-width="3.1"/><path d="${r.path}" fill="none" stroke="#246b97" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g><path d="${geo.outline}" fill="none" stroke="#1f2a26" stroke-width="2.2"/></g><text x="365" y="510" fill="#3f728d" font-size="12" letter-spacing="1.2" transform="rotate(-55 365 510)">ATLANTIC OCEAN</text></svg><figcaption>${asset.name}<span class="small metric-label">${mode==='amount'?'Exposed '+asset.unit+' per 5 km cell · illustrative':'Flood depth · illustrative'}</span><div class="panel-key">${legend}</div><div class="panel-key"><span><i class="sw outline"></i>Selected opportunity space</span><span><i class="sw" style="background:#c5cbc7"></i>Outside opportunity space</span></div></figcaption></figure>`;
     }).join('') + '<div class="electric-sites"><h3>Electrical sites</h3><p class="pill">Inventory not yet assessed</p><p>Substations, transformers and generation facilities need a separate site inventory. No exposure count, capacity or service impact is shown.</p><p class="small">Electricity routes are shown separately in kilometres. Flooded ground beneath overhead lines does not establish submerged conductors, equipment damage or outages.</p></div>';
   }
 
@@ -179,7 +164,7 @@
   window.addEventListener('hashchange',showPanelFromHash);
   window.addEventListener('popstate',showPanelFromHash);
   showPanelFromHash();
-  ['map-mode','show-symbols','show-facilities'].forEach(id=>$(id).addEventListener('change',drawFigures));
+  ['map-mode'].forEach(id=>$(id).addEventListener('change',drawFigures));
   document.querySelectorAll('#summary-classes input').forEach(input => input.addEventListener('change', renderSummary));
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => { summaryView = button.dataset.view; renderSummary(); }));
   renderSummary();
