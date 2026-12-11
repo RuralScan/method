@@ -38,7 +38,7 @@ jobs:
         id: reference_source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: d00b94aa5b15e8d459736c332a73fbcf6ec82747
+          ref: edc8543b15ea3c0a83e83ae9849a429431e575c7
           path: reference-src
           fetch-depth: 0
           persist-credentials: false
@@ -53,29 +53,39 @@ jobs:
           root = Path('site/wireframe')
           page = root / 'flood-exposure.html'
           text = page.read_text()
-          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/d00b94aa5b15e8d459736c332a73fbcf6ec82747/design/README.md"')
+          text = text.replace('href="README.md"', 'href="https://github.com/RuralScan/method/blob/edc8543b15ea3c0a83e83ae9849a429431e575c7/design/README.md"')
           text = text.replace('Standalone visual integration preview: no runtime binding, source geometry, inventory, deployment or scientific scoring release.', 'Published visual integration preview: no runtime binding, source geometry, inventory or scientific scoring release.')
           page.write_text(text)
           assert 'id="opportunity"' in text and 'id="hotspots"' in text
           assert 'World Bank RP25' in text and 'JRC RP20' in text
           assert 'src="flood-exposure.js"' in text
-          manifest = {'source_revision': 'd00b94aa5b15e8d459736c332a73fbcf6ec82747',
+          manifest = {'source_revision': 'edc8543b15ea3c0a83e83ae9849a429431e575c7',
                       'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (page, root / 'flood-exposure.js')}}
           (root / 'publication.json').write_text(json.dumps(manifest, indent=2) + '\n')
           PYTHON
-      - name: Read the evidence operating revision
+      - name: Read evidence and override review revisions
         id: reference_pins
         run: |
           revision=$(sed -nE 's/^EVIDENCE_OPERATING = "([0-9a-f]{40})"$/\1/p' reference-src/methodology-reference/build/core.py)
           test "${#revision}" -eq 40
           echo "evidence=$revision" >> "$GITHUB_OUTPUT"
+          override_revision=$(sed -nE 's/^OVERRIDE_REVIEW_REV = "([0-9a-f]{40})"$/\1/p' reference-src/methodology-reference/build/core.py)
+          test "${#override_revision}" -eq 40
+          echo "overrides=$override_revision" >> "$GITHUB_OUTPUT"
       - name: Check out the pinned evidence revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: RuralScan/evidence
           ref: ${{ steps.reference_pins.outputs.evidence }}
           path: evidence-src
+          persist-credentials: false
+      - name: Check out the pending override review revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: RuralScan/evidence
+          ref: ${{ steps.reference_pins.outputs.overrides }}
+          path: override-evidence-src
           persist-credentials: false
       - name: Check out the runtime source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -110,6 +120,7 @@ jobs:
           "$work/venv/bin/pip" install 'markdown==3.11.3' 'duckdb==1.5.3' 'pandas==2.3.1'
 
           export RURALSCAN_PEOPLE="$work/people.txt" RURALSCAN_EVIDENCE="$GITHUB_WORKSPACE/evidence-src"
+          export RURALSCAN_OVERRIDE_EVIDENCE="$GITHUB_WORKSPACE/override-evidence-src"
           export RURALSCAN_RUNTIME="$GITHUB_WORKSPACE/runtime-src" RURALSCAN_CIAT="$GITHUB_WORKSPACE/producer"
           "$work/venv/bin/python" -B build/fetch_package.py
           # A failed attribution check can report excerpts of private notes.
@@ -147,9 +158,16 @@ jobs:
           const fs = require("node:fs");
           const view = require("./site/reference/override-review.js");
           const model = view.validate(JSON.parse(fs.readFileSync("site/reference/data/t4-overrides.json", "utf8")));
-          if (model.records.length !== 4) throw Error("Expected four pending specialist rules");
-          if (view.selectWorksheets(model, "forest_restoration").length !== 3) throw Error("Expected three non-executable forest reviews");
-          console.log("Four pending candidates and three non-executable forest reviews; no runtime activation");
+          if (model.records.length !== 5) throw Error("Expected five pending specialist rules");
+          if (view.selectWorksheets(model, "forest_restoration").length !== 1) throw Error("Expected the independent forest safeguard review");
+          if (model.catalogues.length !== 2 || model.historical_worksheet_ids.length !== 2) throw Error("Missing append-only input or worksheet history");
+          const forest = view.select(model, "forest_restoration");
+          if (forest.length !== 1) throw Error("Missing forest climate candidate");
+          const html = view.renderCard(forest[0], model);
+          for (const text of ["AI² / (AI² + 0.01)", "not fitted restoration success", "pull/189", "No · inactive candidate"]) {
+            if (!html.includes(text)) throw Error("Missing forest disclosure: " + text);
+          }
+          console.log("Five pending candidates, independent safeguard and preserved review history; no runtime activation");
           JS
           test -s site/reference/ch-evidence-registry.html
           test -s site/reference/ch-combining-t4-evidence.html
