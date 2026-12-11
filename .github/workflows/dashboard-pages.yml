@@ -148,7 +148,8 @@ jobs:
           const view = require("./site/reference/override-review.js");
           const model = view.validate(JSON.parse(fs.readFileSync("site/reference/data/t4-overrides.json", "utf8")));
           if (model.records.length !== 4) throw Error("Expected four pending specialist rules");
-          console.log("Four pending rules, no runtime activation");
+          if (view.selectWorksheets(model, "forest_restoration").length !== 3) throw Error("Expected three non-executable forest reviews");
+          console.log("Four pending candidates and three non-executable forest reviews; no runtime activation");
           JS
           test -s site/reference/ch-evidence-registry.html
           test -s site/reference/ch-combining-t4-evidence.html
