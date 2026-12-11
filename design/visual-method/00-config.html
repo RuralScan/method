@@ -18,6 +18,7 @@
 
 .cfg-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0}.cfg-controls .fld{min-width:160px;max-width:300px}.cfg-flow{display:flex;flex-wrap:wrap;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--line);margin:16px 0}.cfg-flow span{flex:1;min-width:160px}.cfg-note{font-size:var(--t14);color:var(--ink-2)}.cfg-error{color:var(--loss)}.cfg-route{max-width:180px}.cfg-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.cfg-legend span{border-left:14px solid var(--s4);padding-left:6px}.cfg-preview svg{width:100%;max-height:340px}.cfg-preview{min-width:0}.cfg-clusters label{display:block;margin:12px 0}.cfg-controls input[type=number]{width:100px}#class-hist{width:100%;max-width:580px}.cfg-empty{padding:16px;border:1px solid var(--line)}
 </style>
+<link rel="stylesheet" href="../opportunity-classification-panel.css">
 </head>
 <body>
 <div id="chrome"></div>
@@ -113,8 +114,12 @@
   <!-- C.5 -->
   <section class="cfg tabpanel" role="tabpanel" id="tp-5" hidden>
     <div class="tp-head"><div><h2><span class="sec-n">C.5</span>Opportunity-space variable classes</h2><p class="need">How do low and high values become map classes?</p></div></div>
+    <p class="job-note">Approved class meanings, exact native-unit boundaries and source logic from the opportunity-variable classification decisions. Unverified observations remain <b>Not assessed</b>. No generic 0–100 cutoffs are approved.</p>
+    <label class="fld"><span>Variable</span><select id="class-variable"></select></label>
+    <div id="class-native-rule"></div>
+    <details id="class-synthetic"><summary>Illustrative map controls · synthetic 0–100 fixture only</summary>
     <p class="job-note">Classify each concern as <b>None 0 · Low 0.33 · Medium 0.66 · High 1</b>. Higher scores mean more concern, not more benefit or a probability. Thresholds are the default: three cutoffs, each included in the lower raw-value interval. Real rules need native units, context and evidence; the values below are synthetic examples only.</p>
-    <div class="cfg-controls"><label class="fld"><span>Variable</span><select id="class-variable"></select></label><label class="fld"><span>Direction: what does a higher value mean?</span><select id="class-direction"><option value="higher_worse">More concern</option><option value="higher_better">Less concern</option></select></label><label class="fld"><span>Classification method</span><select id="class-method"><option value="threshold">Thresholds · four concern classes</option><option value="quantile">Relative terciles · no “None” class</option></select></label><label class="fld" id="class-cuts-field"><span>Three upper-inclusive cutoffs (synthetic 0–100 index)</span><input id="class-cuts" value="0, 33.33, 66.67"></label></div>
+    <div class="cfg-controls"><label class="fld"><span>Direction: what does a higher value mean?</span><select id="class-direction"><option value="higher_worse">More concern</option><option value="higher_better">Less concern</option></select></label><label class="fld"><span>Classification method</span><select id="class-method"><option value="threshold">Thresholds · four concern classes</option><option value="quantile">Relative terciles · no “None” class</option></select></label><label class="fld" id="class-cuts-field"><span>Three upper-inclusive cutoffs (synthetic 0–100 index)</span><input id="class-cuts" value="0, 33.33, 66.67"></label></div>
     <div class="cfg-controls"><button type="button" class="btn" id="class-defaults">Reset illustrative thresholds</button><span class="sub">Reset selected variable only. These are not approved country defaults. Earlier 2/3/5-class settings are kept separately and are not imported as current rules.</span></div>
     <button type="button" class="btn-ghost" id="class-reference" hidden>Use current baseline selection as reference</button>
     <p id="class-default-status" role="status" aria-live="polite"></p>
@@ -123,6 +128,7 @@
     <p id="class-error" class="cfg-error" role="status"></p>
     <div class="tp-grid cfg-preview"><figure><svg id="class-map" role="img" aria-label="Classified opportunity-space variable"></svg><figcaption id="class-map-caption"></figcaption></figure><figure><svg id="class-hist" viewBox="0 0 560 250" role="img" aria-label="Variable distribution with class cut points"></svg><figcaption>Distribution of eligible selected cells · vertical lines mark class boundaries</figcaption></figure></div>
     <div class="cfg-legend" id="class-legend"></div><p id="class-summary" aria-live="polite"></p>
+    </details>
   </section>
 
   <!-- C.6 -->
@@ -146,6 +152,8 @@
 <script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
+<script src="../opportunity-classification-rules.js"></script>
+<script src="../opportunity-classification-panel.js"></script>
 <script src="v1b-classification.js?v=20261126-concern"></script>
 <script>
 (function () {
@@ -401,7 +409,7 @@
   rebuildMasks();
   var Classification = window.V1BClassification;
   var variableSelect = document.getElementById('class-variable');
-  variableSelect.innerHTML = Classification.variables.map(function(v){return '<option value="' + v.key + '">' + v.label + '</option>';}).join('');
+  variableSelect.innerHTML = Classification.variables.map(function(v){return '<option value="' + v.key + '">' + (OpportunityRules.rule(v.key).label) + '</option>';}).join('');
   function defaultCuts() {document.getElementById('class-cuts').value='0, 33.33, 66.67';}
   function classificationInputs() {
     var config = {direction:document.getElementById('class-direction').value,count:document.getElementById('class-method').value==='threshold'?4:3, method:document.getElementById('class-method').value,
@@ -416,6 +424,7 @@
     if(config.cuts && config.cuts.length) document.getElementById('class-cuts').value = config.cuts.join(', '); else defaultCuts();
   }
   function drawClasses(persist) {
+    OpportunityRules.mount(document.getElementById('class-native-rule'),variableSelect.value);
     var variable = variableSelect.value, label = variableSelect.options[variableSelect.selectedIndex].text, config = persist === true ? classificationInputs() : Classification.get(variable);
     document.getElementById('class-cuts-field').hidden = config.method !== 'threshold';
     document.getElementById('class-reference').hidden = config.method !== 'quantile';

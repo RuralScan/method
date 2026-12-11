@@ -468,7 +468,7 @@
       '<div class="cb-g cb-extent"><span class="cb-l">Opportunity extent · select classes</span>' + seg('classes', CLASSES, true) + '<small>Selected: ' + classWords(st) + '. At least one class; default Very high + High.</small></div>' +
       '<div class="cb-g"><span class="cb-l">View</span>' + seg('view', [['cells', '5 km cells'], ['adm2', 'Admin 2'], ['adm3', 'Admin 3']]) + '</div>' +
       '<div class="cb-g"><span class="cb-l">Climate</span>' + seg('climate', [['base', 'Baseline 1995–2014'], ['ssp', 'SSP2-4.5 ~2050']]) + '</div>' +
-      '<div class="cb-g"><label><input id="protected-context" type="checkbox"'+(st.protectedContext?' checked':'')+'> Protected areas · mock-up context</label></div>' +
+      '<div class="cb-g"><label><input id="protected-context" type="checkbox"'+(st.protectedContext?' checked':'')+'> Protected areas for nature · mock-up context</label></div>' +
       (opts.hotspot ? '<div class="cb-g"><span class="cb-l">Hotspot score</span>' + seg('hot', [['high', 'High+'], ['vh', 'Very high']]) + '</div>' : '') +
       '</div><p class="map-context-key" style="margin:0 auto;padding:4px 24px;max-width:1280px;font-size:13px">Map context: blue lines = watercourses (order unspecified); blue fill = lakes / sea; neighbouring land shown. Watercourses and lakes include schematic examples. Dashed purple = illustrative protected-area context when enabled; separate from legal-exclusion hatching.</p>';
   }
