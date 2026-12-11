@@ -172,6 +172,7 @@
 
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script src="v1b-priority-preview.js"></script>
@@ -239,8 +240,8 @@
     } else {
       M.paintCells(svg, F.cells, function (c) { return !R.sel(c) ? null : R.hot(c) ? 'hot' : 'opp'; });
       M.setLabels(svg, {});
-      t = 'Priority hotspots for planted silvoarable agroforestry'; s = 'Opportunity cells where need is ' + hotWords() + '.';
-      cap = 'Priority hotspots for planted silvoarable agroforestry (need ' + hotWords() + '), 5 km cells';
+      t = 'Priority hotspots for '+V1BUI.practices.find(function(p){return p.id===ST.practices[0];}).name; s = 'Opportunity cells where need is ' + hotWords() + '.';
+      cap = t+' (need ' + hotWords() + '), 5 km cells';
       lg = '<div class="lg-h">Hotspots</div><div class="lg-row">' + swk('--n4', 'Hotspot') + swk('--s1', 'Opportunity, need below ' + (ST.hot === 'vh' ? 'Very high' : 'High')) + '</div><div class="lg-row">' + sw('sw-out', 'Outside the opportunity space') + '</div>';
     }
     document.getElementById('t').textContent = t;

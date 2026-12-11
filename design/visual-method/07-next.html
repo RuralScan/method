@@ -63,7 +63,7 @@
               <li><b>Project design.</b> Compare fence layouts with land users, agree how access will be maintained, and assign responsibility for the agreed measures.</li>
               <li><b>Implementation.</b> The implementing partner checks whether herders can still use the route, provides a way to raise concerns and adjusts the fence if access is blocked.</li>
               <li>Which parcels are excluded at field scale?</li>
-              <li>How does planting affect local hydrology and water use?</li>
+              <li>How could the practice affect local hydrology and water use?</li>
               <li>Will farmers adopt, and on what terms?</li>
               <li>What baseline and comparison design will monitoring use?</li>
             </ol>
@@ -92,7 +92,7 @@
       </div>
     </aside>
   </div>
-  <p class="figcap"><b>Figure 7.1</b> · Scoping brief for planted silvoarable agroforestry, generated from the current selection</p>
+  <p class="figcap"><b>Figure 7.1</b> · Scoping brief for the selected practice · mock-up</p>
   <p class="plate-src">Map: geoBoundaries gbOpen v6 (CC-BY 4.0) with a synthetic example surface (seed 20261031). Figures in the brief come from the same example surface.</p>
 
   <section class="outside">
@@ -112,7 +112,7 @@
         <span class="tag">Not a stage of this scan</span>
         <h3>Feasibility studies</h3>
         <dl>
-          <dt id="road-feasibility">Infrastructure exposure (Haiti example)</dt><dd>If protecting roads, schools, health facilities or populated areas is a project objective, the feasibility team can assess the shortlisted site, compare design options and estimate any reduction in damage or disruption.</dd>
+          <dt id="road-feasibility">Infrastructure exposure</dt><dd>If protecting roads, schools, health facilities or populated areas is a project objective, the feasibility team can assess the shortlisted site, compare design options and estimate any reduction in damage or disruption.</dd>
           <dt>Hydrology</dt><dd>Water use and catchment effects.</dd>
           <dt>Site design</dt><dd>Species, spacing and layout per site.</dd>
           <dt>Costs and safeguards</dt><dd>Local budgets and environmental and social standards.</dd>
@@ -142,6 +142,7 @@
 
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script>
@@ -156,6 +157,8 @@
   var s = M.plate(document.getElementById('thumb'), { uid: 'th', labels: false, scale: false, cities: false, context: false, viewBox: '366 22 568 592' });
 
   function render(st) {
+    P=F.practices.find(function(p){return p.id===st.practices[0];});
+    document.querySelector(".d-scope").previousElementSibling.textContent="Scoping brief — "+P.name+", Sierra Leone (mock-up)";
     var R = F.rollup(st), T = R.totals, cw = V1BUI.classWords(st);
     var D = Object.keys(R.districts).map(function (k) { return R.districts[k]; });
     var over50 = D.filter(function (d) { return d.share > 0.5; }).sort(function (a, b) { return b.share - a.share; }).map(function (d) { return d.name; });
@@ -163,11 +166,11 @@
     var budget = 5000000, lo = round2(budget / P.cost.high), hi = round2(budget / P.cost.low), sel = Math.max(1, T.selected);
     var needW = st.hot === 'vh' ? 'Very high' : 'High or Very high';
     paras = [
-      ['Opportunity', 'Planted silvoarable agroforestry could establish on about ' + fmt(T.selected * HA) + ' ha, ' + pct(T.selected / T.cells) + ' of the country, classed ' + cw + (st.climate === 'ssp' ? ' on climate around 2050' : '') + '. More than half of ' + list(over50) + ' falls in this opportunity space.',
+      ['Opportunity', P.name+' has an illustrative '+(P.footprintType==='linear'?'placement-zone footprint (not planted area) of ':'opportunity footprint of ')+ fmt(T.selected * HA) + ' ha, ' + pct(T.selected / T.cells) + ' of the country, classed ' + cw + (st.climate === 'ssp' ? ' on climate around 2050' : '') + '. More than half of ' + list(over50) + ' falls in this opportunity space.',
         'Areas are nominal cell counts on an example surface, not mapped fields.'],
-      ['Hotspots and risk', 'Of that area, ' + fmt(T.overlap * HA) + ' ha (' + pct(T.overlap / sel) + ') meets ' + needW + ' need for climate resilience and livelihoods; the largest shares are in ' + list(hot) + '. ' + pct(T.anyHigh / sel) + ' of the opportunity space carries a High fire or flood flag for young trees. For the ' + ({fire: 'fire', flood: 'flood', both: 'fire or flood'}[st.reviewHazard] || 'fire') + ' screen, places with High exposure are ' + (st.reviewFlag === 'remove' ? 'set aside.' : 'kept and flagged.'),
+      ['Hotspots and risk', 'Of that area, ' + fmt(T.overlap * HA) + ' ha (' + pct(T.overlap / sel) + ') meets ' + needW + ' need for climate resilience and livelihoods; the largest shares are in ' + list(hot) + '. ' + pct(T.anyHigh / sel) + ' of the opportunity space carries a High fire or flood flag during establishment. For the ' + ({fire: 'fire', flood: 'flood', both: 'fire or flood'}[st.reviewHazard] || 'fire') + ' screen, places with High exposure are ' + (st.reviewFlag === 'remove' ? 'set aside.' : 'kept and flagged.'),
         'Need and hazard are 5 km proxies; a flag marks exposure, not expected loss.'],
-      ['Cost and reach', 'Establishment costs USD ' + fmt(P.cost.low) + '–' + fmt(P.cost.high) + ' per ha. A USD 5,000,000 budget would establish roughly ' + fmt(lo) + '–' + fmt(hi) + ' ha, a pilot rather than a programme at this scale.',
+      ['Cost and reach', 'Establishment costs USD ' + fmt(P.cost.low) + '–' + fmt(P.cost.high) + ' per '+P.cost.unit+'. A USD 5,000,000 budget would establish roughly ' + fmt(lo) + '–' + fmt(hi) + ' '+P.cost.unit+' (illustrative reach, not a project estimate).',
         'Costs are undiscounted ranges from mixed sources and exclude maintenance.']
     ];
     document.getElementById('paras').innerHTML = paras.map(function (p) { return '<p><b>' + p[0] + '.</b> ' + p[1] + ' <em>' + p[2] + '</em></p>'; }).join('');
@@ -177,7 +180,7 @@
   V1BUI.onControls(render);
 
   function briefText() {
-    var out = ['Scoping brief — planted silvoarable agroforestry, Sierra Leone (example)', document.querySelector('.d-scope').textContent, ''];
+    var out = ['Scoping brief — '+P.name+', Sierra Leone (mock-up)', document.querySelector('.d-scope').textContent, ''];
     paras.forEach(function (p) { out.push(p[0] + '. ' + p[1] + ' ' + p[2], ''); });
     out.push('Assumptions');
     document.querySelectorAll('#assume li').forEach(function (li, i) { out.push((i + 1) + '. ' + li.textContent); });

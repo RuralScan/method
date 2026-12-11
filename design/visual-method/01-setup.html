@@ -55,12 +55,12 @@
         <div class="step">
           <span class="step-n">2</span>
           <div>
-            <h3>The practice to walk through</h3>
+            <h3>Practices to explore</h3>
             <p class="hint">Each practice has its own footprint type, so results are reported in its own units.</p>
             <div class="cards">
-              <label class="card"><input type="radio" name="p" checked><b>Planted silvoarable agroforestry</b><span>Area — hectares of suitable cells</span></label>
-              <label class="card"><input type="radio" name="p"><b>Riparian buffers</b><span>Linear — kilometres of stream zone</span></label>
-              <label class="card"><input type="radio" name="p"><b>Assisted natural regeneration</b><span>Area — hectares of fallow land</span></label>
+              <label class="card"><input type="checkbox" name="p" value="agro_f1"><b>Planted silvoarable agroforestry</b><span>Area — hectares of suitable cells</span></label>
+              <label class="card"><input type="checkbox" name="p" value="riparian"><b>Riparian buffers</b><span>Linear — kilometres of stream zone</span></label>
+              <label class="card"><input type="checkbox" name="p" value="anr"><b>Assisted natural regeneration</b><span>Area — hectares of fallow land</span></label>
             </div>
           </div>
         </div>
@@ -97,12 +97,19 @@
 
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script>
 (function () {
   'use strict';
   V1BUI.chrome(1);
+  V1BUI.onControls(function(st){document.querySelectorAll('input[name="p"]').forEach(function(input){input.checked=st.practices.indexOf(input.value)>=0;});});
+  document.querySelectorAll('input[name="p"]').forEach(function(input){input.addEventListener('change',function(){
+    var selected=Array.from(document.querySelectorAll('input[name="p"]:checked')).map(function(el){return el.value;});
+    if(!selected.length){input.checked=true;return;}
+    V1BUI.setState({practices:selected});
+  });});
   // objective chips
   document.querySelectorAll('#chips .chip').forEach(function (b) {
     b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });

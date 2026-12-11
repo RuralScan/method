@@ -18,7 +18,7 @@
 <main class="wrap"><p class="m2-note">These are illustrative practice profiles. <a href="https://ruralscan.github.io/method/reference/practices.html">Current definitions, suitability families and reviewed-versus-total retained findings</a> live in the Methodology. Fine sub-practices can share broader evidence where applicability is justified; their counts must not be added as independent studies.</p>
   <section class="chapter">
     <span class="eyebrow sc">Stage 02 · Explore the practices</span>
-    <h1 class="question">Which practices could answer this challenge?</h1>
+    <h1 class="question">Which practices could fit this investment?</h1>
     <p class="lede">Read what each practice is, where it can work, what it does and roughly what it costs, before any map. <b>You take away the practice to map</b> — choosing one here sets it in the control bar.</p>
   </section>
 
@@ -335,6 +335,7 @@
 }</script>
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script>
@@ -544,7 +545,8 @@
   V1BUI.tabs(document.querySelector('.subtabs'));
   var q = new URLSearchParams(location.search);
   if (q.get('practice') && P[q.get('practice')]) { var b = document.querySelector('#pick [data-v="' + q.get('practice') + '"]'); if (b) b.click(); }
-  render();
+  document.getElementById('pick').hidden=true;
+  V1BUI.onControls(function(st){open=st.practices[0];render();});
 })();
 </script>
 <script src="review-mode.js"></script>

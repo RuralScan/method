@@ -121,6 +121,7 @@
 
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script>
@@ -184,7 +185,7 @@
       var e = a ? [a.strength, a.word, a.conf] : (extra[p.id] || {})[prob];
       return e ? '<td>' + glyph(e[0]) + e[1] + '<span class="sub" style="display:block">' + e[2] + '</span></td>' : '<td class="sub">—</td>';
     }
-    document.getElementById('t63').innerHTML = '<caption class="tabcap"><b>Table 6.3</b> · Response profiles by practice<small>Example rows; generated from pooled evidence, not local measurement.</small></caption>' +
+    document.getElementById('t63').innerHTML = '<caption class="tabcap"><b>Table 6.3</b> · Response profiles by practice<small>Illustrative response rows, not reviewed synthesis or local measurement.</small></caption>' +
       '<thead><tr><th>Problem</th>' + P.map(function (p) { return '<th>' + p.name + '</th>'; }).join('') + '</tr></thead><tbody>' +
       probs.map(function (pr) { return '<tr><td><b>' + pr + '</b></td>' + P.map(function (p) { return cell(p, pr); }).join('') + '</tr>'; }).join('') + '</tbody>';
   })();
@@ -197,9 +198,11 @@
   document.getElementById('amt').addEventListener('blur', function (e) { var n = parseFloat(e.target.value.replace(/[^0-9.]/g, '')); if (n) e.target.value = fmt(n); });
   V1BUI.segmented(document.getElementById('seg-cost'), function (v) { mode = v; all(); });
   V1BUI.onControls(function (st) {
-    var R = FIXTURE.rollup(st);
-    P[0].footprintHa = R.totals.selected * FIXTURE.haPerCell;
-    P[0].overlapNeed = R.totals.overlap / Math.max(1, R.totals.selected);
+    P.forEach(function(p){
+      var R=FIXTURE.rollup(Object.assign({},st,{practices:[p.id]}));
+      if(p.footprintType==='area') p.footprintHa=R.totals.selected*FIXTURE.haPerCell;
+      p.overlapNeed=R.totals.overlap/Math.max(1,R.totals.selected);
+    });
     SEL = st.practices;
     document.getElementById('fp-cls').textContent = V1BUI.classWords(st);
     all();

@@ -272,6 +272,7 @@
         var p = project(c.lon, c.lat);
         return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6"/>';
       }).join('') + '</g>') +
+      '<g class="m-context-overlay" clip-path="url(#clip-' + uid + ')">'+contextMarkup()+'</g>'+
       '<g class="m-labels"></g>' +
       (opts.scale === false ? '' : scaleNorth()) ;
     svg._labels = labels;
@@ -281,6 +282,13 @@
     return svg;
   }
 
+  function contextMarkup() {
+    var water=window.FLOOD_WATER_CONTEXT;
+    if(!water)return '';
+    var wet=water.lakes.map(function(l){return '<path d="'+l.path+'" fill="#72b4d5" stroke="#246b97" stroke-width="1"/>';}).join('')+water.rivers.map(function(r){return '<path d="'+r.path+'" fill="none" stroke="#246b97" stroke-width="1.4"/>';}).join('');
+    var areas=[[-11.12,9.17,16],[-10.86,7.62,15]].map(function(a){var p=project(a[0],a[1]);return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+a[2]*PX_PER_KM+'" fill="none" stroke="#884a86" stroke-width="2" stroke-dasharray="5 3"><title>Illustrative protected-area context; not an actual designated boundary</title></circle>';}).join('');
+    return '<g class="m-water-context" pointer-events="none">'+wet+'</g><g class="m-protected-context" pointer-events="none" style="display:'+(STATE.protectedContext?'':'none')+'">'+areas+'</g>';
+  }
   function scaleNorth() {
     var seg = scaleBarPx(25), x = 926 - seg * 4, y = 612;
     return '<g class="m-scale" transform="translate(' + x.toFixed(1) + ',' + y + ')">' +
@@ -373,7 +381,7 @@
     VB_W: VB_W, VB_H: VB_H, FIT: FIT, CELL_PX: CELL_PX, PX_PER_KM: PX_PER_KM,
     project: project, invert: invert, toKm: toKm, coastDistKm: coastDistKm,
     grid: buildGrid, districts: DISTRICTS, cities: CITIES, adm0Path: ADM0_PATH, oceanPath: OCEAN_PATH, neighbourCoastPath: NEIGH_COAST_PATH,
-    plate: plate, paintCells: paintCells, paintDistricts: paintDistricts, setLabels: setLabels, overlay: overlay,
+    contextMarkup: contextMarkup, plate: plate, paintCells: paintCells, paintDistricts: paintDistricts, setLabels: setLabels, overlay: overlay,
     bounds: { lonMin: lonMin, lonMax: lonMax, latMin: latMin, latMax: latMax },
     esc: esc
   };
@@ -412,9 +420,10 @@
   })();
   var LISTENERS = [];
   function save() { try { window.localStorage.setItem('v1b-controls', JSON.stringify(STATE)); } catch (e) { /* ignore */ } }
-  function emit() { save(); LISTENERS.forEach(function (fn) { fn(STATE); }); }
-  function onControls(fn) { LISTENERS.push(fn); fn(STATE); }
-  function setState(part) { Object.assign(STATE, part); renderBar(); emit(); }
+  function viewState() { return BAR_OPTS.multiPractice ? STATE : Object.assign({},STATE,{practices:[STATE.activePractice || STATE.practices[0]]}); }
+  function emit() { save(); LISTENERS.forEach(function (fn) { fn(viewState()); }); }
+  function onControls(fn) { LISTENERS.push(fn); fn(viewState()); }
+  function setState(part) { if(part.practices && !BAR_OPTS.multiPractice){ STATE.activePractice=part.practices[0]; part=Object.assign({},part); delete part.practices; } Object.assign(STATE, part); renderBar(); emit(); }
 
   function classWords(st) {
     var on = CLASSES.filter(function (c) { return st.classes[c[0]]; }).map(function (c) { return c[1]; });
@@ -454,15 +463,14 @@
     var menu = PRACTICES.map(function (p) {
       return '<label><input type="checkbox" data-p="' + p.id + '"' + (st.practices.indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + p.short + '</label>';
     }).join('');
-    return '<div class="cb-in">' +
-      '<div class="cb-g cb-prac"><span class="cb-l" id="cbl-p">Practice</span><div class="cb-chips" aria-labelledby="cbl-p">' + chips +
-        '<button type="button" class="cb-add" aria-expanded="false" aria-haspopup="true">+ Add</button>' +
-        '<div class="cb-menu" hidden>' + menu + '</div></div></div>' +
+    var practiceControl = opts.multiPractice ? '<div class="cb-g cb-prac"><span class="cb-l" id="cbl-p">Practices</span><div class="cb-chips" aria-labelledby="cbl-p">'+chips+'<button type="button" class="cb-add" aria-expanded="false" aria-haspopup="true">+ Add</button><div class="cb-menu" hidden>'+menu+'</div></div></div>' : '<div class="cb-g cb-prac"><label class="cb-l" for="active-practice">Practice</label><select id="active-practice">'+PRACTICES.map(function(p){return '<option value="'+p.id+'"'+((STATE.activePractice||st.practices[0])===p.id?' selected':'')+'>'+p.short+'</option>';}).join('')+'</select></div>';
+    return '<div class="cb-in">' + practiceControl +
       '<div class="cb-g cb-extent"><span class="cb-l">Opportunity extent · select classes</span>' + seg('classes', CLASSES, true) + '<small>Selected: ' + classWords(st) + '. At least one class; default Very high + High.</small></div>' +
       '<div class="cb-g"><span class="cb-l">View</span>' + seg('view', [['cells', '5 km cells'], ['adm2', 'Admin 2'], ['adm3', 'Admin 3']]) + '</div>' +
       '<div class="cb-g"><span class="cb-l">Climate</span>' + seg('climate', [['base', 'Baseline 1995–2014'], ['ssp', 'SSP2-4.5 ~2050']]) + '</div>' +
+      '<div class="cb-g"><label><input id="protected-context" type="checkbox"'+(st.protectedContext?' checked':'')+'> Protected areas · mock-up context</label></div>' +
       (opts.hotspot ? '<div class="cb-g"><span class="cb-l">Hotspot score</span>' + seg('hot', [['high', 'High+'], ['vh', 'Very high']]) + '</div>' : '') +
-      '</div>';
+      '</div><p class="map-context-key" style="margin:0 auto;padding:4px 24px;max-width:1280px;font-size:13px">Map context: blue lines = watercourses (order unspecified); blue fill = lakes / sea; neighbouring land shown. Watercourses and lakes include schematic examples. Dashed purple = illustrative protected-area context when enabled; separate from legal-exclusion hatching.</p>';
   }
   var BAR_OPTS = {};
   function renderBar() {
@@ -489,6 +497,8 @@
       if (add) { var m = el.querySelector('.cb-menu'); m.hidden = !m.hidden; add.setAttribute('aria-expanded', String(!m.hidden)); }
     });
     el.addEventListener('change', function (e) {
+      if(e.target.id==='active-practice'){STATE.activePractice=e.target.value; renderBar(); emit(); return;}
+      if(e.target.id==='protected-context'){STATE.protectedContext=e.target.checked; document.querySelectorAll('.m-protected-context').forEach(function(g){g.style.display=STATE.protectedContext?'':'none';}); emit(); return;}
       var cb = e.target.closest('[data-p]'); if (!cb) return;
       var id = cb.getAttribute('data-p'), list = STATE.practices.filter(function (x) { return x !== id; });
       if (cb.checked) list.push(id);
@@ -558,7 +568,7 @@
   var chromeReady = false;
   function chrome(current, opts) {
     var top = document.getElementById('chrome');
-    BAR_OPTS = opts || {};
+    BAR_OPTS = Object.assign({},opts||{},{multiPractice:current===1 || current===6});
     if (top) top.innerHTML = stageBar(current);
     renderBar();
     if (chromeReady) return;
@@ -630,5 +640,5 @@
 
   window.V1BUI = { chrome: chrome, setState: setState, tabs: tabs, segmented: segmented, openDrawer: openDrawer, openPanel: openPanel,
     onControls: onControls, scopeText: scopeText, classWords: classWords, practices: PRACTICES,
-    get state() { return STATE; } };
+    get state() { return viewState(); } };
 })();

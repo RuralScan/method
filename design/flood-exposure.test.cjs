@@ -99,3 +99,18 @@ test('shared opportunity footprint remains identical through class and climate c
  assert.equal(sizes[0],1097);
  assert.ok(sizes[1]>sizes[0]);
 });
+test('practice footprints differ, restore deterministically and keep prior rollups stable',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const context={window:{location:{search:''}},URLSearchParams,console};vm.createContext(context);
+ for(const f of ['sle_geo.js','v1b-map.js','v1b-fixture.js'])vm.runInContext(fs.readFileSync(__dirname+'/visual-method/'+f,'utf8'),context);
+ const F=context.window.FIXTURE;
+ const state={classes:{vh:1,h:1},climate:'base'};
+ const ag=F.rollup({...state,practices:['agro_f1']});
+ const ids=r=>Array.from(F.cells.filter(r.sel),c=>`${c.i},${c.j}`).join(';');
+ const original=ids(ag),rip=F.rollup({...state,practices:['riparian']}),ripIds=ids(rip);
+ const anr=F.rollup({...state,practices:['anr']});
+ assert.notEqual(original,ripIds);assert.notEqual(ids(anr),ripIds);
+ assert.equal(ids(ag),original);assert.equal(ids(rip),ripIds);
+ assert.equal(ids(F.rollup({...state,practices:['agro_f1']})),original);
+ assert.equal(F.practices.find(p=>p.id==='riparian').cost.unit,'km');
+});

@@ -88,3 +88,9 @@ Added electrical sites and generator/component categories to the same small-mult
 ## 2026-12-11 — Watercourse order and coastal context
 
 Clarified that watercourses have no assigned stream-order hierarchy; line width does not encode Strahler order or discharge. Kept infrastructure category order unchanged. Replaced the erroneous all-sea background with the same ocean/coast context used in Figure 3.1, restoring Guinea and Liberia land and labels. Neighbouring coastlines remain explicitly approximate.
+
+## 2026-12-11 — Single-practice walkthrough and shared map context
+
+Pete requested one active practice in stages 2–5 and 7, with multiple selection retained in Setup and comparison. Implemented independent active practice and shortlist, linked Setup checkboxes, and authored practice-specific map fixtures and narrative prompts. Historical agroforestry narratives are not reused as evidence for other practices.
+
+Shared maps now show schematic watercourses/lakes, coastal sea and neighbouring land. Optional protected-area context is illustrative, separate from legal-exclusion hatching, and does not change selection or scores. All new surface classes and responses are mock-up data, not analytical rules.

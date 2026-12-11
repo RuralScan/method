@@ -242,10 +242,25 @@
 
   /* Roll-ups for any control-bar state: classes {vh,h,m,l}, climate base|ssp,
      hot 'high' (need High or Very high) | 'vh' (Very high only). Counts only. */
+  // Per-practice authored mock-up surfaces. Not suitability rules or scientific thresholds.
+  var displayProfiles={agro_f1:cells.map(function(c){return [c.suitClass,c.suitClass2050];})};
+  ['riparian','anr'].forEach(function(id){
+    displayProfiles[id]=cells.map(function(c){
+      if(c.excluded||c.unknown)return [c.suitClass,c.suitClass2050];
+      var value=id==='riparian'?Math.exp(-lineDist(c.lon,c.lat,RIVER)/9):c01((c.lc==='tree'?0.8:c.lc==='mosaic'?0.64:0.22)+0.25*(hash(c.i,c.j,83)-0.5));
+      var future=value+(id==='riparian'?-0.06:0.08)*Math.sin(c.i*0.23+c.j*0.12);
+      function band(v){return v>.78?'vh':v>.55?'h':v>.3?'m':'l';}
+      return [band(value),band(future)];
+    });
+  });
+  function applyPractice(id){var profile=displayProfiles[id]||displayProfiles.agro_f1;cells.forEach(function(c,i){c.suitClass=profile[i][0];c.suitClass2050=profile[i][1];});}
   function rollup(st) {
     st = st || {};
+    applyPractice((st.practices||[])[0]||"agro_f1");
     var cl = st.classes || { vh: 1, h: 1 }, ssp = st.climate === 'ssp', vhOnly = st.hot === 'vh';
-    function sel(c) { var k = ssp ? c.suitClass2050 : c.suitClass; return !!cl[k]; }
+    // Capture this rollup's classes: another practice comparison must not change its selection.
+    var classByCell=new Map(cells.map(function(c){return [c,ssp?c.suitClass2050:c.suitClass];}));
+    function sel(c) { return !!cl[classByCell.get(c)]; }
     function hot(c) { return sel(c) && (vhOnly ? c.needClass === 'vh' : (c.needClass === 'vh' || c.needClass === 'h')); }
     var R = { sel: sel, hot: hot, totals: { cells: cells.length, selected: 0, overlap: 0, fireHigh: 0, floodHigh: 0, both: 0, anyHigh: 0, residentsSel: 0, hotspotResidents: 0 }, districts: {} };
     Object.keys(districts).forEach(function (k) { R.districts[k] = { name: k, cells: districts[k].cells, residents: districts[k].residents, selected: 0, overlap: 0, fireHigh: 0, floodHigh: 0, bothHigh: 0, anyHigh: 0, residentsSel: 0, hotspotResidents: 0 }; });

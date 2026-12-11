@@ -77,7 +77,7 @@
         <div class="a-body"><table>
           <caption class="tabcap"><b>Table 4.1</b> · Source classes behind the establishment notes</caption>
           <thead><tr><th>Practice</th><th>Source class</th></tr></thead>
-          <tbody><tr><td>Planted silvoarable agroforestry</td><td>Practitioner guidance on fire protection of young trees</td></tr>
+          <tbody><tr><td>Planted silvoarable agroforestry</td><td>Practitioner guidance on fire protection of establishing vegetation</td></tr>
           <tr><td>Riparian buffers</td><td>Reviews of buffer establishment on flood-prone banks</td></tr>
           <tr><td>Assisted natural regeneration</td><td>Practitioner guidance on fire and grazing control in fallows</td></tr></tbody></table></div>
       </details>
@@ -118,7 +118,7 @@
 <tr><td>ESS5 · Land and access</td><td>Could land acquisition, fencing or restrictions affect livelihoods?</td><td>Available tenure and land-use records</td><td>Borrower checks affected users and alternatives during feasibility.</td></tr>
 <tr><td>ESS6 · Biodiversity</td><td>Could planting or management affect natural habitats or biodiversity?</td><td>Protected-area and habitat maps</td><td>Specialists assess habitat impacts and species choice during design.</td></tr>
 <tr><td>ESS7–8 · Peoples and heritage</td><td>Possible customary-use, Indigenous Peoples or cultural heritage concerns</td><td>Available country reports and heritage records</td><td>Specialists determine applicability and requirements; mapped overlap does not establish consent requirements.</td></tr>
-<tr><td>ESS9–10 · Delivery and engagement</td><td>Financial intermediary route, affected stakeholders and grievance arrangements</td><td>Proposed financing structure and existing stakeholder records</td><td>Assess ESS9 applicability; plan engagement and grievance arrangements through design and implementation.</td></tr></tbody></table></div><p>Carry each concern, source and unresolved question into <a href="07-next.html#esf-follow-up">Section 7’s feasibility, design and implementation hand-off</a>.</p><aside class="m2-note"><strong>Critical for project design and implementation.</strong> Fencing young trees, for example, could block a seasonal grazing route. If desk sources leave access uncertain, flag it in the brief. <a href="07-next.html#esf-follow-up">See who follows up during feasibility, design and implementation.</a></aside>
+<tr><td>ESS9–10 · Delivery and engagement</td><td>Financial intermediary route, affected stakeholders and grievance arrangements</td><td>Proposed financing structure and existing stakeholder records</td><td>Assess ESS9 applicability; plan engagement and grievance arrangements through design and implementation.</td></tr></tbody></table></div><p>Carry each concern, source and unresolved question into <a href="07-next.html#esf-follow-up">Section 7’s feasibility, design and implementation hand-off</a>.</p><aside class="m2-note"><strong>Critical for project design and implementation.</strong> Fencing establishing vegetation, for example, could block a seasonal grazing route. If desk sources leave access uncertain, flag it in the brief. <a href="07-next.html#esf-follow-up">See who follows up during feasibility, design and implementation.</a></aside>
     <div class="tabwrap"><table class="qt" style="max-width:1100px">
       <caption class="tabcap"><b>Table 4.4</b> · What would it take to deliver the project here?<small>Examples of sources a desk team can consult. Carry material gaps into the brief.</small></caption>
       <thead><tr><th>Local condition</th><th>What it is</th><th>Possible desk sources</th></tr></thead>
@@ -167,6 +167,7 @@
 
 <script src="sle_geo.js"></script>
 <script src="v1b-versions.js?v=20261126-alignment"></script>
+<script src="../flood-water-context.js"></script>
 <script src="v1b-map.js?v=20261126-alignment"></script>
 <script src="v1b-fixture.js"></script>
 <script>
@@ -285,7 +286,8 @@
     var b = e.target.closest('[data-av]'); if (!b) return; var r = AV[prac][+b.getAttribute('data-av')];
     V1BUI.openPanel('Evidence · ' + r[0], '<p>' + r[1] + ' threat; ' + r[2].charAt(0).toLowerCase() + r[2].slice(1) + '. Evidence class: ' + r[3].toLowerCase() + '. Example source lines:</p><ol class="ev-list"><li>Example guidance A (2018) · practitioner manual · low income · transfer: comparable</li><li>Example study B (2020) · field observation · lower-middle income · transfer: indicative</li></ol><p class="sub">Example entries only.</p>');
   });
-  t43();
+  document.getElementById('seg-prac').hidden=true;
+  V1BUI.onControls(function(state){prac=state.practices[0];t43();});
 
   /* ---- 4.4 consequence by district ---- */
   function t45() {
