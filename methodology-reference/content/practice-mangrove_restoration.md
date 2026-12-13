@@ -3,6 +3,7 @@ title: Mangrove restoration
 slug: practice-mangrove_restoration
 summary: Understand why mangrove restoration is a separate practice with a single tidal-coastal family, what governs its footprint, how its mixed effect locus and comparator rules shape the effect rows, and which inputs remain unset.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
   - methodology/families/mangrove.md
   - methodology/families/forest_restoration.md
   - schema/registers/FAM_family_registry.csv
@@ -88,9 +89,11 @@ Three T0 operational inputs are deliberately left unset: the establishment perio
 - Welfare outcomes require a budgeted complementary livelihood package; the trees alone did not deliver them in the one ex-post evaluation held [src: methodology/feasibility_notes.md §2026-10-19 · mangrove_restoration · welfare outcomes came from the bundle, not the trees].
 - Establishment window, time to benefit and recurrent cost must be set per project, against a stated endpoint, before the M2b establishment-period adjustment is used [src: methodology/families/mangrove.md §Reading the practice definition (T0)].
 
-## Pending archived restoration index
+## Restoration ease and separate screening limits
 
-[[ch:t4-overrides]] exposes the proposed archived restoration index, its native score and separate whole/partial-unit hectare accounting. Support polygons are not restoration footprints. Scientific approval, dataset intake, binding adoption and spatial implementation remain separate prerequisites. [src: evidence:suitability/overrides/README.md]
+For historic loss units with positive restorable area, retain the Worthington 2024 v1 index on its native 0–1 scale. Count each whole unit’s estimated restorable hectares once. Partial units without verified allocation retain bounds from zero to the whole-unit estimate. See [[ch:t4-overrides]] for independent safeguards and implementation requirements. [src: method:decisions/t4-scoping-2026-12-13.md §Mangrove restoration]
+
+Keep three AI-generated exclusions with lower reliability. These apply below 13 °C mean annual temperature, above 30% slope or below soil pH 3.5. Values at the limits pass. The reliability label describes each cutoff separately from the published index. [src: method:decisions/t4-scoping-2026-12-13.md §AI provenance and reliability]
 
 ## Where this is configured
 

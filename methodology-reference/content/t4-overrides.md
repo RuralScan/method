@@ -1,8 +1,9 @@
 ---
-title: Pending suitability rule overrides
+title: Suitability rule decisions and candidate history
 slug: t4-overrides
-summary: Inspect a proposed suitability rule, its evidence and reasoning, and the separate steps required before it can affect a scan.
+summary: Check which suitability rules have scientific approval, which conditions still apply and what the original candidate records show.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
   - evidence:suitability/overrides/README.md
   - evidence:suitability/overrides/overrides.csv
   - evidence:workflows/t4_synthesis/contract.json
@@ -18,11 +19,21 @@ An override records a deliberate relationship when pooling literature claims wou
 
 Now imagine the literature reports successful tree planting at several different rainfall totals. The rainfall at those study sites does not, by itself, establish the minimum needed elsewhere. Averaging those totals would not create a defensible universal rainfall threshold. The team still needs to judge which evidence applies to the proposed practice and conditions. [src: methodology/T4_generation_method.md §0. Why this method exists]
 
-**This is where a proposed override helps:** it records an explicit alternative, such as representing broad moisture limitation with rainfall relative to atmospheric demand, rather than transferring a rainfall-only rule outside its evidence domain. Reviewers can see the sources, mechanism, proposed curve and the analyst's choices. The curve still needs scientific approval; choosing a more relevant variable does not establish its numerical thresholds. [src: override-review:suitability/overrides/candidates/agroforestry__planted_silvoarable__climate_override_v1.json §justification]
+An override can represent water limitation through rainfall relative to atmospheric demand. This avoids transferring a rainfall-only rule beyond its evidence domain. Reviewers can see the sources, mechanism, proposed curve and the analyst's choices. The numerical thresholds require their own scientific judgment. [src: override-review:suitability/overrides/candidates/agroforestry__planted_silvoarable__climate_override_v1.json §justification]
 
-An accepted rule that already matches the district and planting practice takes priority. A global fallback would be considered only after documenting why accepted contextual and transferable rules do not apply, never because inputs are missing or a more favourable score is wanted. [Inspect the pending planted-agroforestry proposal](https://ruralscan.github.io/method/dashboard.html#overrides/agroforestry__planted_silvoarable__climate_override_v1); it does not automatically apply to regeneration from existing farmland trees or rootstock. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope] [src: override-review:suitability/overrides/candidates/agroforestry__planted_silvoarable__climate_override_v1.json §profile.scope]
+An accepted rule that already matches the district and planting practice takes priority. A global fallback would be considered only after documenting why accepted contextual and transferable rules do not apply, never because inputs are missing or a more favourable score is wanted. [Inspect the original planted-agroforestry proposal](https://ruralscan.github.io/method/dashboard.html#overrides/agroforestry__planted_silvoarable__climate_override_v1); it does not automatically apply to regeneration from existing farmland trees or rootstock. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope] [src: override-review:suitability/overrides/candidates/agroforestry__planted_silvoarable__climate_override_v1.json §profile.scope]
 
-The records below are pending review inputs. They do not change accepted mappings, activate a dataset binding or alter opportunity hectares. The same pinned records appear in the dashboard's Rule overrides view. Historical analytical tables and current finding reviews keep their separate editions. [src: evidence:suitability/overrides/README.md §Dashboard and methods integration]
+## Decisions of 13 December 2026
+
+The method recognises four existing rules. The catalogue below preserves the submissions as reviewed. Its pending labels describe the candidate files at their pinned revision. This chapter records the later scientific decisions. Applying a rule to a map still requires a supported pathway, valid data and an explicit implementation. [src: method:decisions/t4-scoping-2026-12-13.md]
+
+**Agroforestry.** Planted silvoarable and planted silvopastoral systems use aridity indices of 0.20 and 0.46 at moisture scores of 0.20 and 0.80. Farmer-managed and assisted natural regeneration on farmland use 0.03 and 0.20 at the same scores. Calculate climate support once as the minimum of moisture, warm-season mean and thermal duration support. Keep the separate cold and dry screens. Retention alone and unassigned practices do not inherit a recruitment score. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry climate]
+
+These are expert-defined scoping conventions. Six registered tree-climate sources still await extraction and review. Earlier screening of about 40 other candidates remains historical. This chapter brings the earlier climate, tree-hostility and mangrove reviews together. [[ch:suitability-synthesis]] explains how findings reach the method. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry climate]
+
+**Mangroves.** Keep the Worthington 2024 v1 restoration ease index at its published scale for positive restorable area. Report restorable hectares separately. [[practice:mangrove_restoration]] describes the independent, lower-reliability AI limits. [src: method:decisions/t4-scoping-2026-12-13.md §Mangrove restoration]
+
+**Where direct evidence is missing.** Identify an AI-generated limit and record the proposed mechanism. Assign lower reliability to the cutoff without automatically reducing suitability. A missing spatial measurement remains a data gap. Existing holds take precedence. [src: method:decisions/t4-scoping-2026-12-13.md §AI provenance and reliability]
 
 ## Context evidence before a global fallback
 
@@ -30,11 +41,11 @@ The proposed selection policy works per limiting process. First use an accepted 
 
 Missing inputs, unresolved context, equally specific conflicts and scientific holds are not evidence-domain mismatch. They cannot silently trigger fallback. A more favourable fallback score is not a reason to discard applicable evidence. This precedence policy still requires method and runtime adoption; it is not a claim that a selector is implemented. Any future replacement must identify exact mapping IDs and scientific-content hashes, retain evidence and history, and pass the existing scientific acceptance route.
 
-### Forest restoration: proposed moisture and cold convention
+### Forest restoration under conditional approval
 
-[Open the forest-restoration rule and safeguard review](https://ruralscan.github.io/method/dashboard.html#overrides/forest_restoration). The current pending candidate combines moisture and cold for native forest and woodland recovery, including naturally open dry formations. It covers reforestation and enrichment planting, assisted regeneration, and passive regeneration or secondary succession. Afforestation, plantations, protection/community-based forest management, farmland farmer-managed natural regeneration and shrub or krummholz restoration are outside this candidate. Open woodland does not have to become closed forest; no canopy-cover mask is imported. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope]
+[Open the forest-restoration rule and safeguard review](https://ruralscan.github.io/method/dashboard.html#overrides/forest_restoration). The conditionally approved fallback combines moisture and cold for native forest and woodland recovery, including naturally open dry formations. It covers reforestation and enrichment planting, assisted regeneration, and passive regeneration or secondary succession. Afforestation, plantations, protection/community-based forest management, farmland farmer-managed natural regeneration and shrub or krummholz restoration are outside this candidate. Open woodland does not have to become closed forest; no canopy-cover mask is imported. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope]
 
-The proposed moisture membership is:
+Moisture support follows this function.
 
 ```formula
 moisture support = AI² / (AI² + 0.01)
@@ -42,9 +53,11 @@ moisture support = AI² / (AI² + 0.01)
 
 AI is annual precipitation divided by reference evapotranspiration. Membership is 0.20 at AI 0.05 and 0.80 at AI 0.20. These are explicit analyst planning choices on established aridity-zone boundaries, not fitted restoration-success probabilities. Literature supports the water-supply/evaporative-demand mechanism and the inclusion of dry forests and open woodlands; it does not calibrate these numerical memberships. Positive AI retains a nonzero dry tail, zero gives zero, and missing remains unknown. No hard dry cutoff is introduced. [src: override-review:suitability/overrides/candidates/forest_restoration__native_forest_woodland__climate_fallback_v1.json §profile.score and justification] [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Evidence versus analyst choices]
 
-The proposed climate component takes the minimum of moisture support and the two cold memberships, retaining the pending cold anchors and strict lower screens. Warmth cannot compensate for moisture limitation. Independent ecological-baseline, host and legal gates still apply. A climate score is not whole suitability or an area fraction; it must not be multiplied by hectares. Known water refuges remain conditional and unscored, and unknown baseline stays unresolved. The existing planting no-conversion principle remains adopted; its spatial binding and explicit regeneration application remain pending. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope]
+The climate component uses the minimum of moisture support and the two cold memberships. Verify the cold assumptions and strict lower screens before activation. Warmth cannot compensate for moisture limitation. Independent ecological-baseline, host and legal gates still apply. A climate score is not whole suitability or an area fraction; it must not be multiplied by hectares. Known water refuges remain conditional and unscored, and unknown baseline stays unresolved. The existing planting no-conversion principle remains adopted; its spatial binding and explicit regeneration application remain pending. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Combined rule and scope]
 
-The catalogue below shows the formula, curves, scope, mechanism, source citations and locators, analyst choices, sensitivity alternatives and remaining decisions. Sensitivity alternatives are planning choices, not confidence intervals. Source registration and claim review are shown separately from scientific approval; a registered source does not approve the convention. All relationships remain pending and inactive. The earlier cold-only and calibration-held worksheets remain accessible as history. The combined candidate is now discoverable through the original catalogue plus append-only additions; neither this display nor candidate discovery activates it. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Dashboard update] [src: override-review:workflows/t4_synthesis/override_candidates.py §catalogue_paths]
+**Activation remains pending.** Complete source and finding review, verify the cold transfer and climate datasets, and test spatial safeguards, context selection and replacement of overlapping rules. Only where the fallback is activated and selected for a covered pathway does it replace the 200 mm annual rainfall minimum. Retain the minimum elsewhere. No other limit changes. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
+
+The catalogue below shows the formula, curves, scope, mechanism, source citations and locators, analyst choices, sensitivity alternatives and remaining decisions. Sensitivity alternatives are planning choices, not confidence intervals. Source registration and claim review are shown separately from scientific approval; a registered source does not approve the convention. The original candidate files remain inactive. The earlier cold-only and calibration-held worksheets remain accessible as history. The combined candidate is now discoverable through the original catalogue plus append-only additions; neither this display nor candidate discovery activates it. [src: override-review:suitability/overrides/reviews/forest-moisture-2026-12-11/README.md §Dashboard update] [src: override-review:workflows/t4_synthesis/override_candidates.py §catalogue_paths]
 
 ## Four distinct decisions
 
@@ -57,7 +70,7 @@ Table: Decisions between a pending rule and an active spatial calculation.
 | Technical implementation | A representation and reference evaluator reproduce the authored rules | Ecological validation or activation in a scan |
 | Runtime activation | A supported consumer explicitly uses accepted mappings and bindings in a pinned configuration | Site-level feasibility |
 
-Source admission and evidence Keep belong to their own records. Neither accepts an override. A successful software test or merge does not supply scientific approval. The current candidates are pending and inactive; their reference representation is implemented, while production spatial integration remains separate. [src: evidence:suitability/overrides/README.md §What is implemented] [src: evidence:workflows/t4_synthesis/README.md §Human scientific acceptance]
+Source admission and evidence Keep belong to their own records. Neither accepts an override. A successful software test or merge does not supply scientific approval. The pinned candidate snapshot predates the method decisions above. Its reference evaluator reproduces the proposed calculations. [src: evidence:suitability/overrides/README.md §What is implemented] [src: evidence:workflows/t4_synthesis/README.md §Human scientific acceptance]
 
 ## Read scope before interpreting a score
 
@@ -73,7 +86,7 @@ For each candidate, inspect the source edition and locator, what it reports, the
 
 [[ch:suitability-synthesis]] explains the acceptance and packaging route. [[ch:farming-systems-and-data]] distinguishes dataset choice from relationship transfer, and [[ch:m1-suitability]] explains opportunity-space interpretation. The expandable records below show the pinned candidate data, continuous curves, separate screens and worked reference outputs. They provide no control to accept or activate a rule. [src: evidence:suitability/overrides/README.md §Dashboard and methods integration]
 
-## Pending rule catalogue
+## Original candidate catalogue
 
 
 ## Assumptions and limits

@@ -133,21 +133,21 @@ def build():
         core.FILES[name] = Path(__file__).with_name(name).read_text()
     mount = ('<link rel="stylesheet" href="override-review.css?v=3">'
              '<div class="override-review" data-override-review data-source="data/t4-overrides.json?v=3">'
-             '<p role="status">Loading pinned pending rule proposals…</p></div>'
-             '<script src="override-review.js?v=3" defer></script>')
+             '<p role="status">Loading original candidate records…</p></div>'
+             '<script src="override-review.js?v=4" defer></script>')
     target = "ch-t4-overrides.html"
-    placeholder = '<h2 id="pending-rule-catalogue">Pending rule catalogue</h2>'
+    placeholder = '<h2 id="original-candidate-catalogue">Original candidate catalogue</h2>'
     if core.PAGES[target].count(placeholder) != 1:
         raise ValueError("Pending override chapter must have one catalogue mount")
-    core.PAGES[target] = core.PAGES[target].replace(placeholder, placeholder + mount)
+    core.PAGES[target] = core.PAGES[target].replace(placeholder, '<span id="pending-rule-catalogue"></span>' + placeholder + mount)
     # Discoverability follows actual scope, including a candidate naming several practices.
     # Keep the existing chapter as the methods home; do not create a competing catalogue.
     practices = sorted({scope["nbs_id"] for item in model["records"] for scope in item["candidate"]["profile"]["scope"]} | {'forest_restoration'})
     for target in [f"practice-{practice}.html" for practice in practices] + ["ch-m1-suitability.html", "ch-suitability-synthesis.html", "ch-t4-overrides.html"]:
-        note = ('<aside class="callout" aria-label="Proposed suitability rules"><p><strong>Proposed suitability rule overrides.</strong> '
-                + core.link(core.live("overrides") + ("/forest_restoration" if target == "practice-forest_restoration.html" else ""), "Open rules, evidence and approval status in the dashboard")
-                + '. Relationships remain pending and inactive. '
-                + (core.link("ch-t4-overrides.html", "Read the override method") + '.' if target != "ch-t4-overrides.html" else '')
+        note = ('<aside class="callout" aria-label="Proposed suitability rules"><p><strong>Suitability rule decisions.</strong> '
+                + core.link(core.live("overrides") + ("/forest_restoration" if target == "practice-forest_restoration.html" else ""), "Inspect the candidate records and evidence")
+                + '. Pending labels describe the original submissions. See the December 2026 decisions for current scope and conditions. '
+                + (core.link("ch-t4-overrides.html", "Read the method decisions") + '.' if target != "ch-t4-overrides.html" else '')
                 + '</p></aside>')
         core.PAGES[target], count = re.subn(r'(<h1\b[^>]*>.*?</h1>)', lambda m: m[1] + note, core.PAGES[target], count=1, flags=re.S)
         if count != 1:

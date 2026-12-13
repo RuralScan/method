@@ -3,6 +3,7 @@ title: Water harvesting and conservation
 slug: practice-water_harvesting_conservation
 summary: Understand how the method divides water harvesting by where the water comes from and how it is held, what each family can report spatially, why every suitability mapping is on hold, and how drought evidence is read.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
   - schema/recipes/water_harvesting_conservation/T0_nbs_registry.csv
   - methodology/recipes/water_harvesting.md
   - AGENTS.md
@@ -29,6 +30,12 @@ It is not wetland creation either. The method separates the two because the biop
 
 Not every engineered structure is a nature-based solution. The registry establishes water-harvesting functions; it does not certify that every engineered implementation restores or manages an ecosystem. Conditional practices need their soil, vegetation or ecosystem management specified [src: methodology/audits/wh_scope_review_20261104/README.md §Decision requested].
 
+## Scope agreed in principle
+
+The 18 records comprise eight conditional nature-compatible field measures, seven conditional hybrids, two evidence-routing tags and one rooftop exclusion. Require strongly demonstrated water harvesting, even when secondary, and assess the ecosystem process, human benefit and biodiversity pathway separately. Exclude erosion control alone, generic tillage or mulching without demonstrated harvesting and storage with no ecological component. Keep unresolved cases on hold. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
+
+The seven groups distinguish in situ retention, micro-catchments, terracing, surface storage, groundwater recharge, subsurface storage and spate harvesting. Hydrology review remains outstanding. The table below preserves existing identifiers and attribution. Macro-catchment and cross-family tags route evidence without adding interventions to coverage. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
+
 ## Suitability families
 
 Families are grouped by which water-balance question their dominant limiting factor answers, the same logic the recipe uses to switch membership functions between sub-practices (for example, runoff membership increases for structures that store runoff and decreases for in-field conservation) [src: methodology/families/water_harvesting.md §1. The grouping principle].
@@ -51,15 +58,15 @@ Sub-practices: macro-catchment harvesting (an umbrella record), farm ponds, chec
 
 Product: `applicability_zone`. Structures are sited on or near drainage lines, so the family reports candidate siting density, never suitable pixel area [src: methodology/families/water_harvesting.md §F3 — Ex-situ / macro-catchment storage]. An applicability zone is not a measured count of constructible sites; site density requires separate site-selection evidence [src: methodology/audits/wh_scope_review_20261104/README.md §Implementation handoff after sign-off].
 
-A reviewed scope proposal argues that this family conflates opposite requirements. Surface storage (ponds, check dams) wants fine, low-permeability soils; intentional recharge (percolation tanks) wants permeable substrate; alluvial storage (sand and subsurface dams) is a third mechanism; and check dams must be classified by purpose before routing. A single family-wide soil response is therefore not justified [src: methodology/audits/wh_scope_review_20261104/README.md §Why these boundaries matter]. These are proposed analytical distinctions approved for domain review, not ratified family identifiers [src: methodology/audits/wh_scope_review_20261104/README.md §Decision requested].
+Separate runoff storage in ponds and communal tanks from intentional groundwater recharge in percolation tanks. Sand and subsurface dams retain water in channel sediments. Route check dams by their intended function. Water retention and infiltration imply different requirements for soil permeability. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 ### Terracing and slope conservation (`water_harvesting__terracing`)
 
-Sub-practices: bench terraces, and stone bunds or fanya juu. The slope is reshaped to intercept and hold runoff; slope is the defining variable, plus soil depth for construction and, for stone structures, stone availability [src: schema/registers/FAM_family_registry.csv §bench_terraces]. Product: `area_suitability`. The scope review proposes splitting the combined stone-bund and fanya-juu label for domain review [src: methodology/audits/wh_scope_review_20261104/README.md §Why these boundaries matter].
+Sub-practices: bench terraces, and stone bunds or fanya juu. The slope is reshaped to intercept and hold runoff; slope is the defining variable, plus soil depth for construction and, for stone structures, stone availability [src: schema/registers/FAM_family_registry.csv §bench_terraces]. Product: `area_suitability`. Separate stone bunds from fanya juu for future routing. Classify bunds by their demonstrated mechanism, including progressive slope reshaping where present. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 ### Spate and floodwater harvesting (`water_harvesting__spate`): linear, parked
 
-Diversion and spreading of ephemeral flood flows (spate irrigation, jessour, water spreading), gated by ephemeral channel or wadi presence and sediment load [src: schema/registers/FAM_family_registry.csv §spate_floodwater]. Product: `zonal_linear`, reported as length or reach coverage along the channel. The registry records it as parked: the evidence is thin and whether it stays a family or folds into runoff storage is a scope question. The scope review keeps it distinct pending domain review rather than silently merging it [src: methodology/audits/wh_scope_review_20261104/README.md §Why these boundaries matter].
+Diversion and spreading of ephemeral flood flows (spate irrigation, jessour, water spreading), gated by ephemeral channel or wadi presence and sediment load [src: schema/registers/FAM_family_registry.csv §spate_floodwater]. Product: `zonal_linear`, reported as length or reach coverage along the channel. Spate remains a distinct group in principle. Existing evidence and scoring holds remain in force. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 ### Historical record: rooftop harvesting (`water_harvesting__rooftop`), excluded from scope
 
@@ -111,9 +118,9 @@ Effect rows are generated by cell synthesis with an applicability envelope, a tr
 
 The August family note is retained as historical rationale. Its statements that there are no T4 rows, that rooftop is a scope question, and its illustrative numeric bands are superseded as status and approval guidance; no structural regrouping has been applied [src: methodology/families/water_harvesting.md]. Settled: the in-situ, micro-catchment and terracing distinctions (retained where the actual water source and slope modification justify them); rooftop out of scope.
 
-Pending domain review: grouping farm ponds and communal tanks as surface storage; percolation tanks as a separate recharge branch; sand and subsurface dams as alluvial storage; check dams classified by purpose; spate kept distinct [src: methodology/audits/wh_scope_review_20261104/README.md §Decision requested]. Gully plugs have no registry record and await a family and purpose decision [src: methodology/audits/wh_scope_review_20261104/README.md §Outstanding work, with a stop rule]. The practice has no dedicated hydrology domain reviewer, which the scheme records as an open gap [src: methodology/families/water_harvesting.md].
+The seven groups are agreed in principle. Hydrology review must still check storage and recharge assumptions, the treatment of multipurpose structures and spate floodwater before implementation. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting] Gully plugs have no registry record and await a family and purpose decision [src: methodology/audits/wh_scope_review_20261104/README.md §Outstanding work, with a stop rule]. The practice has no dedicated hydrology domain reviewer, which the scheme records as an open gap [src: methodology/families/water_harvesting.md].
 
-No family has an executable mapping. Rooftop has none **by decision**; spate is **parked**; in-situ, micro-catchment, runoff-catchment and terracing are **evidenced but held** for calibration or matching inputs.
+In the pinned recipe edition, no family has an executable mapping. Rooftop has none **by decision**; spate is **parked**; in-situ, micro-catchment, runoff-catchment and terracing are **evidenced but held** for calibration or matching inputs.
 
 ## Assumptions and limits
 

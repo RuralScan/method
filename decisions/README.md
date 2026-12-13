@@ -4,6 +4,8 @@ RuralScan/method owns new scientific rulings and their supersession history. Sub
 
 Finding votes and rating reviews have their own register paths in RuralScan/evidence. A scientific decision changes method policy. An implementation event identifies the code or definitions that put that ruling into effect. A method decision on its own leaves the implementation status pending. [Finding and rating review routes](https://github.com/RuralScan/evidence/blob/017544fe55929cd03579494bbd4062db67697363/workflows/submissions/README.md)
 
+The [T4 decision brief of 13 December 2026](t4-scoping-2026-12-13.md) covers the approved rule scopes, conditional eligibility, provenance and outstanding implementation checks.
+
 ## Read a decision at an edition
 
 Use Python 3.9+ and Git. Run from a RuralScan/method checkout. Capture the SHA once and keep it with the consuming edition.

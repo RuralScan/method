@@ -3,6 +3,7 @@ title: Agroforestry
 slug: practice-agroforestry
 summary: Understand how the method divides agroforestry into suitability families, what each family can report spatially, which host systems gate it, and what the effect evidence covers and cannot claim.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
   - schema/recipes/agroforestry/T0_nbs_registry.csv
   - methodology/families/forest_restoration.md
   - methodology/families/agroforestry.md
@@ -130,9 +131,11 @@ The scheme note says only the planted family has T4 rows. That is out of date at
 - The categorical and host evaluators operate on caller-supplied aligned arrays; they are not a complete raster acquisition or suitability runner [src: schema/recipes/agroforestry/README.md §Dataset bindings and execution limits].
 - Effect classes for drought rest on thin drought-year evidence. Feasibility must still test species, management, tenure, market and labour on site.
 
-## Pending climate overrides
+## Climate and eligibility decisions
 
-[[ch:t4-overrides]] exposes proposed climate profiles for named planted systems and regeneration to persistent upright trees. Retention-only parklands do not inherit recruitment constraints. All relationships remain pending and inactive, with source evidence, mechanism and policy transfer distinguished. [src: evidence:suitability/overrides/README.md]
+[[ch:t4-overrides]] explains the three recognised climate functions. Apply planting or regeneration rules only within their named pathways. Retention-only parklands do not inherit recruitment constraints. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry climate]
+
+Five eligibility conditions require suitable spatial data. Use mapped field boundaries with local widths. On grassland, confirm managed ungrazed forage for planted silvoarable systems or active grazing for silvopastoral systems. For farmland regeneration on shrubland, grassland or bare land, verify depleted or degraded farmland. A planted silvoarable legal exclusion requires a verified prohibition in the jurisdiction. A protected-area designation alone is insufficient. Missing or inconclusive evidence leaves eligibility unknown. The historical linear boundary key does not extend these conditions to other placement families. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry eligibility]
 
 ## Where this is configured
 

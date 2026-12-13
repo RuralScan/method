@@ -19,6 +19,8 @@ test('active, accepted, duplicate and unsupported candidates fail closed',()=>{
 test('missing point estimate remains unknown while true zero remains zero',()=>{
   const m=model(), html=view.renderCard(m.records[0],m);
   assert.match(html,/<td>0<\/td><td>Unknown \/ not assigned<\/td><td>0<\/td><td>100<\/td>/);
+  assert.match(html,/Scientific status at submission/);
+  assert.match(html,/Activated by candidate file/);
   assert.match(html,/No · inactive candidate/);
   assert.match(html,/Source admission is separate from finding Keep/);
   assert.doesNotMatch(html,/<button|<form/);
