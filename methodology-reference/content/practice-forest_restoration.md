@@ -3,6 +3,7 @@ title: Forest restoration
 slug: practice-forest_restoration
 summary: Understand how the method splits forest restoration along the restoration continuum, why plantations and mangroves sit outside the restoration roll-up, and what the suitability and effect evidence can and cannot support.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
   - methodology/families/forest_restoration.md
   - methodology/families/mangrove.md
   - schema/registers/FAM_family_registry.csv
@@ -84,6 +85,10 @@ A tagging value for pooled restoration results that do not isolate planting, reg
 **System.** Observed land cover gates each family: degraded or former forest for regeneration, prior land cover for the reforestation versus afforestation flag, existing standing forest for protection. Recent loss may now be productive agriculture, settlement or plantation, so loss is never silently treated as land available for restoration [src: methodology/audits/t4_followup_20261106/anr_proximity_decision.md §Proposed spatial interpretation for the final recipe].
 
 **Operational.** Only hard exclusions (legal protected areas, water bodies, urban footprints) act as masks. Governance, tenure, access, labour and finance are soft, investment-addressable factors and enter the operational-risk filter as scenario levers [src: AGENTS.md §What is locked]. Implementation technique matters to outcomes: technique-to-survival evidence ([[var:establishment_survival]]) is captured as operational-risk evidence that feeds implementation guidance, not as a suitability or scorecard cell [src: methodology/effect_evidence_followups.md §1f. Forest restoration — effect round 1 (2026-10-06)]. See [[ch:m2b-project-risk]] and [[ch:m6-handoff]].
+
+### Native forest and woodland climate fallback
+
+The conditional decision covers reforestation and enrichment planting, assisted regeneration and passive regeneration, including open dry woodland. Keep native open ecosystems protected from conversion. Plantations and protection of existing forest are outside this decision. [[ch:t4-overrides]] explains when the fallback could replace the 200 mm minimum. Activation awaits source, climate, spatial and context checks. An unknown baseline or a scientific hold cannot trigger fallback. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
 
 ## Effects and hazards
 

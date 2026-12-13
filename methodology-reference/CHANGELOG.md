@@ -6,6 +6,12 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.35.0] - 2026-12-13
+
+- Distinguish the agreed agroforestry climate rules and mangrove restoration index from the earlier candidate records.
+- Explain conditional agroforestry eligibility, the inactive forest fallback and the lower reliability of AI-generated limits.
+- Document the seven water-harvesting groups and 18 scope classifications agreed in principle, with hydrology review outstanding.
+
 ## [0.34.1] - 2026-12-11
 
 - Explain why an override may be needed through a hypothetical agroforestry/rainfall example, distinguishing climate ratios from suitability scores and preserving context-first review and pending status.
