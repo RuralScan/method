@@ -6,6 +6,13 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.36.0] - 2026-12-16
+
+- Explain how to check practice fit, ecological benefits and the use of evidence against the rural NbS catalogue.
+- Clarify siting decisions for all six practices and distinguish current families from historical evidence assignments.
+- Show how the choice of scoring method can change site rankings and when to report eligibility alone.
+- Update the climate evidence review and distinguish agreed agroforestry and mangrove uses from the inactive forest fallback.
+
 ## [0.35.0] - 2026-12-13
 
 - Distinguish the agreed agroforestry climate rules and mangrove restoration index from the earlier candidate records.

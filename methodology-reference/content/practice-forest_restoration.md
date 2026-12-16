@@ -23,9 +23,15 @@ sources:
 ---
 ## Definition and boundary
 
-Forest restoration, in this method, is the re-establishment or protection of forest structure, composition and function on degraded, deforested or non-forest land [src: schema/recipes/forest_restoration/T0_nbs_registry.csv §description_short]. Suitability is reasoned along the **restoration continuum**: passive natural regeneration once a pressure is removed, assisted natural regeneration where regeneration potential is partial, and active planting where natural regeneration will not deliver [src: schema/recipes/forest_restoration/T0_nbs_registry.csv §description_technical]. The practice is planned at landscape scale and is applicable alongside any farming system [src: schema/recipes/forest_restoration/T0_nbs_registry.csv §implementation_scale].
+Start with degraded or formerly forested land. Check the history and reference ecosystem before selecting passive recovery, assisted regeneration or planting. Native open dry woodland can qualify. Sparse tree cover alone cannot distinguish degraded woodland from natural grassland, savanna or shrubland. Protect native open ecosystems from conversion. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
 
-Neighbours it must not be confused with:
+Separate recovery of native forest from new afforestation, commercial plantations and protection of standing forest. For assisted recovery, identify the barrier to remove and check for seed sources, surviving trees or rootstock. Where regeneration potential is unknown, record the gap. A governance programme alone does not demonstrate ecological recovery. [src: schema/registers/FAM_family_registry.csv §forest_protection]
+
+The native forest climate fallback remains inactive pending the checks in [[ch:t4-overrides]]. It cannot determine the starting ecosystem. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
+
+**Protected areas.** Degraded forest within a protected area can enter consideration. Engage the responsible authorities early, check the management plan and applicable law, and document required permissions. Apply a verified prohibition as an exclusion. Where permission is unresolved, retain unknown status and flag the extra work for implementation. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
+
+Use the following distinctions where practices overlap.
 
 | Neighbouring practice | Where the boundary lies |
 |---|---|
@@ -84,11 +90,11 @@ A tagging value for pooled restoration results that do not isolate planting, reg
 
 **System.** Observed land cover gates each family: degraded or former forest for regeneration, prior land cover for the reforestation versus afforestation flag, existing standing forest for protection. Recent loss may now be productive agriculture, settlement or plantation, so loss is never silently treated as land available for restoration [src: methodology/audits/t4_followup_20261106/anr_proximity_decision.md §Proposed spatial interpretation for the final recipe].
 
-**Operational.** Only hard exclusions (legal protected areas, water bodies, urban footprints) act as masks. Governance, tenure, access, labour and finance are soft, investment-addressable factors and enter the operational-risk filter as scenario levers [src: AGENTS.md §What is locked]. Implementation technique matters to outcomes: technique-to-survival evidence ([[var:establishment_survival]]) is captured as operational-risk evidence that feeds implementation guidance, not as a suitability or scorecard cell [src: methodology/effect_evidence_followups.md §1f. Forest restoration — effect round 1 (2026-10-06)]. See [[ch:m2b-project-risk]] and [[ch:m6-handoff]].
+**Operational.** Apply physical and legal masks only where the exclusion applies to the proposed recovery activity. Governance, tenure, access, labour and finance are soft, investment-addressable factors and enter the operational-risk filter as scenario levers [src: AGENTS.md §What is locked]. Implementation technique matters to outcomes: technique-to-survival evidence ([[var:establishment_survival]]) is captured as operational-risk evidence that feeds implementation guidance, not as a suitability or scorecard cell [src: methodology/effect_evidence_followups.md §1f. Forest restoration — effect round 1 (2026-10-06)]. See [[ch:m2b-project-risk]] and [[ch:m6-handoff]].
 
 ### Native forest and woodland climate fallback
 
-The conditional decision covers reforestation and enrichment planting, assisted regeneration and passive regeneration, including open dry woodland. Keep native open ecosystems protected from conversion. Plantations and protection of existing forest are outside this decision. [[ch:t4-overrides]] explains when the fallback could replace the 200 mm minimum. Activation awaits source, climate, spatial and context checks. An unknown baseline or a scientific hold cannot trigger fallback. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
+The forest climate fallback remains inactive. It covers native reforestation and enrichment planting, assisted regeneration and passive recovery only where a suitable relationship is missing. Verify the baseline, cold response, data definitions, units, reference periods and rule selection first. Replace the 200 mm annual minimum only where that fallback is activated and selected. Preserve it elsewhere and retain independent safeguards. Neither a scientific hold nor missing site inputs justify fallback. See [[ch:t4-overrides]]. [src: method:decisions/t4-scoping-2026-12-13.md §Forest restoration]
 
 ## Effects and hazards
 

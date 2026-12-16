@@ -22,6 +22,10 @@ sources:
 
 Wetland management and restoration, in this method, means restoring, rewetting or creating inland wetlands, including peatlands and paludiculture, to recover hydrology, storage, water quality, habitat and carbon in rural landscapes [src: schema/recipes/wetland_management/T0_nbs_registry.csv §description_short]. Every wetland intervention is gated by hydrology: water table, inundation regime, drainage history and water availability [src: methodology/families/wetland_management.md §1. The grouping principle]. It is planned at watershed scale and applicable alongside any farming system [src: schema/recipes/wetland_management/T0_nbs_registry.csv].
 
+**Start with the water regime.** Document former and current inundation and what changed. Check whether a degraded wetland can recover its water regime and how reconnection affects land upstream and downstream. For a new wetland, verify the water supply and expected habitat gain, including any loss of existing habitat. For peatland rewetting and productive use of wet peat (paludiculture), verify peat, drainage history and a water table that can sustain peat protection. Crop production alone cannot establish that protection. Proximity to a river alone establishes none of these conditions. [src: methodology/families/wetland_management.md §1. The grouping principle]
+
+Map floodplain reconnection by the wetland hydrology it restores. Treat a vegetated bank strip separately under [[practice:riparian_buffer]] and account for overlap. Keep treatment wetlands qualitative and tidal marsh outside current scoring. [src: schema/registers/FAM_family_registry.csv §floodplain_wetland_reconnection]
+
 Neighbours:
 
 | Neighbouring practice | Where the boundary lies |
@@ -66,7 +70,7 @@ Tidal marsh and salt-marsh restoration, gated by coastal hydrology (tidal inunda
 
 **System.** Restoration is gated by observed former or degraded extent; creation by currently non-wetland land; peatland by observed peat soils and drainage state. Existing use of the wetland (cultivation, harvesting, fishing) is not a suitability factor but defines the opportunity cost (see below).
 
-**Operational.** Water bodies, urban areas and legal protected areas are hard exclusions. Tenure, governance and community use rights are soft and route to the operational-risk filter and implementation guidance [src: AGENTS.md §What is locked].
+**Operational.** Check applicable physical and legal exclusions for the intervention. Distinguish the target wetland and its water regime from any ineligible open water. A generic land-cover label cannot resolve that distinction. Tenure, governance and community use rights are soft and route to the operational-risk filter and implementation guidance [src: AGENTS.md §What is locked].
 
 ## Effects and hazards
 

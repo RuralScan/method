@@ -22,6 +22,10 @@ sources:
 
 Mangrove restoration, in this method, restores mangrove forest along tidal coasts either by re-establishing water exchange so that mangroves regenerate, or by planting where local conditions support establishment [src: schema/recipes/mangrove_restoration/T0_nbs_registry.csv §description_short]. It is planned at landscape scale; the farming-system entry `all` means any adjoining farming system can be considered, while the footprint depends on local coastal conditions [src: methodology/families/mangrove.md §Reading the practice definition (T0)].
 
+**Check habitat and history.** Identify degraded or lost mangrove habitat and the tidal connection to be restored. Distinguish protection of intact stands from recovery. Check other intertidal habitats before considering planting. Record shared footprints only once across coastal practices. [src: schema/registers/FAM_family_registry.csv §mangrove_restoration]
+
+**Read the published index separately.** For historic loss units with positive `Restorable_km2`, use the Worthington 2024 v1 `OVERALL_SCORE` on its native 0–1 scale. Count 100 × `Restorable_km2` hectares once per whole unit. If only part intersects the study area and allocation is unknown, report zero to the whole-unit estimate as bounds. Do not multiply hectares by the score or score the index components again. Keep independent safeguards and label the three AI-generated limits separately as lower reliability. [src: method:decisions/t4-scoping-2026-12-13.md §Mangrove restoration] [src: method:decisions/t4-scoping-2026-12-13.md §AI provenance and reliability]
+
 The method treats mangroves as their own practice, not a forest-restoration family, because the dominant limiting factors differ in kind, not degree: tidal position and hydroperiod, salinity, coastal geomorphology (accreting versus eroding shoreline) and propagule supply. None of the terrestrial suitability logic (rainfall envelope, slope, soil depth) transfers, and the evidence base (coastal protection, surge and wave attenuation, silvo-aquaculture) is distinct [src: methodology/families/mangrove.md §Why its own NbS, not a forest-restoration family].
 
 Neighbours:
@@ -77,14 +81,14 @@ The one-family scheme is recorded as signed off, with domain review welcome and 
 
 The registry rationale still carries the earlier note "parked from discovery pending scope decision" alongside the promotion to its own practice; the promotion supersedes the park [src: schema/registers/FAM_family_registry.csv §mangrove_restoration].
 
-**No suitability mapping is compiled at the pin** [src: schema/recipes/mangrove_restoration/T4_suitability_mappings.csv]. This is "not yet evidenced", not a parking decision: the evidence acquired so far is effect evidence re-homed from the earlier forest-restoration coastal family [src: methodology/families/mangrove.md §What moved at the promotion (2026-10-19)].
+The historical release had no compiled suitability mapping. The later decision recognises the published index within its coverage. Check the dataset and selected rules for the run before reporting results. [src: schema/recipes/mangrove_restoration/T4_suitability_mappings.csv] [src: method:decisions/t4-scoping-2026-12-13.md §Mangrove restoration]
 
 Three T0 operational inputs are deliberately left unset: the establishment period (needed for the establishment-period adjustment in the project-risk screen), the time to benefit, and the recurrent cost class; the optional upfront cost range is also empty. The source explains that published recovery intervals measure forest recovery, not a project establishment endpoint, and that different benefits (fisheries, hydrological function, soil carbon) mature over different periods, so each must be specified locally against a stated endpoint [src: methodology/families/mangrove.md §Reading the practice definition (T0)].
 
 ## Assumptions and limits
 
 - A single family assumes planting and EMR share one suitability surface; this is provisional.
-- Without compiled T4 mappings the method cannot yet produce a mangrove suitability surface. Global coastal layers are unlikely to resolve intertidal elevation and hydroperiod at the precision siting needs; feasibility must survey them.
+- Global coastal layers may miss local differences in intertidal elevation and hydroperiod. Verify both at feasibility stage.
 - Existing-stand protection evidence does not transfer to young plantings within a project horizon.
 - Welfare outcomes require a budgeted complementary livelihood package; the trees alone did not deliver them in the one ex-post evaluation held [src: methodology/feasibility_notes.md §2026-10-19 · mangrove_restoration · welfare outcomes came from the bundle, not the trees].
 - Establishment window, time to benefit and recurrent cost must be set per project, against a stated endpoint, before the M2b establishment-period adjustment is used [src: methodology/families/mangrove.md §Reading the practice definition (T0)].

@@ -3,6 +3,7 @@ title: Water harvesting and conservation
 slug: practice-water_harvesting_conservation
 summary: Understand how the method divides water harvesting by where the water comes from and how it is held, what each family can report spatially, why every suitability mapping is on hold, and how drought evidence is read.
 sources:
+  - evidence:handbook/nbs-inclusion.md
   - method:decisions/t4-scoping-2026-12-13.md
   - schema/recipes/water_harvesting_conservation/T0_nbs_registry.csv
   - methodology/recipes/water_harvesting.md
@@ -22,13 +23,13 @@ sources:
 
 Water harvesting and conservation, in this method, covers interventions that intercept, retain and store precipitation and surface runoff for productive use or groundwater recharge [src: schema/recipes/water_harvesting_conservation/T0_nbs_registry.csv §description_technical]. It spans land-based measures (contour bunds, pits, terraces, micro-catchments) and structures (ponds, check dams, tanks, sand and subsurface dams). The practice identifier is `water_harvesting_conservation`; it is planned at watershed scale and has a `quick_returns` economic archetype [src: schema/recipes/water_harvesting_conservation/T0_nbs_registry.csv].
 
-The originating recipe frames three convergent suitability questions: where is enough runoff generated to make harvesting hydrologically meaningful; where can it be captured, stored or infiltrated given terrain, soil and land cover; and where is it strategically desirable given demand, access, climate risk and socio-economic context [src: methodology/recipes/water_harvesting.md §1. Context and Scope]. Only the first two are suitability questions in the current method; the third is need, priority or operational risk (see below).
+For in situ measures, assess water retained where rain falls. For micro-catchments, identify the contributing area and the receiving basin, then check effects on both. A bund that progressively reshapes a slope may function as a terrace. Classify it by what it does. Treat demand, access and wider priorities separately from physical suitability. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting] [src: methodology/recipes/water_harvesting.md §1. Context and Scope]
 
-Water harvesting is not irrigation. It stores and redistributes local rainfall; it fails under late-onset or extreme drought, and is not a drought defence merely because it raised yields in a dry year [src: AGENTS.md §What is locked].
+**Trace the water.** Identify where rain falls or runoff originates, how the intervention captures it, where it is retained and who or what uses it. Soil storage can qualify. Irrigation may be a downstream use. Strongly demonstrated harvesting can qualify even as a secondary function. For example, a terrace may retain water for crops while primarily controlling erosion. A terrace described only as reducing soil loss cannot. Hold uncertain cases, including those labelled as harvesting without a clear mechanism. [src: evidence:handbook/nbs-inclusion.md §Check three separate questions]
 
-It is not wetland creation either. The method separates the two because the biophysical logic differs; this is the canonical example of the rule not to cluster practices by appearance [src: AGENTS.md §Don't]. See [[practice:wetland_management]].
+**Check the ecological function separately.** For a check dam, document how management of the channel, vegetation or soil supports people and biodiversity. Engineered storage alone fails this test. Where the objective is recovery of wetland hydrology and habitat, assess [[practice:wetland_management]]. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
-Not every engineered structure is a nature-based solution. The registry establishes water-harvesting functions; it does not certify that every engineered implementation restores or manages an ecosystem. Conditional practices need their soil, vegetation or ecosystem management specified [src: methodology/audits/wh_scope_review_20261104/README.md §Decision requested].
+The seven proposed groups separate in situ retention, micro-catchments, terracing, surface storage, groundwater recharge, subsurface storage and spate harvesting. Hydrological review is still required before regrouping evidence or changing scores. Keep rooftop guidance local and outside landscape scoring. Broad catchment and cross-family tags organise evidence and add no separate interventions. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 ## Scope agreed in principle
 
@@ -38,7 +39,7 @@ The seven groups distinguish in situ retention, micro-catchments, terracing, sur
 
 ## Suitability families
 
-Families are grouped by which water-balance question their dominant limiting factor answers, the same logic the recipe uses to switch membership functions between sub-practices (for example, runoff membership increases for structures that store runoff and decreases for in-field conservation) [src: methodology/families/water_harvesting.md §1. The grouping principle].
+The historical families below describe different parts of the water balance. Distinguish runoff generation on the donor area from retention or infiltration at the receiving site. The same runoff response cannot be assumed across these locations. [src: methodology/families/water_harvesting.md §1. The grouping principle]
 
 The table below lists the land-based sub-practices and context tags registered for this practice. It excludes the historical rooftop-harvesting record: rooftop and household cisterns are outside this landscape scan. Inclusion in the table does not establish that a family has an executable mapping; the family discussions below give its status. [src: methodology/audits/wh_scope_review_20261104/README.md §Decision requested]
 
@@ -46,7 +47,7 @@ The table below lists the land-based sub-practices and context tags registered f
 
 ### In-situ moisture conservation (`water_harvesting__in_situ`)
 
-Sub-practices in the registry: contour bunds and ridges, planting pits and zaï, conservation tillage and mulching. Rain is captured where it falls, with no external catchment or storage [src: schema/registers/FAM_family_registry.csv §contour_bunds_ridges]. The limiting factor is the on-field water balance: rainfall deficit, soil infiltration and water-holding capacity, soil depth and gentle slope, placed on inter-stream slopes [src: methodology/families/water_harvesting.md §F1 — In-situ moisture conservation]. Product: `area_suitability`. The family note lists further variants (tied ridging, Negarim micro-basins) that have no separate registry row.
+Sub-practices in the registry: contour bunds and ridges, planting pits and zaï, conservation tillage and mulching. Show how field rainfall is retained in the root zone. A tillage or mulching label alone cannot establish this function [src: schema/registers/FAM_family_registry.csv §contour_bunds_ridges]. The limiting factor is the on-field water balance: rainfall deficit, soil infiltration and water-holding capacity, soil depth and gentle slope, placed on inter-stream slopes [src: methodology/families/water_harvesting.md §F1 — In-situ moisture conservation]. Product: `area_suitability`. The family note lists further variants (tied ridging, Negarim micro-basins) that have no separate registry row.
 
 ### Micro-catchment harvesting (`water_harvesting__micro_catchment`)
 
@@ -54,7 +55,9 @@ Sub-practices: semi-circular bunds, eyebrow terraces and runoff strips. A small 
 
 ### Runoff catchment and storage (`water_harvesting__runoff_catchment`)
 
-Sub-practices: macro-catchment harvesting (an umbrella record), farm ponds, check dams, percolation tanks, sand dams, subsurface dams and small communal tanks [src: schema/registers/FAM_family_registry.csv §farm_ponds]. Runoff is collected from a catchment larger than the storage or benefiting area. The limiting factor is runoff generation plus drainage-line geomorphology: stream order, drainage density, proximity to channels, and soil clay for storage [src: methodology/families/water_harvesting.md §F3 — Ex-situ / macro-catchment storage]. Sand and subsurface dams add specific channel settings (seasonal sandy riverbeds with a bedrock sill; alluvial valley bottoms) [src: schema/registers/FAM_family_registry.csv §sand_dams].
+This historical grouping includes macro-catchment harvesting (an umbrella record), farm ponds, check dams, percolation tanks, sand dams, subsurface dams and small communal tanks [src: schema/registers/FAM_family_registry.csv §farm_ponds]. Runoff is collected from a catchment larger than the storage or benefiting area. The limiting factor is runoff generation plus drainage-line geomorphology: stream order, drainage density, proximity to channels, and soil clay for storage [src: methodology/families/water_harvesting.md §F3 — Ex-situ / macro-catchment storage]. Sand and subsurface dams add specific channel settings (seasonal sandy riverbeds with a bedrock sill; alluvial valley bottoms) [src: schema/registers/FAM_family_registry.csv §sand_dams].
+
+For a new assessment, distinguish a pond that holds water at the surface, a permeable site that recharges an aquifer and a channel that stores water in sediment. Check aquifer connectivity for recharge and channel sediments and geology for subsurface storage. Do not pool their siting limits. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 Product: `applicability_zone`. Structures are sited on or near drainage lines, so the family reports candidate siting density, never suitable pixel area [src: methodology/families/water_harvesting.md §F3 — Ex-situ / macro-catchment storage]. An applicability zone is not a measured count of constructible sites; site density requires separate site-selection evidence [src: methodology/audits/wh_scope_review_20261104/README.md §Implementation handoff after sign-off].
 
@@ -66,7 +69,7 @@ Sub-practices: bench terraces, and stone bunds or fanya juu. The slope is reshap
 
 ### Spate and floodwater harvesting (`water_harvesting__spate`): linear, parked
 
-Diversion and spreading of ephemeral flood flows (spate irrigation, jessour, water spreading), gated by ephemeral channel or wadi presence and sediment load [src: schema/registers/FAM_family_registry.csv §spate_floodwater]. Product: `zonal_linear`, reported as length or reach coverage along the channel. Spate remains a distinct group in principle. Existing evidence and scoring holds remain in force. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
+Diversion and spreading of ephemeral flood flows (spate irrigation, jessour, water spreading), gated by ephemeral channel or wadi presence and sediment load [src: schema/registers/FAM_family_registry.csv §spate_floodwater]. Product: `zonal_linear`, reported as length or reach coverage along the channel. Rainfall alone cannot establish seasonal flow or floodplain access. Existing evidence and scoring holds remain in force. [src: method:decisions/t4-scoping-2026-12-13.md §Water harvesting]
 
 ### Historical record: rooftop harvesting (`water_harvesting__rooftop`), excluded from scope
 

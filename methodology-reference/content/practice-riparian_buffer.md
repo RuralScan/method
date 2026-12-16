@@ -23,6 +23,10 @@ sources:
 
 Riparian buffers, in this method, are vegetated strips (grass, herbaceous or woody) along watercourses that intercept sediment and nutrients from adjacent land, stabilise banks, shade streams and provide habitat; they are established by planting or by protecting and restoring natural riparian vegetation [src: schema/recipes/riparian_buffer/T0_nbs_registry.csv §description_short]. They are linear features placed along the watercourse network, planned at watershed scale [src: schema/recipes/riparian_buffer/T0_nbs_registry.csv §description_technical].
 
+**Check the reach.** Identify the watercourse and the adjoining land. For filtration, trace the flow path into the strip. For bank stability, shade or habitat, identify the bank or reach served. Distinguish planting on a degraded bank from protecting or regenerating existing vegetation. A strip elsewhere on the farm needs its own placement test. [src: schema/registers/FAM_family_registry.csv §riparian_natural_regeneration]
+
+Report candidate reach length. Estimate a strip footprint only with locally supported widths and mapped banks. Keep source-specific widths as planning guidance. Reconnecting an inundated floodplain belongs with [[practice:wetland_management]] and must not duplicate the strip footprint. [src: schema/recipes/riparian_buffer/README.md §What the review supports]
+
 Neighbours:
 
 | Neighbouring practice | Where the boundary lies |
@@ -57,7 +61,7 @@ Sub-practices: riparian natural regeneration and riparian reforestation of degra
 
 **System.** For planted buffers the adjacent land use generating runoff, sediment and nutrient load is the system gate: a buffer is most relevant where cropland or pasture drains to the stream. For natural or restored buffers, existing riparian condition is the gate.
 
-**Operational.** Hard exclusions (urban areas, water bodies, legal protected areas) are corroborated as shared terrestrial eligibility rules [src: schema/recipes/riparian_buffer/README.md §What the review supports]. Soft factors such as tenure, finance, labour and access are operational-risk inputs, not suitability [src: AGENTS.md §What is locked].
+**Operational.** Check terrestrial eligibility on the bank where planting or recovery would occur. Keep open water out of the terrestrial strip and verify applicable physical and legal exclusions [src: schema/recipes/riparian_buffer/README.md §What the review supports]. Soft factors such as tenure, finance, labour and access are operational-risk inputs, not suitability [src: AGENTS.md §What is locked].
 
 ## Effects and hazards
 
