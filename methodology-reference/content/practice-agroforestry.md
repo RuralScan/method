@@ -3,6 +3,7 @@ title: Agroforestry
 slug: practice-agroforestry
 summary: Understand how the method divides agroforestry into suitability families, what each family can report spatially, which host systems gate it, and what the effect evidence covers and cannot claim.
 sources:
+  - method:configuration/agroforestry-definitions.md
   - method:decisions/t4-scoping-2026-12-13.md
   - schema/recipes/agroforestry/T0_nbs_registry.csv
   - methodology/families/forest_restoration.md
@@ -26,13 +27,17 @@ sources:
 
 Agroforestry, in this method, is the deliberate integration of woody perennials (trees, shrubs, palms, bamboos) with crops and/or livestock on the same land unit, managed so that the components interact [src: schema/recipes/agroforestry/T0_nbs_registry.csv §description_technical]. The defining feature is that the trees sit on **farmland** and the farm household manages them. That places the effect of the practice on the adopting farm (see "Effects and hazards").
 
-Three neighbours must not be confused with it:
+**Check the host and the placement.** Confirm which crops, forage and livestock actually share the site and when. Separate planting, recruitment and retention of existing trees. Keeping a mature parkland tree does not imply a need to establish a new one. For shaded perennial systems, verify the host crop and compatible shade management. Keep homegardens as local guidance. A cross-family evidence tag cannot supply a missing intervention. [src: method:configuration/agroforestry-definitions.md §Definitions]
+
+A boundary planting follows a mapped field edge. A windbreak follows exposure and orientation and can cross the field. A woody contour buffer follows terrain and runoff pathways. Report candidate zones separately from planted length, planting footprint and area protected. [src: method:configuration/agroforestry-definitions.md §Linear families]
+
+Use the following distinctions where practices overlap.
 
 | Neighbouring practice | Where the boundary lies |
 |---|---|
 | Forest restoration | Regeneration or planting on degraded forest or non-farm land belongs to [[practice:forest_restoration]]. The boundary is the land system: regeneration on farmland is agroforestry, regeneration on forest land is forest restoration [src: methodology/families/forest_restoration.md §4. Edge cases the scheme deliberately resolves]. |
 | Riparian buffers | Streamside planting is gated by the watercourse network, a different spatial logic, so it is its own practice, [[practice:riparian_buffer]], with a `zonal_linear` product [src: methodology/families/agroforestry.md §Parked / out of scope]. Agroforestry linear plantings (windbreaks, contour buffers) are gated by wind exposure and slope-flow on fields, not by streams [src: methodology/families/riparian_buffer.md §4. Edge cases the scheme resolves]. |
-| Water harvesting | Contour structures whose purpose is to hold water belong to [[practice:water_harvesting_conservation]]; a vegetated contour line whose dominant limiter is the placement geometry of a tree or shrub line belongs here. |
+| Water harvesting | Classify the woody line by placement. Assess any strongly demonstrated capture and use of water separately under [[practice:water_harvesting_conservation]], even if secondary. Count the shared footprint once. |
 
 The practice definition record (T0) lists aliases inherited from an earlier catalogue, including "Riparian buffers" and "Forest farming", and its technical description groups parkland under silvopastoral systems [src: schema/recipes/agroforestry/T0_nbs_registry.csv §aliases]. The family registry is authoritative and differs on both points: riparian buffers are a separate practice and parkland retention is a regeneration practice. Read T0 aliases as search vocabulary, not as a classification.
 
@@ -40,15 +45,15 @@ The practice definition record (T0) lists aliases inherited from an earlier cata
 
 A suitability family is a set of sub-practices that share the dominant limiting factor deciding where they can go, because that factor fixes the leading variable and the whole variable set [src: methodology/T4_generation_method.md §2.1 Practice definition → subpractices → suitability families]. Agroforestry is grouped by limiting factor, not by appearance or tree species. The canonical case is scattered trees on cropland: when planted they are limited by the arable envelope and management; when retained through regeneration they are limited by rootstock, seedbank, seed-source proximity and tenure. Same picture, different family [src: methodology/families/agroforestry.md §1. The grouping principle].
 
-The registry rows for this practice:
+The following table preserves the family assignments at the historical evidence release.
 
 {{csv:schema/registers/FAM_family_registry.csv|where=nbs_id=agroforestry|cols=subpractice_id,name,suitability_family_id,spatial_product_type,dominant_limiting_factor}}
 
 ### Planted silvoarable (`agroforestry__planted_silvoarable`)
 
-Sub-practices: alley cropping, tree intercropping and planted boundaries or live fences on cropland. The shared limiting factor is the arable biophysical envelope (slope, rainfall, temperature, soil reaction, depth and organic carbon) plus management and machinery access on cultivable land [src: schema/registers/FAM_family_registry.csv §alley_cropping]. The product is `area_suitability`: a suitable pixel approximates plantable land [src: methodology/families/agroforestry.md §F1 — Planted silvoarable]. A planted boundary is kept here, not with linear plantings, because establishment by planting on cropland places it in the arable envelope; the linear family is limited by placement geometry instead [src: schema/registers/FAM_family_registry.csv §planted_boundary_cropland].
+Alley cropping and dispersed trees with annual crops share the cultivated host. Boundary plantings now have a separate placement test. [src: method:configuration/agroforestry-definitions.md §Definitions]
 
-Host gate: cultivated land from a land-cover product; grassland qualifies only where ungrazed forage is confirmed [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. Apart from the cross-family tag's rows, this family carries the practice's only numeric biophysical mappings, and it carries the only run policy (see "What governs where it fits").
+The historical host gate uses cultivated land from a land-cover product; grassland qualifies only where ungrazed forage is confirmed [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. At that release, apart from the cross-family tag's rows, this family carries the practice's only numeric biophysical mappings, and it carries the only run policy (see "What governs where it fits").
 
 ### Regeneration-based on farmland (`agroforestry__regeneration_farmland`)
 
@@ -60,11 +65,11 @@ Tenure enters this family's limiting factor in the registry, but tenure security
 
 ### Silvopastoral (`agroforestry__silvopastoral`)
 
-Sub-practices: planted silvopasture and agrosilvopasture. The limiting factor is the biophysical envelope plus grazing context and forage or livestock variables, which the planted family does not carry; hence a separate family [src: schema/registers/FAM_family_registry.csv §planted_silvopasture]. Product: `area_suitability`. Host gate: cultivated or natural and semi-natural grassland from a grassland product, plus local confirmation of grazing [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. No global substitute for local grazing confirmation has been approved [src: schema/recipes/agroforestry/README.md §Dataset bindings and execution limits].
+Planted silvopasture combines planted trees, forage and grazing livestock. Trees with crops and livestock require a separately documented crop beyond forage on the same land, including in a seasonal rotation. Confirm grazing on grassland. The historical grassland gate cannot resolve every mixed system. [src: method:configuration/agroforestry-definitions.md §Definitions] [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry eligibility]
 
-### Linear and boundary plantings (`agroforestry__linear_boundary`)
+### Boundary planting, wind shelter and contour buffers
 
-Sub-practices: windbreaks and shelterbelts, contour and vegetative buffers. The limiting factor is linear-feature geometry: wind exposure for windbreaks, slope and flow lines for contour buffers, together with where field boundaries exist [src: schema/registers/FAM_family_registry.csv §windbreaks_shelterbelts]. Product: `applicability_zone`. The intervention is a line within a candidate area, so the family reports candidate length or density (for example erodible field-boundary km per km²), never suitable pixel area. The over-estimate from reporting area grows with pixel size: a 5 km cell flagged for windbreaks implies 25 km² where the real extent is a few line-km [src: methodology/T4_generation_method.md §2.4 Spatial product type & the resolution trap]. Host gate: cropland or grassland plus a field-boundary zone, with a regional width and no universal buffer [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026].
+Use `agroforestry__boundary_planting` for mapped field boundaries with locally supported widths, `agroforestry__wind_shelter` for oriented shelter and `agroforestry__contour_buffers` for woody contour lines. All three describe applicability zones. Preserve `agroforestry__linear_boundary` for historical attribution. Its findings, decisions and boundary gate do not transfer automatically to the three current families. [src: method:configuration/agroforestry-definitions.md §Linear families] [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry eligibility]
 
 ### Shaded perennial-crop systems (`agroforestry__shaded_perennial`)
 
@@ -80,7 +85,7 @@ Multistrata homegardens are sub-pixel and driven by settlement and water proximi
 
 ### Cross-family envelope (`agroforestry__cross_family`)
 
-This is a tagging value, not a sub-practice. It lets general envelope evidence that applies across all agroforestry families be registered without being forced onto the planted family. The registry records it as `qualitative_only` and marks the meta-tag as pending ratification [src: schema/registers/FAM_family_registry.csv §cross_cutting_envelope]. Shared evidence does not automatically apply across families [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026].
+Use this tag for evidence with a documented broad scope. An unassigned finding remains unassigned. Neither case establishes eligibility for an individual family. [src: method:configuration/agroforestry-definitions.md §Definitions]
 
 ## What governs where it fits
 
@@ -96,7 +101,7 @@ It combines criteria by weighted linear combination, reports a minimum aggregati
 
 **System.** Each mapped family is gated by its observed host system: cultivated land, farmland identity, grazing land, field boundaries or a specific perennial crop (see the family sections). This is the observed-distribution rule applied to the human system [src: methodology/T4_generation_method.md §2.5 Constrain by observed distribution, not a modelled niche, where data exist].
 
-**Operational.** Only hard exclusions (legal protected areas, water bodies, urban footprints) are suitability masks. Soft, investment-addressable factors such as [[var:distance_to_road]], market access, [[var:tenure_security]], extension, finance and labour are routed to the project-risk operational filter and implementation guidance, not to structural suitability [src: AGENTS.md §What is locked]. The agroforestry table still holds soft operational rows flagged `operational_constraint`; they are catalogued for traceability but kept out of the structural suitability surface [src: schema/recipes/agroforestry/README.md §Dataset bindings and execution limits]. The retained protected-area row is scoped to planted silvoarable and needs explicit legal-category mask handling before any opportunity-space output can be called complete [src: schema/recipes/agroforestry/README.md §Dataset bindings and execution limits]. See [[ch:m1-suitability]] and [[ch:m2b-project-risk]].
+**Operational.** Apply verified physical and legal exclusions at their stated scope. Soft, investment-addressable factors such as [[var:distance_to_road]], market access, [[var:tenure_security]], extension, finance and labour are routed to the project-risk operational filter and implementation guidance, not to structural suitability [src: AGENTS.md §What is locked]. The agroforestry table still holds soft operational rows flagged `operational_constraint`; they are catalogued for traceability but kept out of the structural suitability surface [src: schema/recipes/agroforestry/README.md §Dataset bindings and execution limits]. The retained protected-area rule for planted silvoarable requires a verified prohibition for the activity and jurisdiction. Designation alone is insufficient. Leave unresolved cases unknown. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry eligibility] See [[ch:m1-suitability]] and [[ch:m2b-project-risk]].
 
 **Resolution.** Slope is a derivative of elevation and flattens as the grid coarsens, biasing suitability optimistic; derivatives are computed at native resolution and then aggregated, never resampled and then derived [src: methodology/T4_generation_method.md §Per-variable resolution validity (a *second*, independent coarseness limit)].
 
@@ -118,9 +123,9 @@ Effect rows for agroforestry are generated by cell synthesis over pooled evidenc
 
 ## Scheme status and open questions
 
-The family scheme document is a draft for domain sign-off; its open questions (the planted versus regeneration split, crops and distribution datasets for the shaded family, whether silvopasture is in scope for applications, homegardens as qualitative only, family naming) are recorded as unanswered in the source [src: methodology/families/agroforestry.md §6. Open questions for sign-off]. The registry has implemented the scheme as written. The cross-family tag is pending ratification [src: schema/registers/FAM_family_registry.csv §cross_cutting_envelope].
+The original scheme recorded open questions about host systems, placement and naming. Read it as design history. Use the current definitions for new assignments and preserve earlier findings under their original identifiers. [src: methodology/families/agroforestry.md §6. Open questions for sign-off] [src: method:configuration/agroforestry-definitions.md §Historical attribution and evidence adoption]
 
-The scheme note says only the planted family has T4 rows. That is out of date at the pin: every mapped family now has a categorical host gate, and only the planted family (with the cross-family tag) has numeric biophysical rows [src: schema/recipes/agroforestry/T4_suitability_mappings.csv]. Homegardens has no T4 mapping **by decision** (qualitative only), not for lack of evidence [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. Several candidate mappings are parked pending source or class clarification, and the support denominator (screened-source membership) is unknown, so no prevalence percentage is reported [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. The methodology recipe for agroforestry remains a skeleton [src: methodology/recipes/agroforestry.md §1. Context and Scope].
+At the historical release, every mapped family had a categorical host gate, and only the planted family (with the cross-family tag) had numeric biophysical rows [src: schema/recipes/agroforestry/T4_suitability_mappings.csv]. Homegardens has no T4 mapping **by decision** (qualitative only), not for lack of evidence [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. Several candidate mappings are parked pending source or class clarification, and the support denominator (screened-source membership) is unknown, so no prevalence percentage is reported [src: schema/recipes/agroforestry/README.md §Reviewed T4 — 20 October 2026]. The methodology recipe for agroforestry remains a skeleton [src: methodology/recipes/agroforestry.md §1. Context and Scope].
 
 ## Assumptions and limits
 

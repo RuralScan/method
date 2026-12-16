@@ -3,6 +3,7 @@ title: Scope and analytical framework
 slug: scope-and-framework
 summary: Understand the questions, module sequence and common principles of the rural scoping method.
 sources:
+  - evidence:handbook/nbs-inclusion.md
   - AGENTS.md
   - methodology/framework.md
   - method:handbook/implement-a-scan.md
@@ -20,6 +21,16 @@ sources:
 The Rural NbS Scan helps an investment team identify where nature-based solutions (NbS) merit closer investigation in rural, agricultural and forestry landscapes. It connects four questions: where a practice could be considered, which development priorities occur there, what benefits and risks the evidence supports, and what local assessment should follow. [src: AGENTS.md §What this project is]
 
 The output is a **scoping brief**, not a feasibility assessment. A candidate area is not a confirmed site, and an effect rating is not a forecast of project returns. Field assessment, consultation, safeguards, engineering design and cost-benefit analysis follow in feasibility work. [src: methodology/framework.md §What this framework does not do] [src: method:handbook/implement-a-scan.md §3. Build the scoping brief]
+
+## Check whether a practice belongs
+
+The six Rural Scan practices group interventions for spatial analysis. They do not correspond one for one to chapters of the World Bank rural NbS catalogue. Check the authorised edition’s general definition, the relevant practice section and any neighbouring exclusions or safeguards. Keep the edition, SHA-256 file hash, passage locations and reasons for the match in the private review record. If the definition cannot be checked, hold the decision. [src: evidence:handbook/nbs-inclusion.md §Read the definition and the intervention]
+
+Answer three questions separately. [src: evidence:handbook/nbs-inclusion.md §Check three separate questions]
+
+1. **Which practice and family fit?** Describe the starting landscape, what changes, where it happens and why. For a bundle, identify which component produced each reported result. If two families overlap, explain the placement and count the same footprint only once.
+2. **What makes this a nature-based solution here?** Identify the ecosystem being protected, restored or managed, the natural process involved, who benefits and the credible benefit to biodiversity or ecosystem condition. Check effects beyond the site, rights, trade-offs and durability. An engineered component can support that process. Its presence alone establishes no ecological benefit.
+3. **What can the evidence support?** Separate observations from inference. A successful project on a particular slope can inform local siting without establishing a transferable slope limit. Record the permitted use and keep unresolved claims on hold. [[ch:m1-suitability]] explains when a finding can affect the map.
 
 ## How the analysis fits together
 

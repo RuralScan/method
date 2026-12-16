@@ -3,6 +3,8 @@ title: "M1: How suitability is calculated"
 slug: m1-suitability
 summary: Follow the calculation from spatial inputs through accepted responses, gates and weights to family-level suitability.
 sources:
+  - method:decisions/t4-scoping-2026-12-13.md
+  - method:configuration/agroforestry-definitions.md
   - methodology/modules/M1_suitability.md
   - schema/spec.md
   - methodology/T4_generation_method.md
@@ -56,6 +58,8 @@ Table: Spatial products and valid footprint measures.
 
 For example, flagging a 5 km grid cell for windbreaks identifies a candidate zone. It does not identify 25 km² of plantable windbreak area. Coarser grids make this distinction more important. [src: methodology/T4_generation_method.md §2.4 Spatial product type & the resolution trap]
 
+Record the selected intervention, current family identifier, spatial product and versions of the family register and suitability rules. A cross-family evidence tag cannot choose the intervention. When a historical family has split, check placement before reusing its evidence. A field-edge requirement, for example, would wrongly exclude a windbreak inside a field. Report linear opportunities by reach or length where supported. [src: method:configuration/agroforestry-definitions.md §Linear families]
+
 ### 2. Separate conditions, gates and operational barriers
 
 Biophysical conditions describe the natural envelope; system conditions describe the existing crop, land use or farming system that the intervention must fit. Where a practice improves an existing host system, use its observed distribution where suitable data exist. A potential crop niche does not establish that the crop is present. Preserve any host-area fraction separately from the suitability score. [src: methodology/T4_generation_method.md §2.5 Constrain by observed distribution, not a modelled niche, where data exist] [src: methodology/T4_developer_contract.md §Planted host and exclusion contracts]
@@ -63,6 +67,8 @@ Biophysical conditions describe the natural envelope; system conditions describe
 Host requirements and applicable hard exclusions are **gates**, not weighted criteria. A favourable soil score cannot compensate for an ineligible host system or a legal exclusion. A low suitability class in a source is not itself a legal exclusion. [src: methodology/T4_developer_contract.md §Planted host and exclusion contracts]
 
 Soft, investment-addressable factors such as road access, tenure, finance, extension and labour belong in [[ch:m2b-project-risk]] and the hand-off. They do not enter structural suitability. Applicable legal and physical exclusions remain separate masks. [src: AGENTS.md §What is locked]
+
+Check whether a prohibition applies to the proposed activity in that jurisdiction. For example, a protected-area designation alone does not settle whether planting is prohibited. Record a verified prohibition as an exclusion and unresolved legal status as unknown. Keep consultation and authorisation requirements visible in the hand-off. [src: method:decisions/t4-scoping-2026-12-13.md §Agroforestry eligibility]
 
 ### 3. Prepare compatible spatial inputs
 
@@ -85,6 +91,10 @@ S(x) = Σ_j w_j f_j(x),       w_j ≥ 0,       Σ_j w_j = 1
 Here `S(x)` is the suitability index at location `x`, `f_j(x)` is the selected response for criterion `j`, and `w_j` is its recorded run weight. This is the combination used by the recorded first-pass policy. Fix criteria and weights before evaluation and do not renormalise them separately at each pixel when inputs are missing. [src: methodology/T4_developer_contract.md §Aggregation baseline and design history] [src: methodology/T4_developer_contract.md §Approved first-pass policy]
 
 Weighted combination allows a high score on one criterion to offset a low score on another. Gates remain outside that combination. Test plausible alternatives, including limiting-factor behaviour where required by the run policy, and report whether they change the candidate areas. [src: methodology/T4_developer_contract.md §Approved first-pass policy]
+
+**Why the combination matters.** Suppose two eligible sites each have one limiting factor and one modifier. Site A scores 0.25 and 1.00. Site B scores 0.55 and 0.55. An equal-weight mean ranks A first (0.625 versus 0.55). Multiplying the limiting score by the modifier ranks B first (0.3025 versus 0.25). State which policy the run uses and test the effect on rank before comparing maps. These illustrative values set no practice thresholds.
+
+**When there is no ranking.** If validated gates establish eligibility and every eligible site has the same score, show the eligibility map and report the tie. A top percentile would imply a distinction the evidence cannot support. Missing required inputs remain unknown. Never recover variation by importing another family’s rule or by using a held or excluded finding as a gate.
 
 ### 5. Preserve excluded, unknown and scored states
 
@@ -120,7 +130,9 @@ Sensitivity to weights does not capture all uncertainty in data, responses or tr
 
 ## Pending overrides and opportunity area
 
-Proposed climate and precomputed mangrove rules remain pending and inactive. Their scores, independent exclusion screens, conditional pathways and unknown states must stay separate. Membership does not multiply hectares; mangrove support polygons are not restoration footprints. Inspect scope and approval status in [[ch:t4-overrides]] before interpreting a candidate. [src: evidence:suitability/overrides/README.md]
+The method recognises three agroforestry climate profiles and the published mangrove restoration ease index within their stated scopes. Check the selected rules and data for the run before reporting either as operational. The forest climate fallback remains inactive pending its checks. See [[ch:t4-overrides]] for the difference between a historical proposal, an agreed use and activation. [src: method:decisions/t4-scoping-2026-12-13.md]
+
+Report the opportunity footprint separately from the score. For mangroves use the dataset’s restorable area, counting each whole unit once. Neither the support polygon’s area nor membership multiplied by hectares measures the restoration footprint. [src: method:decisions/t4-scoping-2026-12-13.md §Mangrove restoration]
 
 ## Where this is configured
 
