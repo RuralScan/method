@@ -6,6 +6,10 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.37.0] - 2026-12-18
+
+- Explain when four project-risk warnings and eight strong benefits apply, with short qualifications for scoping and links to the provisional evidence rows.
+
 ## [0.36.0] - 2026-12-16
 
 - Explain how to check practice fit, ecological benefits and the use of evidence against the rural NbS catalogue.

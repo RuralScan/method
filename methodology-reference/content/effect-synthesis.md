@@ -6,6 +6,7 @@ sources:
   - method:data-model/agent-effects-contract.json
   - method:data-model/spec.md
   - method:decisions/current.csv
+  - method:handbook/t3-t6-rating-scope.md
   - evidence:workflows/synthesis/README.md
   - evidence:.agents/skills/source-command-t3t6-synthesise/SKILL.md
 ---
@@ -33,6 +34,38 @@ The AI must explain:
 - **Uncertainty and sensitivity:** competing explanations, unresolved disagreement, sparse evidence and how plausible alternative inclusion or interpretation choices would affect the conclusion.
 
 These are scientific reasoning requirements, not an arithmetic scoring recipe. [src: evidence:.agents/skills/source-command-t3t6-synthesise/SKILL.md]
+
+## When a rating applies
+
+Check the setting before using a practice-wide rating. The following decisions narrow the interpretation of provisional project-risk and benefit ratings. They guide new proposals. They do not amend published rows or establish scientific acceptance. [src: method:handbook/t3-t6-rating-scope.md]
+
+### Four project-risk warnings
+
+High sensitivity describes severe damage at the stated exposure. Record observed failure frequency separately. Keep the usual hazard screen where sensitivity is ungraded. Sensitivity can change a warning without automatically excluding a site. [src: method:handbook/t3-t6-rating-scope.md §T3 project risk]
+
+- **Forest fire.** Use low confidence during establishment. Leave mature forest ungraded.
+- **Coastal flooding of mangroves.** Use medium confidence during establishment on exposed or eroding shores, or when storm surge leaves prolonged standing water. Normal tidal flooding is essential.
+- **Flood damage to runoff harvesting.** Use medium confidence for check dams and small earth dams in major floods. Assess gradual sediment build-up separately.
+- **Peat fire.** Use medium confidence for degraded or inadequately rewetted tropical peatlands. Leave other settings ungraded.
+
+[src: method:handbook/t3-t6-rating-scope.md §T3 project risk]
+
+### Eight strong benefits
+
+Retain starting weight 3 within the following limits. Confidence is medium for biodiversity under natural regeneration and high for the other seven benefits. These starting weights concern priorities for hotspot comparisons. The separate weights for hazards threatening an investment serve a different purpose. [src: method:handbook/t3-t6-rating-scope.md §T6 benefits]
+
+- **Agroforestry carbon.** Apply to existing cropland. Assess pasture separately and exclude forest conversion from benefit claims.
+- **Forest restoration carbon.** Apply to degraded former forest on mineral soils. Flag carbon-rich soils and assess other land histories separately.
+- **Biodiversity from natural regeneration.** Check that native trees can recover and seed sources remain accessible. Assess severely isolated or degraded sites separately.
+- **Mangrove carbon.** Apply to former mangrove habitat where tidal flow can be restored. Assess new establishment elsewhere separately.
+- **Cyclone protection.** Established mangrove belts can reduce damage. New restoration takes time to provide protection.
+- **Water quality.** Riparian buffers intercept runoff that passes through vegetation. Channels or pipes can bypass them.
+- **Erosion control.** Well-maintained terraces and bunds can reduce soil loss. Damaged structures and poorly sited check dams may worsen erosion downstream.
+- **Peatland carbon.** Rewetting drained peat can slow carbon loss compared with continued drainage. Extra methane can delay the net climate benefit for years or decades.
+
+[src: method:handbook/t3-t6-rating-scope.md §T6 benefits]
+
+Show one short qualification beside each rating. Keep important warnings visible and put evidence and detailed controls in the technical view. Use existing data and rules where reliable. Otherwise state the assumption and flag it for local verification in Module 6. An ungraded benefit receives no automatic weight and remains distinct from an observed zero effect. [src: method:handbook/t3-t6-rating-scope.md §Applying the limits]
 
 ## Evidence and numerical outputs
 
