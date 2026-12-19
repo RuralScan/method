@@ -8,6 +8,7 @@ file, with the same date; the build fails otherwise. `README.md` says when each 
 
 ## [0.38.0] - 2026-12-19
 
+- Keep forest fire warnings ungraded unless establishment is confirmed.
 - Keep drought and heat warnings ungraded for active planting. Use one flood warning for tropical peatland restoration.
 - Retain weight 3 with medium confidence for forest carbon, mangrove carbon and erosion control in the specified settings. Assess water-harvesting structures outside the terrace and bund scope separately.
 
