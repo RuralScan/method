@@ -6,6 +6,10 @@ change history on "About versions and changes", and the release notes on GitHub 
 Version numbers follow `VERSION.json`: major.minor.patch. The top entry here must be the version in that
 file, with the same date; the build fails otherwise. `README.md` says when each part of the number moves.
 
+## [0.38.1] - 2026-12-20
+
+- Clarify that mangrove coastal flooding stays ungraded unless young mangroves face exposed or eroding shores or storm surge leaves prolonged standing water.
+
 ## [0.38.0] - 2026-12-19
 
 - Keep forest fire warnings ungraded unless establishment is confirmed.

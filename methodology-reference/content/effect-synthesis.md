@@ -47,7 +47,7 @@ High sensitivity describes severe damage at the stated exposure. Record observed
 - **Heat during active forest planting.** Keep the heat warning without inheriting a general grade. Individual seedlings can die, but the extent of heat damage across the planting is uncertain.
 - **Flooding during tropical peatland restoration.** Use moderate sensitivity with medium confidence. One warning covers damage to canal blocks and the risk of severe seedling losses under prolonged deep flooding. Do not score the same event again as extreme rainfall.
 - **Forest fire.** Keep the warning visible and ungraded by default. Use high sensitivity with low confidence only during establishment. Leave mature forest ungraded.
-- **Coastal flooding of mangroves.** Use medium confidence during establishment on exposed or eroding shores, or when storm surge leaves prolonged standing water. Normal tidal flooding is essential.
+- **Coastal flooding of mangroves.** Normal tides are essential. Keep the warning visible and ungraded by default. Use high sensitivity with medium confidence only during establishment on exposed or eroding shores or when storm surge leaves prolonged standing water.
 - **Flood damage to runoff harvesting.** Use medium confidence for check dams and small earth dams in major floods. Assess gradual sediment build-up separately.
 - **Peat fire.** Use medium confidence for degraded or inadequately rewetted tropical peatlands. Leave other settings ungraded.
 
