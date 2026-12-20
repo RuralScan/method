@@ -39,11 +39,14 @@ These are scientific reasoning requirements, not an arithmetic scoring recipe. [
 
 Check the setting before using a practice-wide rating. The following decisions narrow the interpretation of provisional project-risk and benefit ratings. They guide new proposals. They do not amend published rows or establish scientific acceptance. [src: method:handbook/t3-t6-rating-scope.md]
 
-### Four project-risk warnings
+### Seven project-risk warnings
 
 High sensitivity describes severe damage at the stated exposure. Record observed failure frequency separately. Keep the usual hazard screen where sensitivity is ungraded. Sensitivity can change a warning without automatically excluding a site. [src: method:handbook/t3-t6-rating-scope.md §T3 project risk]
 
-- **Forest fire.** Use low confidence during establishment. Leave mature forest ungraded.
+- **Drought during active forest planting.** Keep the drought warning. Leave sensitivity ungraded even when the practice has a general rating. Other causes can contribute to early losses.
+- **Heat during active forest planting.** Keep the heat warning without inheriting a general grade. Individual seedlings can die, but the extent of heat damage across the planting is uncertain.
+- **Flooding during tropical peatland restoration.** Use moderate sensitivity with medium confidence. One warning covers damage to canal blocks and the risk of severe seedling losses under prolonged deep flooding. Do not score the same event again as extreme rainfall.
+- **Forest fire.** Keep the warning visible and ungraded by default. Use high sensitivity with low confidence only during establishment. Leave mature forest ungraded.
 - **Coastal flooding of mangroves.** Use medium confidence during establishment on exposed or eroding shores, or when storm surge leaves prolonged standing water. Normal tidal flooding is essential.
 - **Flood damage to runoff harvesting.** Use medium confidence for check dams and small earth dams in major floods. Assess gradual sediment build-up separately.
 - **Peat fire.** Use medium confidence for degraded or inadequately rewetted tropical peatlands. Leave other settings ungraded.
@@ -52,7 +55,7 @@ High sensitivity describes severe damage at the stated exposure. Record observed
 
 ### Eight strong benefits
 
-Retain starting weight 3 within the following limits. Confidence is medium for biodiversity under natural regeneration and high for the other seven benefits. These starting weights concern priorities for hotspot comparisons. The separate weights for hazards threatening an investment serve a different purpose. [src: method:handbook/t3-t6-rating-scope.md §T6 benefits]
+Retain starting weight 3 within the following limits. Confidence is medium for forest carbon, mangrove carbon, biodiversity from natural regeneration and erosion control. The other four benefits retain high confidence. These starting weights concern priorities for hotspot comparisons. The separate weights for hazards threatening an investment serve a different purpose. [src: method:handbook/t3-t6-rating-scope.md §T6 benefits]
 
 - **Agroforestry carbon.** Apply to existing cropland. Assess pasture separately and exclude forest conversion from benefit claims.
 - **Forest restoration carbon.** Apply to degraded former forest on mineral soils. Flag carbon-rich soils and assess other land histories separately.
@@ -60,7 +63,7 @@ Retain starting weight 3 within the following limits. Confidence is medium for b
 - **Mangrove carbon.** Apply to former mangrove habitat where tidal flow can be restored. Assess new establishment elsewhere separately.
 - **Cyclone protection.** Established mangrove belts can reduce damage. New restoration takes time to provide protection.
 - **Water quality.** Riparian buffers intercept runoff that passes through vegetation. Channels or pipes can bypass them.
-- **Erosion control.** Well-maintained terraces and bunds can reduce soil loss. Damaged structures and poorly sited check dams may worsen erosion downstream.
+- **Erosion control.** Apply the strong benefit only to well-sited, maintained terraces and bunds that store water for use. Assess other structures separately. Damaged structures and poorly sited check dams may worsen erosion downstream.
 - **Peatland carbon.** Rewetting drained peat can slow carbon loss compared with continued drainage. Extra methane can delay the net climate benefit for years or decades.
 
 [src: method:handbook/t3-t6-rating-scope.md §T6 benefits]
